@@ -8,11 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Oldest supported version (pyproject's requires-python) and the newest.
+        python-version: ["3.12", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install
         run: pip install -e ".[dev]"
@@ -24,3 +28,19 @@ jobs:
         run: mypy
       - name: Tests
         run: pytest --cov=heelplan --cov-report=term-missing
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t heelplan:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name heelplan -p 8000:8000 heelplan:ci
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:8000/health && exit 0
+            sleep 1
+          done
+          docker logs heelplan
+          exit 1

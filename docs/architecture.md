@@ -52,6 +52,11 @@ EnrollmentSource.fetch ─► EnrollmentHistory.record ─► detect_changes ─
 **Waitlist insight** (`GET /enrollment/sections/{id}/insight`)
 latest snapshot + `compute_trend(history)` + sibling sections × `fits_schedule` → rule-based actions.
 
+**Build a weekly schedule** (`POST /schedules/generate`)
+sections for the term, grouped into (course, component) slots → backtracking search, fewest-options
+slot first, pruning with `fits_schedule` → each full combination scored by `score()` (early classes,
+free days, gaps, full sections, preferred instructors) → best `limit` kept in a heap.
+
 ## Key modeling decisions
 
 - **Course ≠ Section.** A catalog entry is separate from a term-specific offering, and seat counts live in neither: they're time-series snapshots.
@@ -67,6 +72,6 @@ latest snapshot + `compute_trend(history)` + sibling sections × `fits_schedule`
 | 2 Database | `catalog/` gets a SQL repository; `EnrollmentHistory` gets a table | planner, evaluator, routes' logic |
 | 3 Auth | `api/` gets auth dependencies; user-owned plans and watchlists | domain modules |
 | 4 Frontend | `frontend/` (React + TS) calls the same API | backend |
-| 5 Scheduling | `scheduling/generator.py` (backtracking, then OR-Tools) | conflict detection |
+| 5 Scheduling | `scheduling/generator.py` (backtracking: done); OR-Tools next | conflict detection |
 | 6 Workers | `tasks/` with Celery calling `poll_once`; email notifier | monitor logic |
 | 7 Production | Dockerfile, compose, deploy, structured logs | application code |

@@ -17,3 +17,5 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 11 | Course `offered` seasons default to fall + spring | Unknown for most courses | Fill from historical schedules |
 | 12 | Gen-ed model covers only focus capacities + 2 foundations | Scope | Model the remaining IDEAs components |
 | 13 | Course credits are a single integer | Simplicity | Support ranges |
+| 14 | Schedule generator treats each component (LEC/LAB/REC) independently; any lab pairs with any lecture | Sample data has no linked sections | Model section links when real schedule data arrives |
+| 15 | Schedule ranking weights (`scheduling/generator.py`) are guesses | No user research yet | Ask students to pick between ranked options and tune |

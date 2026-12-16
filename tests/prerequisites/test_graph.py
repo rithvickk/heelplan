@@ -54,3 +54,14 @@ def test_chain_heights_measure_longest_following_chain(graph: DependencyGraph) -
 def test_restrict_to_drops_other_nodes(courses: list[Course]) -> None:
     graph = DependencyGraph.from_courses(courses, restrict_to={"COMP 210", "COMP 211"})
     assert graph.nodes == {"COMP 210", "COMP 211"}
+
+
+def test_longest_distances_prefer_the_longer_route() -> None:
+    graph = DependencyGraph()
+    graph.add_edge("A", "B")
+    graph.add_edge("B", "C")
+    graph.add_edge("A", "C")  # shortcut edge must not shorten C's distance
+    graph.add_edge("X", "A")
+    assert graph.longest_distances_from("A") == {"B": 1, "C": 2}
+    assert graph.longest_distances_from("C") == {}
+    assert graph.longest_distances_from("missing") == {}

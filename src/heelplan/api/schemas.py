@@ -18,6 +18,7 @@ from heelplan.common import Grade, Term
 from heelplan.enrollment.history import EnrollmentChange
 from heelplan.enrollment.insights import WaitlistInsight
 from heelplan.enrollment.models import EnrollmentSnapshot
+from heelplan.planning.impact import BlockedCourse, DelayResult
 from heelplan.planning.models import CompletedCourse, Plan, PlanIssue, StudentProfile
 from heelplan.prerequisites.expressions import describe, to_data
 from heelplan.requirements.models import Program
@@ -302,6 +303,76 @@ class PlanIssueOut(BaseModel):
             message=issue.message,
             term=str(issue.term) if issue.term else None,
             course_id=issue.course_id,
+        )
+
+
+# ----------------------------------------------------------------------------- impact
+
+
+class BlockedCourseOut(BaseModel):
+    course_id: str
+    title: str
+    semesters_after: int = Field(
+        description="Minimum number of terms after the delayed course this one can be taken"
+    )
+    direct: bool = Field(description="True if the delayed course is one of its prerequisites")
+
+
+class CourseImpactOut(BaseModel):
+    course_id: str
+    blocked: list[BlockedCourseOut]
+
+    @classmethod
+    def from_domain(
+        cls, course_id: str, blocked: list[BlockedCourse], titles: dict[str, str]
+    ) -> CourseImpactOut:
+        return cls(
+            course_id=course_id,
+            blocked=[
+                BlockedCourseOut(
+                    course_id=b.course_id,
+                    title=titles.get(b.course_id, ""),
+                    semesters_after=b.semesters_after,
+                    direct=b.direct,
+                )
+                for b in blocked
+            ],
+        )
+
+
+class DelayPlanIn(ValidatePlanIn):
+    course_id: str = Field(examples=["COMP 210"], description="The course to push back one term")
+
+
+class ShiftOut(BaseModel):
+    course_id: str
+    from_term: str
+    to_term: str
+
+
+class DelayPlanOut(BaseModel):
+    shifts: list[ShiftOut]
+    semesters: list[PlanSemesterIn]
+    graduation_delayed: bool
+    original_last_term: str
+    new_last_term: str
+    issues: list[PlanIssueOut] = Field(description="Validation of the plan after the delay")
+
+    @classmethod
+    def from_domain(cls, result: DelayResult, issues: list[PlanIssue]) -> DelayPlanOut:
+        return cls(
+            shifts=[
+                ShiftOut(course_id=s.course_id, from_term=str(s.from_term), to_term=str(s.to_term))
+                for s in result.shifts
+            ],
+            semesters=[
+                PlanSemesterIn(term=str(term), courses=list(courses))
+                for term, courses in result.semesters
+            ],
+            graduation_delayed=result.graduation_delayed,
+            original_last_term=str(result.original_last_term),
+            new_last_term=str(result.new_last_term),
+            issues=[PlanIssueOut.from_domain(i) for i in issues],
         )
 
 

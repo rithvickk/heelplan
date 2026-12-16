@@ -127,3 +127,40 @@ def test_enrollment_insight_and_watchlist(client: TestClient) -> None:
 def test_simulated_poll_advances_time(client: TestClient) -> None:
     body = client.post("/enrollment/simulate/poll", params={"hours": 2}).json()
     assert body["snapshots_recorded"] > 0
+
+
+def test_course_impact(client: TestClient) -> None:
+    body = client.get("/courses/COMP/210/impact").json()
+    assert body["course_id"] == "COMP 210"
+    by_id = {b["course_id"]: b for b in body["blocked"]}
+    assert by_id["COMP 211"]["semesters_after"] == 1
+    assert by_id["COMP 211"]["direct"]
+    assert by_id["COMP 211"]["title"]
+    assert client.get("/courses/COMP/999/impact").status_code == 404
+
+
+def test_delay_course_in_plan(client: TestClient) -> None:
+    response = client.post(
+        "/plans/delay",
+        json={
+            "course_id": "comp210",
+            "semesters": [
+                {"term": "Fall 2027", "courses": ["COMP 110"]},
+                {"term": "Spring 2028", "courses": ["COMP 210"]},
+                {"term": "Fall 2028", "courses": ["COMP 211"]},
+            ],
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert [s["course_id"] for s in body["shifts"]] == ["COMP 210", "COMP 211"]
+    assert body["graduation_delayed"]
+    assert body["new_last_term"] == "Spring 2029"
+    assert not [i for i in body["issues"] if i["severity"] == "error"]
+
+
+def test_delay_rejects_course_not_in_plan(client: TestClient) -> None:
+    payload = {"course_id": "COMP 301", "semesters": [{"term": "Fall 2027", "courses": []}]}
+    assert client.post("/plans/delay", json=payload).status_code == 422
+    payload["course_id"] = "COMP 999"
+    assert client.post("/plans/delay", json=payload).status_code == 404

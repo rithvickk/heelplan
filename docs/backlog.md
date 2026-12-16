@@ -14,7 +14,6 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 ## Improvements
 - [ ] Planner: front-load gen eds instead of leaving them for the end; balance credits per semester
 - [ ] Planner: honor a target graduation term and summer sessions
-- [ ] Planner: "what if I delay COMP 210?" (use `DependencyGraph.descendants`)
 - [ ] Planner: explain *why* each semester is ordered as it is
 - [ ] Non-course prerequisites (class standing, program admission, instructor permission)
 - [ ] Course credit ranges (e.g. 1-3 credits) and repeatable courses
@@ -34,3 +33,5 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 
 ## Done
 - [x] v0.1 domain core, API, sample data, dev UI, CI (initial scaffold)
+- [x] Release polish: Dockerfile, CI on 3.12 + 3.14, image smoke test (#1)
+- [x] "What if I delay this course?": `GET /courses/{s}/{n}/impact`, `POST /plans/delay` (#2)

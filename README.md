@@ -17,6 +17,7 @@ flags prerequisite and requirement gaps, and helps you get into full classes.
 | Degree requirements (CS B.S., CS B.A., BSBA, IDEAs gen eds) as data | `data/programs/` · `src/heelplan/requirements/` |
 | **Plan generator**: semesters to graduation, 120 credits, retakes, AP credit | `POST /plans/generate` · `src/heelplan/planning/planner.py` |
 | Plan validator for student-built plans | `POST /plans/validate` |
+| **What if I delay a course?** Dependents and cascading slips | `GET /courses/{s}/{n}/impact` · `POST /plans/delay` · `src/heelplan/planning/impact.py` |
 | Time-conflict detection | `src/heelplan/scheduling/` |
 | **Waitlist helper**: status, trend, alternatives, next steps | `GET /enrollment/sections/{id}/insight` |
 | Watchlists with deduplicated, retried notifications | `src/heelplan/enrollment/` |

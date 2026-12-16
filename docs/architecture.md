@@ -43,6 +43,12 @@ common  ◄── prerequisites.expressions ◄── catalog ◄── prerequi
 2. `DegreePlanner.generate` runs five passes (evaluate, select, close over prerequisites, schedule, fill). See the module docstring in `planning/planner.py`.
 3. `PlanOut.from_domain` converts the result back to JSON.
 
+**What if I delay a course?** (`GET /courses/{s}/{n}/impact`, `POST /plans/delay`)
+`DependencyGraph.longest_distances_from` gives the minimum terms each dependent must wait.
+`delay_in_plan` moves the course to its next offered term, then repeats "push back any dependent
+whose prerequisites now finish too late" until nothing changes (a fixed point), and the result
+is re-checked by `validate_plan`.
+
 **Monitor enrollment** (today: startup and the dev endpoint; Phase 6: Celery beat)
 ```
 EnrollmentSource.fetch ─► EnrollmentHistory.record ─► detect_changes ─► NotificationDispatcher

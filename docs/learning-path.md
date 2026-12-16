@@ -61,11 +61,13 @@ You should be able to answer these out loud without notes. If you can't, re-read
 
 Each milestone: branch → tests first (or alongside) → implement → `ruff`/`mypy`/`pytest` → PR → self-review → merge.
 
-### Milestone A: "What if I delay this course?" (algorithms, ~1 week)
-**Goal:** `GET /courses/{subject}/{number}/impact`: list every course that would be pushed back.
-- Hint: `DependencyGraph.descendants` already exists. What's missing is *which semesters slip*.
-- Stretch: given a plan, move one course a semester later and re-run validation. Which errors appear?
-- Tests: a chain A→B→C. Delaying A affects B and C; delaying C affects nothing.
+### Milestone A: "What if I delay this course?" (algorithms) ✅ built in PR #2
+**Now a study + rebuild exercise.** Read `planning/impact.py` and `DependencyGraph.longest_distances_from`.
+- Explain why the *longest* path (not the shortest) is the number of semesters a course must wait.
+- Explain why `delay_in_plan` skips courses that were already invalid (`was_valid`). Write the
+  input that would loop forever without it.
+- Delete-and-rebuild: `longest_distances_from` (DP on a DAG) and the fixed-point loop in `delay_in_plan`.
+- Stretch you still own: let the student delay *several* courses at once, or delay by N terms.
 
 ### Milestone B: Better gen-ed placement (product + heuristics, ~1 week)
 The planner leaves gen-ed placeholders for the final semesters (see the CS B.S. plan).

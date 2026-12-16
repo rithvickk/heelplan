@@ -67,9 +67,15 @@ Each milestone: branch → tests first (or alongside) → implement → `ruff`/`
 - Stretch: given a plan, move one course a semester later and re-run validation. Which errors appear?
 - Tests: a chain A→B→C. Delaying A affects B and C; delaying C affects nothing.
 
-### Milestone B: Better gen-ed placement (product + heuristics, ~1 week)
-The planner leaves gen-ed placeholders for the final semesters (see the CS B.S. plan).
-Real advisors front-load them.
+### Milestone B: Better gen-ed placement (product + heuristics) ✅ built in PR #4
+**Now a study + rebuild exercise.** Read `_schedule_and_fill`, `_Attempt.quality`, and `_no_worse`
+in `planning/planner.py`. Answer: why compare against the plain plan instead of just always
+reserving slots? Why is "last *required* course" part of the quality check? Then look at the
+CS B.A. + BSBA double major: front-loading falls back to the plain plan there. Design a
+smarter reservation (e.g. only in semesters with slack) that still front-loads it. That's yours.
+
+The original brief: the planner left gen-ed placeholders for the final semesters (see the CS
+B.S. plan). Real advisors front-load them.
 - Hint: placeholders go to the lightest semester (`_place`). What if gen eds were reserved
   slots *before* courses get scheduled? What breaks?
 - Write a test that fails today: "no gen-ed placeholder lands after year 2 for a first-year".

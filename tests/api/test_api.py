@@ -1,0 +1,129 @@
+"""API integration tests: real app, real routing and validation, sample data files.
+
+The app is built once per test module (``scope="module"``) because loading data and
+simulating history takes a moment. Tests must therefore not depend on each other.
+"""
+
+from collections.abc import Iterator
+
+import pytest
+from fastapi.testclient import TestClient
+
+from heelplan.api.main import create_app
+from heelplan.config import Settings
+
+
+@pytest.fixture(scope="module")
+def client() -> Iterator[TestClient]:
+    app = create_app(Settings(simulation_history_hours=30, log_level="WARNING"))
+    with TestClient(app) as test_client:
+        yield test_client
+
+
+def test_health(client: TestClient) -> None:
+    assert client.get("/health").json()["status"] == "ok"
+
+
+def test_index_page_served(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "HeelPlan" in response.text
+
+
+def test_course_search(client: TestClient) -> None:
+    response = client.get("/courses", params={"subject": "COMP", "min_level": 500})
+    assert response.status_code == 200
+    ids = [c["course_id"] for c in response.json()]
+    assert ids and all(i.startswith("COMP 5") for i in ids)
+
+
+def test_course_detail_and_404(client: TestClient) -> None:
+    body = client.get("/courses/COMP/210").json()
+    assert body["prerequisites"] == "COMP 110 (C or better)"
+    assert client.get("/courses/COMP/999").status_code == 404
+
+
+def test_invalid_query_is_422(client: TestClient) -> None:
+    assert client.get("/courses", params={"min_credits": 99}).status_code == 422
+    assert client.get("/courses", params={"min_credits": 4, "max_credits": 1}).status_code == 422
+
+
+def test_generate_plan(client: TestClient) -> None:
+    response = client.post(
+        "/plans/generate",
+        json={
+            "programs": ["COMP-BS-2025"],
+            "class_year": 2,
+            "next_term": "Fall 2027",
+            "credits_earned": 30,
+            "completed_courses": [
+                {"course_id": "COMP 110", "grade": "A"},
+                {"course_id": "MATH 231", "grade": "B+"},
+            ],
+        },
+    )
+    assert response.status_code == 200, response.text
+    plan = response.json()
+    assert "not an official degree audit" in plan["disclaimer"]
+    assert plan["projected_total_credits"] >= 120
+    planned = [i["course_id"] for s in plan["semesters"] for i in s["items"]]
+    assert "COMP 110" not in planned and "COMP 210" in planned
+    assert {p["program_id"] for p in plan["progress"]} == {"COMP-BS-2025", "UNC-GENED-IDEAS-2025"}
+
+
+@pytest.mark.parametrize(
+    ("patch", "status"),
+    [
+        ({"programs": ["NOPE"]}, 404),
+        ({"next_term": "Autumn 2027"}, 422),
+        ({"class_year": 9}, 422),
+        ({"completed_courses": [{"course_id": "COMP 110", "grade": "Z"}]}, 422),
+    ],
+)
+def test_generate_plan_rejects_bad_input(
+    client: TestClient, patch: dict[str, object], status: int
+) -> None:
+    body = {"programs": ["COMP-BS-2025"], "class_year": 1, "next_term": "Fall 2027", **patch}
+    assert client.post("/plans/generate", json=body).status_code == status
+
+
+def test_validate_plan(client: TestClient) -> None:
+    response = client.post(
+        "/plans/validate",
+        json={
+            "semesters": [{"term": "Fall 2027", "courses": ["COMP 210"]}],
+        },
+    )
+    assert response.status_code == 200
+    assert any(i["severity"] == "error" for i in response.json())
+
+
+def test_enrollment_insight_and_watchlist(client: TestClient) -> None:
+    sections = client.get("/enrollment/sections").json()
+    assert sections and all(s["snapshot"] for s in sections)
+    section_id = sections[0]["section"]["section_id"]
+
+    insight = client.get(f"/enrollment/sections/{section_id}/insight").json()
+    assert insight["actions"] and "SIMULATED" in insight["data_notice"]
+
+    watched = client.post(
+        "/enrollment/watchlist", json={"user_id": "test-user", "section_id": section_id}
+    )
+    assert watched.status_code == 201 and section_id in watched.json()["watching"]
+    assert (
+        client.post(
+            "/enrollment/watchlist", json={"user_id": "x", "section_id": "NOPE"}
+        ).status_code
+        == 404
+    )
+    assert (
+        client.post(
+            "/enrollment/watchlist", json={"user_id": "<script>", "section_id": section_id}
+        ).status_code
+        == 422
+    )
+
+
+def test_simulated_poll_advances_time(client: TestClient) -> None:
+    body = client.post("/enrollment/simulate/poll", params={"hours": 2}).json()
+    assert body["snapshots_recorded"] > 0

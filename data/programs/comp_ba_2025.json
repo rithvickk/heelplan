@@ -1,0 +1,17 @@
+{
+  "id": "COMP-BA-2025",
+  "name": "Computer Science B.A.",
+  "kind": "major",
+  "degree": "BA",
+  "catalog_year": "2025-2026",
+  "status": "draft",
+  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/computer-science-major-ba/",
+  "notes": ["DRAFT: transcribed for development and not verified. Check every requirement against the official catalog for your catalog year."],
+  "requirements": [
+    {"id": "core", "name": "CS core", "kind": "all", "courses": ["COMP 110", "COMP 210", "COMP 211", "COMP 301", "COMP 311"]},
+    {"id": "discrete", "name": "Discrete math", "kind": "choose", "count": 1, "courses": ["COMP 283", "MATH 381"]},
+    {"id": "math", "name": "Calculus", "kind": "all", "courses": ["MATH 231"]},
+    {"id": "stats", "name": "Statistics or probability", "kind": "choose", "count": 1, "courses": ["STOR 155", "STOR 435"]},
+    {"id": "electives", "name": "Advanced CS electives", "kind": "choose", "count": 3, "match": {"subject": "COMP", "min_level": 420, "max_level": 699}}
+  ]
+}

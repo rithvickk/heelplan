@@ -1,0 +1,18 @@
+{
+  "id": "BUSI-BSBA-2025",
+  "name": "Business Administration B.S.B.A.",
+  "kind": "major",
+  "degree": "BSBA",
+  "catalog_year": "2025-2026",
+  "status": "draft",
+  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/business-administration-major-bsba/",
+  "notes": [
+    "DRAFT: transcribed for development and not verified. Check every requirement against the official catalog for your catalog year.",
+    "The BSBA requires admission to Kenan-Flagler. HeelPlan cannot model admission decisions; plan the prerequisites accordingly."
+  ],
+  "requirements": [
+    {"id": "admission-prereqs", "name": "Admission prerequisites", "kind": "all", "courses": ["BUSI 101", "ECON 101", "ECON 410", "STOR 155", "MATH 231"]},
+    {"id": "core", "name": "Business core", "kind": "all", "courses": ["BUSI 401", "BUSI 403", "BUSI 405", "BUSI 406", "BUSI 407", "BUSI 408"]},
+    {"id": "electives", "name": "Business electives", "kind": "credits", "credits": 9, "match": {"subject": "BUSI", "min_level": 500, "max_level": 699}}
+  ]
+}

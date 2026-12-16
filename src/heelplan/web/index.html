@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeelPlan (dev preview)</title>
+<!--
+  Temporary, dependency-free UI so the backend is usable today.
+  Phase 4 replaces this with a React + TypeScript app in frontend/.
+  Security note: all server data is inserted with textContent, never innerHTML,
+  so course titles or messages can't inject script (XSS).
+-->
+<style>
+  :root { --blue: #4b9cd3; --navy: #13294b; --bg: #f6f8fb; --line: #dde3ea; --warn: #8a5a00; --ok: #1d6b3a; --bad: #9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color: #1c2430; background: var(--bg); }
+  header { background: var(--navy); color: white; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 2px 0 0; opacity: .8; font-size: 13px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; }
+  section.card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: var(--navy); }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+  textarea { min-height: 110px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 4px 0; }
+  .checks input { width: auto; }
+  button { margin-top: 14px; background: var(--blue); color: white; border: 0; border-radius: 6px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: #3a86bb; }
+  .disclaimer { font-size: 13px; background: #fff7e0; border: 1px solid #f0d890; border-radius: 6px; padding: 8px 12px; }
+  .summary { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0; }
+  .pill { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e9eef5; }
+  .pill.ok { background: #dff3e6; color: var(--ok); } .pill.bad { background: #fbe3e3; color: var(--bad); }
+  .semesters { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .sem { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .sem h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; }
+  .sem ul { margin: 0; padding-left: 0; list-style: none; }
+  .sem li { padding: 4px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+  .sem li.placeholder { color: #5b6675; font-style: italic; }
+  .sem li small { display: block; color: #6b7685; font-style: normal; }
+  .warn { color: var(--warn); font-size: 13px; }
+  .req { font-size: 13px; margin: 2px 0; }
+  .req.done::before { content: "✓ "; color: var(--ok); } .req.todo::before { content: "○ "; color: var(--bad); }
+  .error { color: var(--bad); font-weight: 600; }
+  .muted { color: #6b7685; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HeelPlan <span style="font-weight:400">(dev preview)</span></h1>
+  <p>Plan your path to graduation at UNC. Sample data only; not an official degree audit.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Tell us about you</h2>
+    <div class="row">
+      <div>
+        <label>Programs (majors, minors)</label>
+        <div id="programs" class="checks"><span class="muted">Loading…</span></div>
+      </div>
+      <div>
+        <label for="year">Class year next semester</label>
+        <select id="year">
+          <option value="1">First-year</option><option value="2">Sophomore</option>
+          <option value="3">Junior</option><option value="4">Senior</option>
+          <option value="5">Fifth year</option>
+        </select>
+        <label for="term">First semester to plan</label>
+        <input id="term" value="Fall 2027">
+      </div>
+      <div>
+        <label for="credits">Total credits earned (incl. AP/transfer)</label>
+        <input id="credits" type="number" min="0" max="300" placeholder="e.g. 32">
+        <label for="max">Max credits per semester</label>
+        <input id="max" type="number" min="3" max="24" value="15">
+      </div>
+    </div>
+    <label for="completed">Completed courses: one per line, "COURSE GRADE" (grade optional; TR = AP/transfer)</label>
+    <textarea id="completed" placeholder="COMP 110 A&#10;MATH 231 B+&#10;ENGL 105 TR"></textarea>
+    <button id="plan-btn">Build my plan</button>
+  </section>
+
+  <section class="card" id="plan-card" hidden>
+    <h2>2. Your plan</h2>
+    <p class="disclaimer" id="disclaimer"></p>
+    <div class="summary" id="summary"></div>
+    <div id="warnings"></div>
+    <div class="semesters" id="semesters"></div>
+    <h2 style="margin-top:18px">Requirement progress (before this plan)</h2>
+    <div id="progress" class="row"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Waitlist helper</h2>
+    <p class="muted">Pick a section to see its availability, how its waitlist has moved, and your options for getting in. <strong>Enrollment numbers are simulated.</strong></p>
+    <div class="row">
+      <div><label for="section">Section</label><select id="section"></select></div>
+      <div><label for="schedule">Your other sections (to check for time conflicts)</label><select id="schedule" multiple size="4"></select></div>
+    </div>
+    <button id="insight-btn">Check this section</button>
+    <div id="insight"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.assign(node, props);
+  for (const child of children) node.append(child);
+  return node;
+}
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = Array.isArray(body.detail) ? body.detail.map(d => d.msg).join("; ") : body.detail;
+    throw new Error(detail || `Request failed (${response.status})`);
+  }
+  return body;
+}
+
+async function loadPrograms() {
+  const programs = await api("/programs");
+  const box = $("programs");
+  box.replaceChildren();
+  for (const p of programs.filter(p => p.kind !== "gen_ed")) {
+    const input = el("input", { type: "checkbox", value: p.id, checked: p.id === "COMP-BS-2025" });
+    box.append(el("label", {}, input, `${p.name} (${p.catalog_year})`));
+  }
+  box.append(el("p", { className: "muted", textContent: "Gen eds (IDEAs in Action) are included automatically." }));
+}
+
+function parseCompleted(text) {
+  return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+    const m = line.match(/^([A-Za-z]{2,5}\s*-?\s*\d{1,3}[A-Za-z]?)\s*(\S+)?$/);
+    if (!m) throw new Error(`Couldn't read "${line}". Use e.g. "COMP 110 A".`);
+    return { course_id: m[1], grade: m[2] || "P" };
+  });
+}
+
+async function buildPlan() {
+  const card = $("plan-card");
+  card.hidden = false;
+  $("semesters").replaceChildren(); $("progress").replaceChildren(); $("summary").replaceChildren();
+  $("warnings").replaceChildren(el("p", { className: "muted", textContent: "Planning…" }));
+  try {
+    const credits = $("credits").value;
+    const plan = await api("/plans/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        programs: [...document.querySelectorAll("#programs input:checked")].map(i => i.value),
+        class_year: Number($("year").value),
+        next_term: $("term").value,
+        credits_earned: credits === "" ? null : Number(credits),
+        max_credits_per_semester: Number($("max").value),
+        completed_courses: parseCompleted($("completed").value),
+      }),
+    });
+    renderPlan(plan);
+  } catch (err) {
+    $("warnings").replaceChildren(el("p", { className: "error", textContent: err.message }));
+  }
+}
+
+function renderPlan(plan) {
+  $("disclaimer").textContent = plan.disclaimer;
+  $("summary").replaceChildren(
+    el("span", { className: "pill " + (plan.on_track ? "ok" : "bad"), textContent: plan.on_track ? "On track" : "Needs attention" }),
+    el("span", { className: "pill", textContent: `Earned: ${plan.credits_earned} cr` }),
+    el("span", { className: "pill", textContent: `Projected: ${plan.projected_total_credits} / 120 cr` }),
+    el("span", { className: "pill", textContent: `Graduates: ${plan.projected_graduation ?? "now!"} (expected ${plan.expected_graduation})` }),
+  );
+  $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
+  $("semesters").replaceChildren(...plan.semesters.map(s => {
+    const items = s.items.map(i => el("li", { className: i.kind, title: i.reasons.join("\n") },
+      `${i.label} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
+      el("small", { textContent: i.reasons.join("; ") })));
+    return el("div", { className: "sem" },
+      el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} cr` })),
+      el("ul", {}, ...items));
+  }));
+  $("progress").replaceChildren(...plan.progress.map(p => el("div", {},
+    el("strong", { textContent: `${p.name}: ${p.satisfied_count}/${p.total}` }),
+    ...p.requirements.map(r => el("div", {
+      className: "req " + (r.satisfied ? "done" : "todo"),
+      textContent: r.name + (r.applied.length ? ` (${r.applied.join(", ")})` : ""),
+    })))));
+}
+
+async function loadSections() {
+  const rows = await api("/enrollment/sections");
+  const options = rows.map(r => {
+    const s = r.section;
+    const times = s.meetings.map(m => `${m.days} ${m.start}`).join(", ");
+    const status = r.snapshot ? r.snapshot.status.replace("_", " ") : "no data";
+    return [s.section_id, `${s.course_id}-${s.section_number} · ${times} · ${status}`];
+  });
+  $("section").replaceChildren(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
+  $("schedule").replaceChildren(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
+}
+
+async function showInsight() {
+  const out = $("insight");
+  out.replaceChildren(el("p", { className: "muted", textContent: "Loading…" }));
+  try {
+    const params = new URLSearchParams();
+    for (const o of $("schedule").selectedOptions) params.append("schedule", o.value);
+    const sid = encodeURIComponent($("section").value);
+    const data = await api(`/enrollment/sections/${sid}/insight?${params}`);
+    const snap = data.snapshot;
+    const nodes = [el("p", { className: "disclaimer", textContent: data.data_notice })];
+    if (snap) {
+      nodes.push(el("div", { className: "summary" },
+        el("span", { className: "pill " + (snap.status === "open" ? "ok" : "bad"), textContent: snap.status.replace("_", " ") }),
+        el("span", { className: "pill", textContent: `Seats: ${snap.enrolled}/${snap.capacity}` }),
+        el("span", { className: "pill", textContent: `Waitlist: ${snap.waitlist_count}/${snap.waitlist_capacity}` }),
+        el("span", { className: "pill", textContent: `Updated: ${new Date(snap.captured_at).toLocaleString()}` }),
+      ));
+    }
+    nodes.push(el("p", { className: "muted", textContent: data.trend_note }));
+    nodes.push(el("h3", { textContent: "How to get in" }));
+    nodes.push(el("ul", {}, ...data.actions.map(a => el("li", { textContent: a }))));
+    out.replaceChildren(...nodes);
+  } catch (err) {
+    out.replaceChildren(el("p", { className: "error", textContent: err.message }));
+  }
+}
+
+$("plan-btn").addEventListener("click", buildPlan);
+$("insight-btn").addEventListener("click", showInsight);
+loadPrograms().catch(e => $("programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
+loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "error", textContent: e.message })));
+</script>
+</body>
+</html>

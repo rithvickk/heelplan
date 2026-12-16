@@ -1,0 +1,42 @@
+{
+  "_notice": "SAMPLE DATA for development. Titles, credits, prerequisites, offerings, and gen-ed attributes are approximations and MUST be verified against https://catalog.unc.edu before real students rely on them.",
+  "courses": [
+    {"subject": "COMP", "number": "110", "title": "Introduction to Programming and Data Science", "credits": 3, "gen_eds": ["FC-QUANT"], "description": "Introduces computer programming and data science using Python."},
+    {"subject": "COMP", "number": "210", "title": "Data Structures and Analysis", "credits": 3, "prerequisites": {"course": "COMP 110", "min_grade": "C"}},
+    {"subject": "COMP", "number": "211", "title": "Systems Fundamentals", "credits": 3, "prerequisites": {"course": "COMP 210", "min_grade": "C"}},
+    {"subject": "COMP", "number": "283", "title": "Discrete Structures", "credits": 3, "prerequisites": {"all": [{"course": "COMP 110", "min_grade": "C"}, "MATH 231"]}},
+    {"subject": "COMP", "number": "301", "title": "Foundations of Programming", "credits": 3, "prerequisites": {"all": [{"course": "COMP 210", "min_grade": "C"}, {"course": "COMP 211", "min_grade": "C"}]}},
+    {"subject": "COMP", "number": "311", "title": "Computer Organization", "credits": 3, "prerequisites": {"course": "COMP 211", "min_grade": "C"}},
+    {"subject": "COMP", "number": "421", "title": "Files and Databases", "credits": 3, "prerequisites": {"course": "COMP 301", "min_grade": "C"}},
+    {"subject": "COMP", "number": "426", "title": "Modern Web Programming", "credits": 3, "prerequisites": {"course": "COMP 301", "min_grade": "C"}},
+    {"subject": "COMP", "number": "455", "title": "Models of Language and Computation", "credits": 3, "prerequisites": {"all": [{"course": "COMP 210", "min_grade": "C"}, {"any": [{"course": "COMP 283", "min_grade": "C"}, {"course": "MATH 381", "min_grade": "C"}]}]}},
+    {"subject": "COMP", "number": "520", "title": "Compilers", "credits": 3, "prerequisites": {"all": [{"course": "COMP 301", "min_grade": "C"}, {"course": "COMP 311", "min_grade": "C"}]}, "offered": ["fall"]},
+    {"subject": "COMP", "number": "530", "title": "Operating Systems", "credits": 3, "prerequisites": {"all": [{"course": "COMP 211", "min_grade": "C"}, {"course": "COMP 311", "min_grade": "C"}]}},
+    {"subject": "COMP", "number": "550", "title": "Algorithms and Analysis", "credits": 3, "prerequisites": {"all": [{"course": "COMP 210", "min_grade": "C"}, {"any": [{"course": "COMP 283", "min_grade": "C"}, {"course": "MATH 381", "min_grade": "C"}]}]}},
+    {"subject": "COMP", "number": "562", "title": "Introduction to Machine Learning", "credits": 3, "prerequisites": {"all": [{"course": "COMP 210", "min_grade": "C"}, {"any": ["MATH 347", "STOR 435"]}]}, "offered": ["spring"]},
+
+    {"subject": "MATH", "number": "231", "title": "Calculus of Functions of One Variable I", "credits": 4, "gen_eds": ["FC-QUANT"]},
+    {"subject": "MATH", "number": "232", "title": "Calculus of Functions of One Variable II", "credits": 4, "gen_eds": ["FC-QUANT"], "prerequisites": {"course": "MATH 231", "min_grade": "C"}},
+    {"subject": "MATH", "number": "233", "title": "Calculus of Functions of Several Variables", "credits": 4, "prerequisites": {"course": "MATH 232", "min_grade": "C"}},
+    {"subject": "MATH", "number": "347", "title": "Linear Algebra for Applications", "credits": 3, "prerequisites": "MATH 232"},
+    {"subject": "MATH", "number": "381", "title": "Discrete Mathematics", "credits": 3, "prerequisites": "MATH 232"},
+    {"subject": "STOR", "number": "155", "title": "Introduction to Data Models and Inference", "credits": 3, "gen_eds": ["FC-QUANT"]},
+    {"subject": "STOR", "number": "435", "title": "Introduction to Probability", "credits": 3, "prerequisites": "MATH 233"},
+
+    {"subject": "PHYS", "number": "118", "title": "Introductory Calculus-based Mechanics and Relativity", "credits": 4, "gen_eds": ["FC-NATSCI", "FC-LAB"], "prerequisites": "MATH 231"},
+    {"subject": "PHYS", "number": "119", "title": "Introductory Calculus-based Electromagnetism and Quanta", "credits": 4, "gen_eds": ["FC-NATSCI", "FC-LAB"], "prerequisites": {"all": ["PHYS 118", "MATH 232"]}},
+
+    {"subject": "ENGL", "number": "105", "title": "English Composition and Rhetoric", "credits": 3},
+    {"subject": "IDST", "number": "101", "title": "College Thriving", "credits": 1},
+
+    {"subject": "ECON", "number": "101", "title": "Introduction to Economics", "credits": 4},
+    {"subject": "ECON", "number": "410", "title": "Intermediate Theory: Price and Distribution", "credits": 3, "prerequisites": {"all": [{"course": "ECON 101", "min_grade": "C"}, "MATH 231"]}},
+    {"subject": "BUSI", "number": "101", "title": "Management and Corporate Responsibility", "credits": 3},
+    {"subject": "BUSI", "number": "401", "title": "Management and Corporate Communication", "credits": 3},
+    {"subject": "BUSI", "number": "403", "title": "Operations Management", "credits": 3, "prerequisites": "STOR 155"},
+    {"subject": "BUSI", "number": "405", "title": "Leading and Managing: Organizational Behavior", "credits": 3},
+    {"subject": "BUSI", "number": "406", "title": "Marketing", "credits": 3},
+    {"subject": "BUSI", "number": "407", "title": "Financial Accounting", "credits": 3},
+    {"subject": "BUSI", "number": "408", "title": "Corporate Finance", "credits": 3, "prerequisites": {"all": ["BUSI 407", "ECON 410"]}}
+  ]
+}

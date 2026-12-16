@@ -1,0 +1,19 @@
+# Technical debt and known assumptions
+
+Every shortcut gets a line here, with *why* we took it and *when* it must be paid back.
+
+| # | Debt / assumption | Why | Pay back by |
+|---|---|---|---|
+| 1 | All course/program data is unverified sample data | Needed data to build against | Before any real student uses it |
+| 2 | `P` and `TR` grades satisfy any minimum grade | Rules vary by department and weren't researched | Verify UNC policy; model per-requirement exceptions |
+| 3 | A course counts toward at most one requirement per program; unlimited across programs | Simple and common, but not universal | Model real double-counting rules per program |
+| 4 | Planner is greedy (chain-height list scheduling), not optimal | Fast, explainable, good first version | Phase 5: compare against CP-SAT |
+| 5 | Planner assumes every planned course is passed with an A | Plans show what's possible | Fine long-term; surface it in the UI |
+| 6 | No non-course prerequisites (standing, admission, permission) | Not representable in the tree yet | Add a `Condition` node type |
+| 7 | Watchlist `user_id` comes from the request body | No auth yet | Phase 3: derive from the authenticated session |
+| 8 | All state is in memory (history, watchlist); lost on restart | No DB yet | Phase 2 |
+| 9 | Dispatcher dedupe keys live in memory | Same | Phase 6: unique constraint in DB or a Redis set |
+| 10 | Simulated history is generated at startup | Demo data for insights | Replace when real data exists |
+| 11 | Course `offered` seasons default to fall + spring | Unknown for most courses | Fill from historical schedules |
+| 12 | Gen-ed model covers only focus capacities + 2 foundations | Scope | Model the remaining IDEAs components |
+| 13 | Course credits are a single integer | Simplicity | Support ranges |

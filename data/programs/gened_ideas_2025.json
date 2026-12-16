@@ -1,0 +1,23 @@
+{
+  "id": "UNC-GENED-IDEAS-2025",
+  "name": "IDEAs in Action General Education",
+  "kind": "gen_ed",
+  "catalog_year": "2025-2026",
+  "status": "draft",
+  "source_url": "https://catalog.unc.edu/undergraduate/ideas-in-action/",
+  "notes": ["DRAFT and simplified: models first-year foundations and the focus capacities only. Other components (e.g. Research and Discovery, High-Impact Experience, Communication Beyond Carolina, Lifetime Fitness) are not yet modeled."],
+  "requirements": [
+    {"id": "writing", "name": "First-Year Foundations: Writing", "kind": "all", "courses": ["ENGL 105"]},
+    {"id": "thriving", "name": "First-Year Foundations: College Thriving", "kind": "all", "courses": ["IDST 101"]},
+    {"id": "fc-aesth", "name": "Focus Capacity: Aesthetic and Interpretive Analysis", "kind": "choose", "count": 1, "match": {"attribute": "FC-AESTH"}},
+    {"id": "fc-create", "name": "Focus Capacity: Creative Expression", "kind": "choose", "count": 1, "match": {"attribute": "FC-CREATE"}},
+    {"id": "fc-past", "name": "Focus Capacity: Engagement with the Human Past", "kind": "choose", "count": 1, "match": {"attribute": "FC-PAST"}},
+    {"id": "fc-values", "name": "Focus Capacity: Ethical and Civic Values", "kind": "choose", "count": 1, "match": {"attribute": "FC-VALUES"}},
+    {"id": "fc-global", "name": "Focus Capacity: Global Understanding", "kind": "choose", "count": 1, "match": {"attribute": "FC-GLOBAL"}},
+    {"id": "fc-natsci", "name": "Focus Capacity: Natural Scientific Investigation", "kind": "choose", "count": 1, "match": {"attribute": "FC-NATSCI"}},
+    {"id": "fc-power", "name": "Focus Capacity: Power, Difference, and Inequality", "kind": "choose", "count": 1, "match": {"attribute": "FC-POWER"}},
+    {"id": "fc-quant", "name": "Focus Capacity: Quantitative Reasoning", "kind": "choose", "count": 1, "match": {"attribute": "FC-QUANT"}},
+    {"id": "fc-knowing", "name": "Focus Capacity: Ways of Knowing", "kind": "choose", "count": 1, "match": {"attribute": "FC-KNOWING"}},
+    {"id": "fc-lab", "name": "Empirical Investigation Lab", "kind": "choose", "count": 1, "match": {"attribute": "FC-LAB"}}
+  ]
+}

@@ -1,0 +1,425 @@
+"""Pydantic schemas: the API's public contract.
+
+Why separate schemas from domain models? The domain models change when the
+*business rules* change; these change only when the *API contract* changes. Keeping
+them apart means you can refactor internals without breaking the frontend, and
+Pydantic validates everything that crosses the network boundary.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from heelplan.catalog.models import Course, Section
+from heelplan.common import Grade, Term
+from heelplan.enrollment.history import EnrollmentChange
+from heelplan.enrollment.insights import WaitlistInsight
+from heelplan.enrollment.models import EnrollmentSnapshot
+from heelplan.planning.models import CompletedCourse, Plan, PlanIssue, StudentProfile
+from heelplan.prerequisites.expressions import describe, to_data
+from heelplan.requirements.models import Program
+
+# ----------------------------------------------------------------------------- catalog
+
+
+class CourseOut(BaseModel):
+    course_id: str
+    subject: str
+    number: str
+    title: str
+    credits: int
+    description: str
+    gen_eds: list[str]
+    prerequisites: str | None
+    prerequisite_tree: dict[str, Any] | None
+    corequisites: list[str]
+    offered: list[str]
+
+    @classmethod
+    def from_domain(cls, c: Course) -> CourseOut:
+        return cls(
+            course_id=c.course_id,
+            subject=c.subject,
+            number=c.number,
+            title=c.title,
+            credits=c.credits,
+            description=c.description,
+            gen_eds=sorted(c.gen_eds),
+            prerequisites=describe(c.prerequisites) if c.prerequisites else None,
+            prerequisite_tree=to_data(c.prerequisites) if c.prerequisites else None,
+            corequisites=sorted(c.corequisites),
+            offered=sorted(s.value for s in c.offered),
+        )
+
+
+class MeetingOut(BaseModel):
+    days: str
+    start: str
+    end: str
+    location: str
+
+
+class SectionOut(BaseModel):
+    section_id: str
+    course_id: str
+    section_number: str
+    term: str
+    instructor: str
+    component: str
+    meetings: list[MeetingOut]
+
+    @classmethod
+    def from_domain(cls, s: Section) -> SectionOut:
+        return cls(
+            section_id=s.section_id,
+            course_id=s.course_id,
+            section_number=s.section_number,
+            term=str(s.term),
+            instructor=s.instructor,
+            component=s.component.value,
+            meetings=[
+                MeetingOut(
+                    days=m.day_codes,
+                    start=f"{m.start:%H:%M}",
+                    end=f"{m.end:%H:%M}",
+                    location=m.location,
+                )
+                for m in s.meetings
+            ],
+        )
+
+
+# ----------------------------------------------------------------------------- programs
+
+
+class RequirementOut(BaseModel):
+    id: str
+    name: str
+    kind: str
+    description: str
+    count: int
+    credits: int
+    notes: str
+
+
+class ProgramOut(BaseModel):
+    id: str
+    name: str
+    kind: str
+    degree: str | None
+    catalog_year: str
+    status: str
+    source_url: str
+    notes: list[str]
+    requirements: list[RequirementOut]
+
+    @classmethod
+    def from_domain(cls, p: Program) -> ProgramOut:
+        return cls(
+            id=p.id,
+            name=p.name,
+            kind=p.kind.value,
+            degree=p.degree,
+            catalog_year=p.catalog_year,
+            status=p.status,
+            source_url=p.source_url,
+            notes=list(p.notes),
+            requirements=[
+                RequirementOut(
+                    id=r.id,
+                    name=r.name,
+                    kind=r.kind.value,
+                    description=r.matcher.describe(),
+                    count=r.count,
+                    credits=r.credits,
+                    notes=r.notes,
+                )
+                for r in p.requirements
+            ],
+        )
+
+
+# ----------------------------------------------------------------------------- planning
+
+
+class CompletedCourseIn(BaseModel):
+    course_id: str = Field(examples=["COMP 110"])
+    grade: str = Field("P", examples=["A-"], description="Letter grade, P, or TR (AP/transfer)")
+
+    def to_domain(self) -> CompletedCourse:
+        return CompletedCourse(self.course_id, Grade.parse(self.grade))
+
+
+class StudentProfileIn(BaseModel):
+    programs: list[str] = Field(min_length=1, examples=[["COMP-BS-2025"]])
+    class_year: int = Field(ge=1, le=6, description="1 = first-year ... 4 = senior")
+    next_term: str = Field(examples=["Fall 2027"], description="First semester to plan")
+    completed_courses: list[CompletedCourseIn] = Field(default_factory=list, max_length=200)
+    credits_earned: int | None = Field(
+        None, ge=0, le=300, description="Total credits incl. AP/transfer"
+    )
+    max_credits_per_semester: int = Field(15, ge=3, le=24)
+
+    def to_domain(self) -> StudentProfile:
+        return StudentProfile(
+            program_ids=tuple(self.programs),
+            class_year=self.class_year,
+            next_term=Term.parse(self.next_term),
+            completed=tuple(c.to_domain() for c in self.completed_courses),
+            credits_earned=self.credits_earned,
+            max_credits_per_semester=self.max_credits_per_semester,
+        )
+
+
+class PlannedItemOut(BaseModel):
+    label: str
+    credits: int
+    kind: str
+    course_id: str | None
+    reasons: list[str]
+    flexible: bool
+
+
+class SemesterOut(BaseModel):
+    term: str
+    credits: int
+    items: list[PlannedItemOut]
+
+
+class RequirementProgressOut(BaseModel):
+    id: str
+    name: str
+    description: str
+    satisfied: bool
+    applied: list[str]
+    missing_courses: list[str]
+    remaining_courses: int
+    remaining_credits: int
+
+
+class ProgramProgressOut(BaseModel):
+    program_id: str
+    name: str
+    status: str
+    satisfied: bool
+    satisfied_count: int
+    total: int
+    requirements: list[RequirementProgressOut]
+
+
+class PlanOut(BaseModel):
+    disclaimer: str
+    on_track: bool
+    credits_earned: int
+    projected_total_credits: int
+    expected_graduation: str
+    projected_graduation: str | None
+    semesters: list[SemesterOut]
+    progress: list[ProgramProgressOut]
+    warnings: list[str]
+
+    @classmethod
+    def from_domain(cls, plan: Plan) -> PlanOut:
+        return cls(
+            disclaimer=plan.disclaimer,
+            on_track=plan.on_track,
+            credits_earned=plan.credits_earned,
+            projected_total_credits=plan.projected_total_credits,
+            expected_graduation=str(plan.expected_graduation),
+            projected_graduation=str(plan.projected_graduation)
+            if plan.projected_graduation
+            else None,
+            semesters=[
+                SemesterOut(
+                    term=str(s.term),
+                    credits=s.credits,
+                    items=[
+                        PlannedItemOut(
+                            label=i.label,
+                            credits=i.credits,
+                            kind=i.kind.value,
+                            course_id=i.course_id,
+                            reasons=list(i.reasons),
+                            flexible=i.flexible,
+                        )
+                        for i in s.items
+                    ],
+                )
+                for s in plan.semesters
+            ],
+            progress=[
+                ProgramProgressOut(
+                    program_id=pp.program.id,
+                    name=pp.program.name,
+                    status=pp.program.status,
+                    satisfied=pp.satisfied,
+                    satisfied_count=pp.satisfied_count,
+                    total=len(pp.requirements),
+                    requirements=[
+                        RequirementProgressOut(
+                            id=rp.requirement.id,
+                            name=rp.requirement.name,
+                            description=rp.requirement.matcher.describe(),
+                            satisfied=rp.satisfied,
+                            applied=list(rp.applied),
+                            missing_courses=list(rp.missing_courses),
+                            remaining_courses=rp.remaining_count,
+                            remaining_credits=rp.remaining_credits,
+                        )
+                        for rp in pp.requirements
+                    ],
+                )
+                for pp in plan.progress
+            ],
+            warnings=list(plan.warnings),
+        )
+
+
+class PlanSemesterIn(BaseModel):
+    term: str = Field(examples=["Spring 2028"])
+    courses: list[str] = Field(max_length=12)
+
+
+class ValidatePlanIn(BaseModel):
+    completed_courses: list[CompletedCourseIn] = Field(default_factory=list, max_length=200)
+    semesters: list[PlanSemesterIn] = Field(max_length=16)
+    max_credits_per_semester: int = Field(18, ge=3, le=24)
+
+
+class PlanIssueOut(BaseModel):
+    severity: str
+    message: str
+    term: str | None
+    course_id: str | None
+
+    @classmethod
+    def from_domain(cls, issue: PlanIssue) -> PlanIssueOut:
+        return cls(
+            severity=issue.severity,
+            message=issue.message,
+            term=str(issue.term) if issue.term else None,
+            course_id=issue.course_id,
+        )
+
+
+# ----------------------------------------------------------------------------- enrollment
+
+
+class SnapshotOut(BaseModel):
+    section_id: str
+    captured_at: datetime
+    status: str
+    capacity: int
+    enrolled: int
+    open_seats: int
+    unrestricted_open_seats: int
+    reserved_open_seats: int
+    waitlist_capacity: int
+    waitlist_count: int
+    source: str
+
+    @classmethod
+    def from_domain(cls, s: EnrollmentSnapshot) -> SnapshotOut:
+        return cls(
+            section_id=s.section_id,
+            captured_at=s.captured_at,
+            status=s.status.value,
+            capacity=s.capacity,
+            enrolled=s.enrolled,
+            open_seats=s.open_seats,
+            unrestricted_open_seats=s.unrestricted_open_seats,
+            reserved_open_seats=s.reserved_open_seats,
+            waitlist_capacity=s.waitlist_capacity,
+            waitlist_count=s.waitlist_count,
+            source=s.source,
+        )
+
+
+class SectionAvailabilityOut(BaseModel):
+    section: SectionOut
+    snapshot: SnapshotOut | None
+
+
+class TrendOut(BaseModel):
+    snapshots_analyzed: int
+    span_hours: float
+    seat_openings: int
+    students_cleared: int
+    cleared_per_day: float
+
+
+class AlternativeOut(BaseModel):
+    section: SectionOut
+    snapshot: SnapshotOut | None
+    fits_schedule: bool
+
+
+class InsightOut(BaseModel):
+    section: SectionOut
+    snapshot: SnapshotOut | None
+    trend: TrendOut | None
+    trend_note: str
+    alternatives: list[AlternativeOut]
+    actions: list[str]
+    data_notice: str = (
+        "Enrollment data is SIMULATED for development. HeelPlan does not yet have "
+        "authorized access to live UNC enrollment data."
+    )
+
+    @classmethod
+    def from_domain(cls, i: WaitlistInsight) -> InsightOut:
+        t = i.trend
+        return cls(
+            section=SectionOut.from_domain(i.section),
+            snapshot=SnapshotOut.from_domain(i.snapshot) if i.snapshot else None,
+            trend=TrendOut(
+                snapshots_analyzed=t.snapshots_analyzed,
+                span_hours=t.span_hours,
+                seat_openings=t.seat_openings,
+                students_cleared=t.students_cleared,
+                cleared_per_day=t.cleared_per_day,
+            )
+            if t
+            else None,
+            trend_note=i.trend_note,
+            alternatives=[
+                AlternativeOut(
+                    section=SectionOut.from_domain(a.section),
+                    snapshot=SnapshotOut.from_domain(a.snapshot) if a.snapshot else None,
+                    fits_schedule=a.fits_schedule,
+                )
+                for a in i.alternatives
+            ],
+            actions=list(i.actions),
+        )
+
+
+class WatchIn(BaseModel):
+    # TEMPORARY: user_id comes from the request body until Phase 3 auth exists.
+    # Never trust a client-supplied user id in production. See docs/tech-debt.md.
+    user_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")
+    section_id: str = Field(min_length=1, max_length=64)
+
+
+class ChangeOut(BaseModel):
+    section_id: str
+    kind: str
+    detected_at: datetime
+    message: str
+
+    @classmethod
+    def from_domain(cls, c: EnrollmentChange) -> ChangeOut:
+        return cls(
+            section_id=c.section_id, kind=c.kind.value, detected_at=c.detected_at, message=c.message
+        )
+
+
+class PollOut(BaseModel):
+    simulated_time: datetime | None
+    snapshots_recorded: int
+    changes: list[ChangeOut]
+    notifications_sent: int
+    error: str | None

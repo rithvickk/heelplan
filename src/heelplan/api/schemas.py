@@ -8,12 +8,12 @@ Pydantic validates everything that crosses the network boundary.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, time
 from typing import Any
 
 from pydantic import BaseModel, Field
 
-from heelplan.catalog.models import Course, Section
+from heelplan.catalog.models import Course, Section, Weekday
 from heelplan.common import Grade, Term
 from heelplan.enrollment.history import EnrollmentChange
 from heelplan.enrollment.insights import WaitlistInsight
@@ -22,6 +22,7 @@ from heelplan.planning.impact import BlockedCourse, DelayResult
 from heelplan.planning.models import CompletedCourse, Plan, PlanIssue, StudentProfile
 from heelplan.prerequisites.expressions import describe, to_data
 from heelplan.requirements.models import Program
+from heelplan.scheduling.generator import Preferences, ScheduleSearchResult
 
 # ----------------------------------------------------------------------------- catalog
 
@@ -494,3 +495,64 @@ class PollOut(BaseModel):
     changes: list[ChangeOut]
     notifications_sent: int
     error: str | None
+
+
+# ----------------------------------------------------------------------------- schedules
+
+
+class SchedulePreferencesIn(BaseModel):
+    earliest_start: str | None = Field(
+        None, pattern=r"^\d{2}:\d{2}$", examples=["10:00"], description="Avoid classes before"
+    )
+    free_days: str = Field("", pattern=r"^[MTWRFmtwrf]*$", examples=["F"], description="MTWRF")
+    preferred_instructors: list[str] = Field(default_factory=list, max_length=10)
+    minimize_gaps: bool = True
+    avoid_full_sections: bool = Field(
+        True, description="Rank sections with no open seat lower (they're still allowed)"
+    )
+
+    def to_domain(self) -> Preferences:
+        return Preferences(
+            earliest_start=time.fromisoformat(self.earliest_start) if self.earliest_start else None,
+            free_days=Weekday.parse_days(self.free_days),
+            preferred_instructors=frozenset(self.preferred_instructors),
+            minimize_gaps=self.minimize_gaps,
+        )
+
+
+class ScheduleRequestIn(BaseModel):
+    term: str = Field(examples=["Spring 2027"])
+    courses: list[str] = Field(min_length=1, max_length=8, examples=[["COMP 210", "MATH 232"]])
+    preferences: SchedulePreferencesIn = Field(
+        default_factory=lambda: SchedulePreferencesIn.model_validate({})
+    )
+    limit: int = Field(5, ge=1, le=20)
+
+
+class RankedScheduleOut(BaseModel):
+    penalty: int = Field(description="Lower is better")
+    notes: list[str]
+    sections: list[SectionOut]
+
+
+class ScheduleSearchOut(BaseModel):
+    schedules: list[RankedScheduleOut]
+    missing_courses: list[str] = Field(description="Requested courses with no sections this term")
+    combinations_found: int
+    truncated: bool
+
+    @classmethod
+    def from_domain(cls, result: ScheduleSearchResult) -> ScheduleSearchOut:
+        return cls(
+            schedules=[
+                RankedScheduleOut(
+                    penalty=s.penalty,
+                    notes=list(s.notes),
+                    sections=[SectionOut.from_domain(x) for x in s.sections],
+                )
+                for s in result.schedules
+            ],
+            missing_courses=list(result.missing),
+            combinations_found=result.combinations_found,
+            truncated=result.truncated,
+        )

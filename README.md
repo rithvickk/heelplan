@@ -21,6 +21,7 @@ flags prerequisite and requirement gaps, and helps you get into full classes.
 | Time-conflict detection | `src/heelplan/scheduling/` |
 | **Waitlist helper**: status, trend, alternatives, next steps | `GET /enrollment/sections/{id}/insight` |
 | Watchlists with deduplicated, retried notifications | `src/heelplan/enrollment/` |
+| **Schedule builder**: every conflict-free section combination, ranked by preferences | `POST /schedules/generate` · `src/heelplan/scheduling/generator.py` |
 | Dev web UI | `http://127.0.0.1:8000/` |
 
 ## Quick start (Windows PowerShell; macOS/Linux notes inline)
@@ -71,7 +72,7 @@ src/heelplan/
   prerequisites/     expressions.py (AND/OR trees) and graph.py (DAG, topo sort)
   requirements/      Program/Requirement models; evaluator
   planning/          planner.py (generation) and validation.py
-  scheduling/        conflict detection (schedule generator comes in Phase 5)
+  scheduling/        conflict detection; generator.py (backtracking schedule builder)
   enrollment/        snapshots, sources (simulated), history, watchlist, monitor, insights
   ingest/            JSON loaders (later: DB import, catalog scrapers with permission)
   api/               FastAPI: schemas, routes, container (wiring), main (factory)

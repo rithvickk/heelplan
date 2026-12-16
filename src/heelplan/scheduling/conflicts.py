@@ -1,7 +1,7 @@
 """Weekly schedule conflict detection.
 
-Phase 5 builds a schedule *generator* on top of this (backtracking search over
-section combinations). See docs/learning-path.md; that's one of your exercises.
+``scheduling/generator.py`` builds on this: a backtracking search over section
+combinations that uses ``fits_schedule`` to prune.
 """
 
 from __future__ import annotations

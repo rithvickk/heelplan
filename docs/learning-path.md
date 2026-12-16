@@ -76,8 +76,13 @@ Real advisors front-load them.
   slots *before* courses get scheduled? What breaks?
 - Write a test that fails today: "no gen-ed placeholder lands after year 2 for a first-year".
 
-### Milestone C: Schedule generator (backtracking, ~2 weeks)
-**Goal:** given required courses for one term, generate all conflict-free section combinations, ranked.
+### Milestone C: Schedule generator (backtracking) ✅ built in PR #3
+**Now a study + rebuild exercise.** Read `scheduling/generator.py` with its tests open, then
+delete `_Search.run` and `score` and rebuild them from the tests. The original brief is below.
+Stretches you still own: linked lecture/lab sections, walking time between buildings, and a
+"lock this section" option.
+
+**Original goal:** given required courses for one term, generate all conflict-free section combinations, ranked.
 - Pseudocode:
   ```
   def search(i, chosen):

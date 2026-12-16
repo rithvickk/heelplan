@@ -17,7 +17,8 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [ ] Planner: explain *why* each semester is ordered as it is
 - [ ] Non-course prerequisites (class standing, program admission, instructor permission)
 - [ ] Course credit ranges (e.g. 1-3 credits) and repeatable courses
-- [ ] Schedule generator: backtracking over sections with conflict pruning, ranked by preferences
+- [x] Schedule generator: backtracking over sections with conflict pruning, ranked by preferences (#3)
+- [ ] Schedule generator: linked sections (a lab that must go with a specific lecture)
 - [ ] Walking time between buildings in conflict detection
 - [ ] Drag-and-drop planner UI
 - [ ] Email notifier + notification preferences (Phase 6)

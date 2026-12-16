@@ -108,6 +108,18 @@
     <button id="insight-btn">Check this section</button>
     <div id="insight"></div>
   </section>
+  <section class="card">
+    <h2>4. Schedule builder</h2>
+    <p class="muted">List the courses you want next term. HeelPlan finds every combination of sections with no time conflicts and ranks them by your preferences. <strong>Sections are simulated.</strong></p>
+    <div class="row">
+      <div><label for="sched-term">Term</label><input id="sched-term" value="Spring 2027"></div>
+      <div><label for="sched-courses">Courses (comma-separated)</label><input id="sched-courses" value="COMP 210, COMP 211, MATH 232"></div>
+      <div><label for="sched-start">No classes before</label><input id="sched-start" type="time" value="10:00"></div>
+      <div><label for="sched-free">Days to keep free (MTWRF)</label><input id="sched-free" value="F" maxlength="5"></div>
+    </div>
+    <button id="sched-btn">Find schedules</button>
+    <div id="sched-result"></div>
+  </section>
 </main>
 
 <script>
@@ -273,6 +285,35 @@ $("insight-btn").addEventListener("click", showInsight);
 $("delay-btn").addEventListener("click", showDelay);
 loadPrograms().catch(e => $("programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
 loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "error", textContent: e.message })));
+
+async function buildSchedules() {
+  const out = $("sched-result");
+  out.replaceChildren(el("p", { className: "muted", textContent: "Searching…" }));
+  try {
+    const data = await api("/schedules/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        term: $("sched-term").value,
+        courses: $("sched-courses").value.split(",").map(c => c.trim()).filter(Boolean),
+        preferences: { earliest_start: $("sched-start").value || null, free_days: $("sched-free").value.trim() },
+      }),
+    });
+    const nodes = [el("p", { className: "muted", textContent:
+      `${data.combinations_found} conflict-free combination(s)${data.truncated ? " (search stopped early)" : ""}. Lower penalty is better.` })];
+    for (const c of data.missing_courses) nodes.push(el("p", { className: "warn", textContent: `⚠ ${c} has no sections this term.` }));
+    if (!data.schedules.length) nodes.push(el("p", { className: "error", textContent: "No combination fits without a time conflict." }));
+    nodes.push(el("div", { className: "semesters" }, ...data.schedules.map((sch, n) => el("div", { className: "sem" },
+      el("h3", {}, el("span", { textContent: `Option ${n + 1}` }), el("span", { textContent: `penalty ${sch.penalty}` })),
+      el("ul", {}, ...sch.sections.map(s => el("li", { textContent:
+        `${s.course_id}-${s.section_number} · ${s.meetings.map(m => `${m.days} ${m.start}-${m.end}`).join(", ")}` }))),
+      ...sch.notes.map(note => el("p", { className: "warn", textContent: note }))))));
+    out.replaceChildren(...nodes);
+  } catch (err) {
+    out.replaceChildren(el("p", { className: "error", textContent: err.message }));
+  }
+}
+$("sched-btn").addEventListener("click", buildSchedules);
 </script>
 </body>
 </html>

@@ -9,16 +9,14 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [ ] Phase 3: user accounts (registration, login, password hashing via a library), saved plans
 - [ ] Phase 3: watchlists tied to authenticated users (remove `user_id` from request bodies)
 - [ ] Phase 4: React + TS frontend: catalog, planner grid, plan validation feedback
-- [ ] Phase 7: Docker, deploy, CI/CD to a host, basic monitoring
+- [ ] Phase 7: deploy, CD to a host, basic monitoring (Docker image + CI build: done in #1)
 
 ## Improvements
-- [x] Planner: front-load gen eds instead of leaving them for the end (#4)
 - [ ] Planner: balance credits per semester; front-load gen eds even for heavy double majors
 - [ ] Planner: honor a target graduation term and summer sessions
 - [ ] Planner: explain *why* each semester is ordered as it is
 - [ ] Non-course prerequisites (class standing, program admission, instructor permission)
 - [ ] Course credit ranges (e.g. 1-3 credits) and repeatable courses
-- [x] Schedule generator: backtracking over sections with conflict pruning, ranked by preferences (#3)
 - [ ] Schedule generator: linked sections (a lab that must go with a specific lecture)
 - [ ] Walking time between buildings in conflict detection
 - [ ] Drag-and-drop planner UI
@@ -37,3 +35,6 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [x] v0.1 domain core, API, sample data, dev UI, CI (initial scaffold)
 - [x] Release polish: Dockerfile, CI on 3.12 + 3.14, image smoke test (#1)
 - [x] "What if I delay this course?": `GET /courses/{s}/{n}/impact`, `POST /plans/delay` (#2)
+- [x] Schedule builder: backtracking over sections with conflict pruning, ranked by preferences (#3)
+- [x] Planner: front-load gen eds instead of leaving them for the end (#4)
+- [x] v0.2.0: README, screenshots, license, release (#5)

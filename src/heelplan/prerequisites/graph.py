@@ -137,6 +137,29 @@ class DependencyGraph:
                 frontier.extend(edges.get(node, ()))
         return seen
 
+    def longest_distances_from(self, start: str) -> dict[str, int]:
+        """For every descendant of ``start``: the most edges on any path from ``start``.
+
+        That number is the minimum count of semesters that course must come after
+        ``start``: with ``A -> B -> C`` and ``A -> C``, C is at distance 2, because the
+        longer route through B is the one that constrains it.
+
+        Longest paths are NP-hard in general graphs, but easy in a DAG: process
+        nodes in topological order and relax each edge once (dynamic programming).
+        """
+        if start not in self._nodes:
+            return {}
+        reachable = self.descendants(start)
+        distance: dict[str, int] = {start: 0}
+        for node in self.topological_order():
+            if node not in distance:
+                continue  # not reachable from start (or start comes later in the order)
+            for nxt in self._successors.get(node, ()):
+                if nxt in reachable:
+                    distance[nxt] = max(distance.get(nxt, 0), distance[node] + 1)
+        del distance[start]
+        return distance
+
     def chain_heights(self) -> dict[str, int]:
         """Length of the longest chain of courses that *follow* each node.
 

@@ -7,9 +7,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from heelplan.api.container import AppContainer, get_container
-from heelplan.api.schemas import CourseOut, SectionOut
+from heelplan.api.schemas import CourseImpactOut, CourseOut, SectionOut
 from heelplan.catalog.search import search_courses
 from heelplan.common import Term
+from heelplan.planning.impact import blocked_by
 
 router = APIRouter(prefix="/courses", tags=["catalog"])
 Container = Annotated[AppContainer, Depends(get_container)]
@@ -67,3 +68,14 @@ def list_sections(
     return [
         SectionOut.from_domain(s) for s in container.catalog.sections(course.course_id, parsed_term)
     ]
+
+
+@router.get("/{subject}/{number}/impact", response_model=CourseImpactOut)
+def course_impact(subject: str, number: str, container: Container) -> CourseImpactOut:
+    """Which courses depend on this one, and how many terms after it each can start."""
+    course = container.catalog.get(f"{subject} {number}")
+    if course is None:
+        raise HTTPException(status_code=404, detail=f"Course {subject} {number} not found")
+    blocked = blocked_by(container.graph, course.course_id)
+    titles = {c.course_id: c.title for c in container.catalog.courses()}
+    return CourseImpactOut.from_domain(course.course_id, blocked, titles)

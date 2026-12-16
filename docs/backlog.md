@@ -12,7 +12,8 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [ ] Phase 7: Docker, deploy, CI/CD to a host, basic monitoring
 
 ## Improvements
-- [ ] Planner: front-load gen eds instead of leaving them for the end; balance credits per semester
+- [x] Planner: front-load gen eds instead of leaving them for the end (#4)
+- [ ] Planner: balance credits per semester; front-load gen eds even for heavy double majors
 - [ ] Planner: honor a target graduation term and summer sessions
 - [ ] Planner: explain *why* each semester is ordered as it is
 - [ ] Non-course prerequisites (class standing, program admission, instructor permission)

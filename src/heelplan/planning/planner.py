@@ -16,6 +16,13 @@ The algorithm, in five passes (each one is a method below):
    but not guaranteed optimal; Phase 5 compares it with a constraint solver.
 5. **Fill.** Place placeholders and free electives into the lightest semesters until
    the plan reaches 120 credits.
+
+**Front-loading gen eds.** Advisors want general education done early, but steps 4-5
+on their own push gen-ed placeholders to whatever room is left at the end. So steps 4-5
+run several times: first reserving up to two gen-ed slots per semester *before* courses
+are scheduled, then one, then none (the plain greedy plan). The most front-loaded
+attempt wins, as long as it's no worse than the plain plan: no extra unscheduled
+courses, no later graduation, and no later finish for required courses.
 """
 
 from __future__ import annotations
@@ -47,6 +54,8 @@ MAX_COURSES_PER_SUBJECT_PER_SEMESTER = 3
 # minimum. The plan is "what's possible", not a prediction.
 _ASSUMED_GRADE = Grade.A
 _PROGRAM_ORDER = {ProgramKind.MAJOR: 0, ProgramKind.MINOR: 1, ProgramKind.GEN_ED: 2}
+# Gen-ed slots reserved per semester, most aggressive first. 0 = the plain greedy plan.
+FRONT_LOAD_LEVELS = (2, 1, 0)
 
 
 class UnknownProgramError(KeyError):
@@ -63,12 +72,40 @@ def semesters_until_graduation(class_year: int, next_term: Term) -> int:
 
 
 @dataclass
+class _Attempt:
+    """One run of steps 4-5 with a given number of reserved gen-ed slots per semester."""
+
+    semesters: list[PlannedSemester]
+    unscheduled: set[str]
+    warnings: list[str]
+
+    def quality(self) -> tuple[int, Term | None, Term | None]:
+        """Lower is better: (unscheduled courses, last term, last required course's term)."""
+        required = [
+            s.term
+            for s in self.semesters
+            for i in s.items
+            if i.kind is ItemKind.COURSE and not i.flexible
+        ]
+        last = self.semesters[-1].term if self.semesters else None
+        return len(self.unscheduled), last, max(required, default=None)
+
+
+def _no_worse(candidate: _Attempt, baseline: _Attempt) -> bool:
+    mine, base = candidate.quality(), baseline.quality()
+    if mine[0] > base[0]:
+        return False
+    return all(m is None or b is None or m <= b for m, b in zip(mine[1:], base[1:], strict=True))
+
+
+@dataclass
 class _Selection:
     """Courses chosen for the plan, why each was chosen, plus unfillable slots."""
 
     reasons: dict[str, list[str]] = field(default_factory=dict)
     flexible: set[str] = field(default_factory=set)
     placeholders: list[PlannedItem] = field(default_factory=list)
+    gen_ed_placeholders: list[PlannedItem] = field(default_factory=list)  # front-loaded
 
     def add(self, course_id: str, reason: str, *, flexible: bool = False) -> None:
         is_new = course_id not in self.reasons
@@ -117,21 +154,18 @@ class DegreePlanner:
         # 3. Close over prerequisites
         self._add_prerequisites(selection, grades, passed, warnings)
 
-        # 4. Schedule
+        # 4 + 5. Schedule and fill, trying to front-load gen eds (see module docstring)
         expected = semesters_until_graduation(profile.class_year, profile.next_term)
         limit = expected + profile.extra_semesters_allowed
-        semesters, unscheduled = self._schedule_courses(
-            profile, selection, grades, expected, limit, warnings
-        )
-
-        # 5. Fill
         earned = self._credits_earned(profile, passed, warnings)
-        for placeholder in selection.placeholders:
-            self._place(placeholder, semesters, profile, limit, warnings)
-        self._add_free_electives(semesters, earned, profile, limit, warnings)
-
-        while semesters and not semesters[-1].items:
-            semesters.pop()
+        attempts = [
+            self._schedule_and_fill(profile, selection, grades, earned, expected, limit, level)
+            for level in FRONT_LOAD_LEVELS
+        ]
+        baseline = attempts[-1]
+        chosen = next(a for a in attempts if _no_worse(a, baseline))
+        semesters, unscheduled = chosen.semesters, chosen.unscheduled
+        warnings.extend(chosen.warnings)
         for semester in semesters:
             semester.items.sort(key=lambda i: (i.kind is ItemKind.PLACEHOLDER, i.label))
 
@@ -163,6 +197,39 @@ class DegreePlanner:
 
     # ------------------------------------------------------------------ helpers
 
+    def _schedule_and_fill(
+        self,
+        profile: StudentProfile,
+        selection: _Selection,
+        grades: Mapping[str, Grade],
+        earned: int,
+        expected: int,
+        limit: int,
+        gen_eds_per_semester: int,
+    ) -> _Attempt:
+        warnings: list[str] = []
+        per_semester = min(
+            gen_eds_per_semester, profile.max_credits_per_semester // PLACEHOLDER_CREDITS
+        )
+        reserved: dict[int, list[PlannedItem]] = {}
+        leftover = list(selection.gen_ed_placeholders)
+        if per_semester > 0:
+            index = 0
+            while leftover and index < expected:
+                reserved[index] = leftover[:per_semester]
+                leftover = leftover[per_semester:]
+                index += 1
+
+        semesters, unscheduled = self._schedule_courses(
+            profile, selection, grades, expected, limit, warnings, reserved
+        )
+        for placeholder in leftover + selection.placeholders:
+            self._place(placeholder, semesters, profile, limit, warnings)
+        self._add_free_electives(semesters, earned, profile, limit, warnings)
+        while semesters and not semesters[-1].items:
+            semesters.pop()
+        return _Attempt(semesters, unscheduled, warnings)
+
     def _resolve_programs(self, program_ids: Iterable[str]) -> list[Program]:
         ids = list(dict.fromkeys(program_ids))  # de-duplicate, keep order
         unknown = [pid for pid in ids if pid not in self._programs]
@@ -189,6 +256,11 @@ class DegreePlanner:
     ) -> None:
         program = program_progress.program
         used = {c for rp in program_progress.requirements for c in rp.applied}
+        placeholders = (
+            selection.gen_ed_placeholders
+            if program.kind is ProgramKind.GEN_ED
+            else selection.placeholders
+        )
 
         for rp in program_progress.requirements:
             if rp.satisfied:
@@ -203,7 +275,7 @@ class DegreePlanner:
                         used.add(course_id)
                     else:
                         warnings.append(f"{reason} lists {course_id}, which isn't in the catalog.")
-                        selection.placeholders.append(
+                        placeholders.append(
                             PlannedItem(
                                 course_id,
                                 PLACEHOLDER_CREDITS,
@@ -253,7 +325,7 @@ class DegreePlanner:
                     else math.ceil(need_credits / PLACEHOLDER_CREDITS)
                 )
                 for _ in range(slots):
-                    selection.placeholders.append(
+                    placeholders.append(
                         PlannedItem(
                             label=f"{req.name}: {req.matcher.describe()}",
                             credits=PLACEHOLDER_CREDITS,
@@ -313,7 +385,9 @@ class DegreePlanner:
         expected: int,
         limit: int,
         warnings: list[str],
+        reserved: Mapping[int, list[PlannedItem]],
     ) -> tuple[list[PlannedSemester], set[str]]:
+        """Step 4. ``reserved`` holds items placed in a semester before any course is."""
         pending = {c for c in selection.reasons if c in self._catalog}
         heights: dict[str, int] = {}
         try:
@@ -329,7 +403,7 @@ class DegreePlanner:
         for index in range(limit):
             if not pending and index >= expected:
                 break
-            semester = PlannedSemester(term)
+            semester = PlannedSemester(term, list(reserved.get(index, [])))
             self._fill_semester(
                 semester,
                 pending,

@@ -132,3 +132,68 @@ def test_invalid_profiles_rejected(kwargs: dict[str, object]) -> None:
     base: dict[str, object] = {"program_ids": ("MINI",), "class_year": 1, "next_term": FALL_2027}
     with pytest.raises(ValueError):
         StudentProfile(**{**base, **kwargs})  # type: ignore[arg-type]
+
+
+# ----------------------------------------------------------------- gen-ed front-loading
+
+
+def _placeholder_terms(plan: Plan, text: str) -> list[Term]:
+    return [
+        s.term
+        for s in plan.semesters
+        for i in s.items
+        if i.kind is ItemKind.PLACEHOLDER and text in i.label
+    ]
+
+
+def _labels(plan: Plan) -> list[tuple[Term, list[str]]]:
+    return [(s.term, sorted(i.label for i in s.items)) for s in plan.semesters]
+
+
+def test_gen_ed_placeholders_are_front_loaded(planner: DegreePlanner) -> None:
+    plan = planner.generate(StudentProfile(("MINI",), 1, FALL_2027))
+    assert _placeholder_terms(plan, "Aesthetics") == [FALL_2027]
+
+
+@pytest.mark.parametrize(
+    "profile",
+    [
+        StudentProfile(("MINI",), 1, FALL_2027),
+        StudentProfile(("MINI",), 1, FALL_2027, max_credits_per_semester=9),
+        StudentProfile(("MINI",), 3, FALL_2027, extra_semesters_allowed=0),
+        StudentProfile(("MINI",), 4, Term(Season.SPRING, 2028), max_credits_per_semester=6),
+    ],
+)
+def test_front_loading_never_makes_the_plan_worse(
+    planner: DegreePlanner, profile: StudentProfile, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    improved = planner.generate(profile)
+    monkeypatch.setattr("heelplan.planning.planner.FRONT_LOAD_LEVELS", (0,))
+    plain = planner.generate(profile)
+
+    def last(plan: Plan) -> Term | None:
+        return plan.projected_graduation
+
+    assert len(improved.warnings) <= len(plain.warnings)
+    assert improved.on_track or not plain.on_track
+    if last(improved) and last(plain):
+        assert last(improved) <= last(plain)
+
+
+def test_front_loading_falls_back_when_it_would_crowd_out_courses(
+    planner: DegreePlanner, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # One semester left at 6 credits: reserving gen-ed slots would leave no room for
+    # the required courses, so the planner must keep the plain plan.
+    profile = StudentProfile(
+        ("MINI",),
+        4,
+        Term(Season.SPRING, 2028),
+        completed=(CompletedCourse("COMP 110", "A"), CompletedCourse("COMP 210", "A")),
+        max_credits_per_semester=6,
+        extra_semesters_allowed=0,
+    )
+    improved = planner.generate(profile)
+    monkeypatch.setattr("heelplan.planning.planner.FRONT_LOAD_LEVELS", (0,))
+    assert _labels(improved) == _labels(planner.generate(profile))
+    assert any(i.course_id == "COMP 211" for s in improved.semesters for i in s.items)

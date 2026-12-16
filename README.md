@@ -25,7 +25,7 @@ flags prerequisite and requirement gaps, and helps you get into full classes.
 ## Quick start (Windows PowerShell; macOS/Linux notes inline)
 
 ```powershell
-git clone <your-repo-url> heelplan; cd heelplan
+git clone https://github.com/rithvickk/heelplan.git; cd heelplan
 python -m venv .venv
 .venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"             # installs the app + test/lint tools, editable
@@ -35,6 +35,16 @@ uvicorn heelplan.api.main:create_app --factory --reload
 ```
 
 Then open <http://127.0.0.1:8000> (the UI) or <http://127.0.0.1:8000/docs> (interactive API docs).
+
+### Or run it in Docker
+
+```powershell
+docker build -t heelplan .
+docker run --rm -p 8000:8000 heelplan
+```
+
+The image is a two-stage build (see `Dockerfile`): build a wheel, then install only the
+wheel and `data/` into a slim image that runs as a non-root user.
 
 ## Everyday commands
 
@@ -48,7 +58,8 @@ ruff format .               # auto-format
 mypy                        # static type check (strict)
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, mypy, and tests on every push and pull request.
+CI (`.github/workflows/ci.yml`) runs lint, format check, mypy, and tests on Python 3.12 and 3.14,
+then builds the Docker image and smoke-tests `/health`, on every push and pull request.
 
 ## Project layout
 

@@ -40,7 +40,7 @@ common  ◄── prerequisites.expressions ◄── catalog ◄── prerequi
 
 **Generate a plan** (`POST /plans/generate`)
 1. `StudentProfileIn` (Pydantic) validates the JSON and converts it to a domain `StudentProfile`.
-2. `DegreePlanner.generate` runs five passes (evaluate, select, close over prerequisites, schedule, fill). See the module docstring in `planning/planner.py`.
+2. `DegreePlanner.generate` runs five passes (evaluate, select, close over prerequisites, schedule, fill). Schedule + fill run up to three times, reserving 2, 1, then 0 gen-ed slots per semester, and keep the most front-loaded plan that is no worse than the plain one. See the module docstring in `planning/planner.py`.
 3. `PlanOut.from_domain` converts the result back to JSON.
 
 **What if I delay a course?** (`GET /courses/{s}/{n}/impact`, `POST /plans/delay`)

@@ -7,10 +7,10 @@ Package layout (see docs/architecture.md):
 - ``prerequisites``  AND/OR prerequisite trees and the course dependency graph
 - ``requirements``   degree programs and requirement evaluation
 - ``planning``       multi-semester plan generation and validation
-- ``scheduling``     weekly schedule conflict detection
+- ``scheduling``     weekly schedule conflict detection and the schedule builder
 - ``enrollment``     seat/waitlist snapshots, change detection, watchlists, insights
 - ``ingest``         loading data from files (later: databases, external sources)
 - ``api``            FastAPI HTTP layer: the only package that knows about HTTP
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

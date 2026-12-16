@@ -1,28 +1,59 @@
 # HeelPlan
 
-Course planning for UNC Chapel Hill students. Tell HeelPlan your programs, year,
-credits, and completed courses. It builds a semester-by-semester plan to graduation,
-flags prerequisite and requirement gaps, and helps you get into full classes.
+[![CI](https://github.com/rithvickk/heelplan/actions/workflows/ci.yml/badge.svg)](https://github.com/rithvickk/heelplan/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![mypy strict](https://img.shields.io/badge/types-mypy%20strict-informational)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-> **Not an official degree audit.** Degree requirements and course data in `data/`
-> are **unverified drafts**, and enrollment numbers are **simulated**. Always confirm
-> with your advisor and UNC's official tools.
+**A course-planning assistant for UNC Chapel Hill students.** Tell it your major, class
+year, and the courses you've taken. HeelPlan builds a semester-by-semester plan to
+graduation, shows what slips if you delay a course, finds every conflict-free weekly
+schedule for next term, and helps you get into full classes.
 
-## What works today (v0.1)
+![Generated four-year plan with a what-if delay analysis](docs/images/plan.png)
 
-| Feature | Where |
-|---|---|
-| Course catalog search and filter | `GET /courses` · `src/heelplan/catalog/` |
-| AND/OR prerequisite engine with minimum grades | `src/heelplan/prerequisites/` |
-| Degree requirements (CS B.S., CS B.A., BSBA, IDEAs gen eds) as data | `data/programs/` · `src/heelplan/requirements/` |
-| **Plan generator**: semesters to graduation, 120 credits, retakes, AP credit | `POST /plans/generate` · `src/heelplan/planning/planner.py` |
-| Plan validator for student-built plans | `POST /plans/validate` |
-| **What if I delay a course?** Dependents and cascading slips | `GET /courses/{s}/{n}/impact` · `POST /plans/delay` · `src/heelplan/planning/impact.py` |
-| Time-conflict detection | `src/heelplan/scheduling/` |
-| **Waitlist helper**: status, trend, alternatives, next steps | `GET /enrollment/sections/{id}/insight` |
-| Watchlists with deduplicated, retried notifications | `src/heelplan/enrollment/` |
-| **Schedule builder**: every conflict-free section combination, ranked by preferences | `POST /schedules/generate` · `src/heelplan/scheduling/generator.py` |
-| Dev web UI | `http://127.0.0.1:8000/` |
+> **Not an official degree audit.** Degree requirements and course data in `data/` are
+> **unverified drafts**, and section times and enrollment numbers are **simulated**.
+> Always confirm with your advisor and UNC's official tools.
+
+## Features
+
+| | Feature | How it works |
+|---|---|---|
+| 🗓️ | **Plan to graduation**: semesters, 120 credits, retakes, AP credit, double majors | Greedy list scheduling by prerequisite chain height, with gen eds front-loaded when that costs nothing |
+| 🔀 | **What if I delay a course?** | Longest-path DP on the prerequisite DAG, plus a fixed-point cascade over your plan |
+| 🧩 | **Schedule builder**: every conflict-free combination of sections, ranked | Backtracking search, most-constrained course first, penalty scoring with explanations |
+| 🎟️ | **Waitlist helper**: seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
+| ✅ | **Plan validator** for plans you build yourself | AND/OR prerequisite trees with minimum grades |
+| 📚 | **Degree requirements as data**: CS B.S., CS B.A., BSBA, IDEAs in Action gen eds | One JSON file per program per catalog year |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/schedule.png" alt="Schedule builder ranking conflict-free section combinations"></td>
+<td width="50%"><img src="docs/images/waitlist.png" alt="Waitlist helper showing seat status and advice"></td>
+</tr>
+</table>
+
+## Engineering highlights
+
+- **Framework-free domain core.** Planning, prerequisites, and scheduling are plain Python
+  with no FastAPI or database imports, so all 167 tests run in about two seconds
+  ([architecture](docs/architecture.md), [ADR 0001](docs/adr/0001-modular-monolith-framework-free-domain.md)).
+- **Prerequisites are expression trees** (`AllOf` / `AnyOf` / `CourseReq` with minimum grades),
+  and the dependency graph is derived from them ([ADR 0002](docs/adr/0002-prerequisites-as-expression-trees.md)).
+- **Algorithms:** Kahn's topological sort, cycle detection with three-color DFS, longest
+  paths in a DAG, greedy list scheduling, backtracking with pruning, and a top-k heap.
+- **Typed API contract.** Pydantic schemas validate everything at the edge, and OpenAPI
+  docs are generated at `/docs`.
+- **Quality gates in CI.** Ruff lint and format, `mypy --strict`, and pytest on
+  Python 3.12 and 3.14, plus a Docker build and smoke test on every pull request.
+- **Responsible data use.** No credentials, no scraping of authenticated systems, and
+  enrollment data stays simulated until access is authorized ([data sources](docs/data-sources.md)).
+
+## Roadmap
+
+PostgreSQL persistence, user accounts with saved plans, a React + TypeScript frontend,
+and verified catalog data. See [docs/backlog.md](docs/backlog.md).
 
 ## Quick start (Windows PowerShell; macOS/Linux notes inline)
 
@@ -71,12 +102,12 @@ src/heelplan/
   catalog/           Course, Section, MeetingTime; Catalog repository; search
   prerequisites/     expressions.py (AND/OR trees) and graph.py (DAG, topo sort)
   requirements/      Program/Requirement models; evaluator
-  planning/          planner.py (generation) and validation.py
+  planning/          planner.py (generation), validation.py, impact.py (what-if delays)
   scheduling/        conflict detection; generator.py (backtracking schedule builder)
   enrollment/        snapshots, sources (simulated), history, watchlist, monitor, insights
   ingest/            JSON loaders (later: DB import, catalog scrapers with permission)
   api/               FastAPI: schemas, routes, container (wiring), main (factory)
-  web/index.html     temporary UI (replaced by React in Phase 4)
+  web/index.html     dependency-free web UI (React planned in Phase 4)
 data/                courses.json, programs/*.json, sections/*.json
 tests/               mirrors src/; conftest.py holds shared fixtures
 docs/                architecture, ADRs, backlog, tech debt, data sources, learning path
@@ -101,3 +132,7 @@ Read [docs/architecture.md](docs/architecture.md) first, then [docs/learning-pat
 ## Data and ethics
 
 HeelPlan never asks for, stores, or uses UNC credentials. It does not scrape authenticated systems or automate registration. See [docs/data-sources.md](docs/data-sources.md).
+
+## License
+
+[MIT](LICENSE)

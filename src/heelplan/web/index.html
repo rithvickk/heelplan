@@ -89,6 +89,13 @@
     <div class="semesters" id="semesters"></div>
     <h2 style="margin-top:18px">Requirement progress (before this plan)</h2>
     <div id="progress" class="row"></div>
+    <h2 style="margin-top:18px">What if I delay a course?</h2>
+    <p class="muted">Push one course back a semester and see everything that slips with it.</p>
+    <div class="row">
+      <div><label for="delay-course">Course</label><select id="delay-course"></select></div>
+    </div>
+    <button id="delay-btn">Show the impact</button>
+    <div id="delay-result"></div>
   </section>
 
   <section class="card">
@@ -165,7 +172,12 @@ async function buildPlan() {
   }
 }
 
+let lastPlan = null;
 function renderPlan(plan) {
+  lastPlan = plan;
+  const planned = plan.semesters.flatMap(s => s.items.filter(i => i.course_id).map(i => i.course_id));
+  $("delay-course").replaceChildren(...planned.map(c => el("option", { value: c, textContent: c })));
+  $("delay-result").replaceChildren();
   $("disclaimer").textContent = plan.disclaimer;
   $("summary").replaceChildren(
     el("span", { className: "pill " + (plan.on_track ? "ok" : "bad"), textContent: plan.on_track ? "On track" : "Needs attention" }),
@@ -190,6 +202,33 @@ function renderPlan(plan) {
     })))));
 }
 
+async function showDelay() {
+  const out = $("delay-result");
+  if (!lastPlan) return;
+  try {
+    const data = await api("/plans/delay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        course_id: $("delay-course").value,
+        completed_courses: parseCompleted($("completed").value),
+        max_credits_per_semester: Number($("max").value),
+        semesters: lastPlan.semesters.map(s => ({
+          term: s.term,
+          courses: s.items.filter(i => i.course_id).map(i => i.course_id),
+        })),
+      }),
+    });
+    const nodes = [el("div", { className: "summary" },
+      el("span", { className: "pill " + (data.graduation_delayed ? "bad" : "ok"),
+        textContent: data.graduation_delayed ? `Graduation slips to ${data.new_last_term}` : "Graduation unchanged" }))];
+    nodes.push(el("ul", {}, ...data.shifts.map(s => el("li", { textContent: `${s.course_id}: ${s.from_term} → ${s.to_term}` }))));
+    nodes.push(...data.issues.map(i => el("p", { className: i.severity === "error" ? "error" : "warn", textContent: "⚠ " + i.message })));
+    out.replaceChildren(...nodes);
+  } catch (err) {
+    out.replaceChildren(el("p", { className: "error", textContent: err.message }));
+  }
+}
 async function loadSections() {
   const rows = await api("/enrollment/sections");
   const options = rows.map(r => {
@@ -231,6 +270,7 @@ async function showInsight() {
 
 $("plan-btn").addEventListener("click", buildPlan);
 $("insight-btn").addEventListener("click", showInsight);
+$("delay-btn").addEventListener("click", showDelay);
 loadPrograms().catch(e => $("programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
 loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "error", textContent: e.message })));
 </script>

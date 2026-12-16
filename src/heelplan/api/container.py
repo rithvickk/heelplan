@@ -26,6 +26,7 @@ from heelplan.enrollment.sources import (
 from heelplan.enrollment.watchlist import LoggingNotifier, NotificationDispatcher, Watchlist
 from heelplan.ingest.json_loader import load_catalog, load_programs
 from heelplan.planning.planner import DegreePlanner
+from heelplan.prerequisites.graph import DependencyGraph
 from heelplan.requirements.models import Program
 
 logger = logging.getLogger(__name__)
@@ -37,6 +38,7 @@ class AppContainer:
     catalog: Catalog
     programs: dict[str, Program]
     planner: DegreePlanner
+    graph: DependencyGraph
     history: EnrollmentHistory
     watchlist: Watchlist
     dispatcher: NotificationDispatcher
@@ -48,6 +50,7 @@ def build_container(settings: Settings) -> AppContainer:
     catalog, seeds = load_catalog(settings.data_dir)
     programs = load_programs(settings.data_dir)
     planner = DegreePlanner(catalog, programs, settings.default_gen_ed_program)
+    graph = DependencyGraph.from_courses(catalog.courses())
     history, watchlist = EnrollmentHistory(), Watchlist()
     dispatcher = NotificationDispatcher(LoggingNotifier())
 
@@ -73,7 +76,7 @@ def build_container(settings: Settings) -> AppContainer:
         len(programs),
     )
     return AppContainer(
-        settings, catalog, programs, planner, history, watchlist, dispatcher, source, clock
+        settings, catalog, programs, planner, graph, history, watchlist, dispatcher, source, clock
     )
 
 

@@ -1,0 +1,36 @@
+# Backlog
+
+Order matters: finish MVP items before improvements. Move items to "Done" with the PR link.
+
+## MVP (must work for beta)
+- [ ] **Verify CS B.S. requirements** for one catalog year against the official catalog; flip status to `verified`
+- [ ] Expand `courses.json` to every course referenced by verified programs (with real prerequisites)
+- [ ] Phase 2: PostgreSQL schema + SQLAlchemy + Alembic; JSON → DB import script
+- [ ] Phase 3: user accounts (registration, login, password hashing via a library), saved plans
+- [ ] Phase 3: watchlists tied to authenticated users (remove `user_id` from request bodies)
+- [ ] Phase 4: React + TS frontend: catalog, planner grid, plan validation feedback
+- [ ] Phase 7: Docker, deploy, CI/CD to a host, basic monitoring
+
+## Improvements
+- [ ] Planner: front-load gen eds instead of leaving them for the end; balance credits per semester
+- [ ] Planner: honor a target graduation term and summer sessions
+- [ ] Planner: "what if I delay COMP 210?" (use `DependencyGraph.descendants`)
+- [ ] Planner: explain *why* each semester is ordered as it is
+- [ ] Non-course prerequisites (class standing, program admission, instructor permission)
+- [ ] Course credit ranges (e.g. 1-3 credits) and repeatable courses
+- [ ] Schedule generator: backtracking over sections with conflict pruning, ranked by preferences
+- [ ] Walking time between buildings in conflict detection
+- [ ] Drag-and-drop planner UI
+- [ ] Email notifier + notification preferences (Phase 6)
+- [ ] Celery + Redis scheduled polling (Phase 6)
+- [ ] Structured JSON logging + request IDs (Phase 7)
+
+## Future (only after real usage)
+- [ ] Enrollment analytics dashboard (needs real, authorized historical data)
+- [ ] Seat-availability probability estimates
+- [ ] OR-Tools CP-SAT schedule optimization; compare with the greedy planner
+- [ ] Course recommendations by interests and career goals
+- [ ] More majors and minors
+
+## Done
+- [x] v0.1 domain core, API, sample data, dev UI, CI (initial scaffold)

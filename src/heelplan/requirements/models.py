@@ -1,0 +1,128 @@
+"""Degree requirement models.
+
+A ``Program`` (CS B.S., the gen-ed curriculum, a minor) is an ordered list of
+``Requirement``s, versioned by catalog year. Each requirement says *how many* of
+*which* courses are needed:
+
+- ALL      every listed course             ("COMP 110, 210, 211, 301")
+- CHOOSE   ``count`` matching courses       ("five COMP courses numbered 420+")
+- CREDITS  ``credits`` of matching courses  ("9 credits of BUSI 500+")
+
+"Which courses" is a ``CourseMatcher``: an explicit list, a subject plus level
+range, a gen-ed attribute, or a combination of these. Adding a new major means
+writing a new JSON file, not new code. That is the extensibility requirement.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+
+from heelplan.catalog.models import Course
+from heelplan.common import normalize_course_id
+
+
+class RequirementKind(Enum):
+    ALL = "all"
+    CHOOSE = "choose"
+    CREDITS = "credits"
+
+
+class ProgramKind(Enum):
+    MAJOR = "major"
+    MINOR = "minor"
+    GEN_ED = "gen_ed"
+
+
+@dataclass(frozen=True)
+class CourseMatcher:
+    courses: frozenset[str] = frozenset()
+    subject: str | None = None
+    min_level: int | None = None
+    max_level: int | None = None
+    attribute: str | None = None
+    exclude: frozenset[str] = frozenset()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "courses", frozenset(normalize_course_id(c) for c in self.courses))
+        object.__setattr__(self, "exclude", frozenset(normalize_course_id(c) for c in self.exclude))
+        if self.subject is not None:
+            object.__setattr__(self, "subject", self.subject.strip().upper())
+        if self.attribute is not None:
+            object.__setattr__(self, "attribute", self.attribute.strip().upper())
+        if not self.courses and self.subject is None and self.attribute is None:
+            raise ValueError("A CourseMatcher needs courses, a subject, or an attribute")
+
+    @property
+    def is_rule_based(self) -> bool:
+        """True if any course could match (not just an explicit list)."""
+        return self.subject is not None or self.attribute is not None
+
+    def matches(self, course: Course) -> bool:
+        if course.course_id in self.exclude:
+            return False
+        if course.course_id in self.courses:
+            return True
+        if not self.is_rule_based:
+            return False
+        if self.subject is not None and course.subject != self.subject:
+            return False
+        if self.min_level is not None and course.level < self.min_level:
+            return False
+        if self.max_level is not None and course.level > self.max_level:
+            return False
+        return self.attribute is None or self.attribute in course.gen_eds
+
+    def describe(self) -> str:
+        parts: list[str] = []
+        if self.courses:
+            parts.append(", ".join(sorted(self.courses)))
+        if self.subject is not None:
+            rule = f"{self.subject} courses"
+            if self.min_level is not None and self.max_level is not None:
+                rule += f" numbered {self.min_level}-{self.max_level}"
+            elif self.min_level is not None:
+                rule += f" numbered {self.min_level}+"
+            parts.append(rule)
+        if self.attribute is not None:
+            parts.append(f"any {self.attribute} course")
+        return " or ".join(parts)
+
+
+@dataclass(frozen=True)
+class Requirement:
+    id: str
+    name: str
+    kind: RequirementKind
+    matcher: CourseMatcher
+    count: int = 0
+    credits: int = 0
+    notes: str = ""
+
+    def __post_init__(self) -> None:
+        if self.kind is RequirementKind.ALL and (
+            not self.matcher.courses or self.matcher.is_rule_based
+        ):
+            raise ValueError(f"{self.id}: an ALL requirement must list explicit courses only")
+        if self.kind is RequirementKind.CHOOSE and self.count <= 0:
+            raise ValueError(f"{self.id}: a CHOOSE requirement needs count > 0")
+        if self.kind is RequirementKind.CREDITS and self.credits <= 0:
+            raise ValueError(f"{self.id}: a CREDITS requirement needs credits > 0")
+
+
+@dataclass(frozen=True)
+class Program:
+    id: str
+    name: str
+    kind: ProgramKind
+    catalog_year: str
+    requirements: tuple[Requirement, ...]
+    degree: str | None = None
+    status: str = "draft"
+    source_url: str = ""
+    notes: tuple[str, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        ids = [r.id for r in self.requirements]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"{self.id}: requirement IDs must be unique")

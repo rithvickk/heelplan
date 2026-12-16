@@ -1,0 +1,68 @@
+"""In-memory catalog repository.
+
+This class is the single doorway the rest of the app uses to look up courses and
+sections. Today it is backed by dictionaries loaded from JSON. In Phase 2 you will
+write a PostgreSQL-backed version with the same methods, and nothing that *uses*
+the catalog will need to change. That property is the whole point of a repository.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+from heelplan.catalog.models import Course, Section
+from heelplan.common import Term, normalize_course_id
+
+
+class UnknownCourseError(KeyError):
+    pass
+
+
+class Catalog:
+    def __init__(self, courses: Iterable[Course], sections: Iterable[Section] = ()) -> None:
+        self._courses: dict[str, Course] = {}
+        for course in courses:
+            if course.course_id in self._courses:
+                raise ValueError(f"Duplicate course {course.course_id}")
+            self._courses[course.course_id] = course
+
+        self._sections: dict[str, Section] = {}
+        for section in sections:
+            if section.course_id not in self._courses:
+                raise ValueError(f"Section {section.section_id} references unknown course")
+            if section.section_id in self._sections:
+                raise ValueError(f"Duplicate section {section.section_id}")
+            self._sections[section.section_id] = section
+
+    def __len__(self) -> int:
+        return len(self._courses)
+
+    def __contains__(self, course_id: object) -> bool:
+        return isinstance(course_id, str) and course_id in self._courses
+
+    def get(self, course_id: str) -> Course | None:
+        try:
+            return self._courses.get(normalize_course_id(course_id))
+        except ValueError:
+            return None
+
+    def require(self, course_id: str) -> Course:
+        course = self.get(course_id)
+        if course is None:
+            raise UnknownCourseError(course_id)
+        return course
+
+    def courses(self) -> list[Course]:
+        return list(self._courses.values())
+
+    def sections(self, course_id: str | None = None, term: Term | None = None) -> list[Section]:
+        result = list(self._sections.values())
+        if course_id is not None:
+            normalized = normalize_course_id(course_id)
+            result = [s for s in result if s.course_id == normalized]
+        if term is not None:
+            result = [s for s in result if s.term == term]
+        return sorted(result, key=lambda s: (s.term, s.course_id, s.section_number))
+
+    def section(self, section_id: str) -> Section | None:
+        return self._sections.get(section_id)

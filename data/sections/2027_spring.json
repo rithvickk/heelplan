@@ -1,0 +1,17 @@
+{
+  "_notice": "SIMULATED sections and enrollment numbers for development. Not real UNC data.",
+  "term": "Spring 2027",
+  "sections": [
+    {"course": "COMP 110", "section": "001", "instructor": "Staff", "meetings": [{"days": "TR", "start": "09:30", "end": "10:45", "location": "Genome Sciences G100"}], "enrollment": {"capacity": 300, "enrolled": 284}},
+    {"course": "COMP 210", "section": "001", "instructor": "Staff A", "meetings": [{"days": "MWF", "start": "10:10", "end": "11:00", "location": "Sitterson 014"}], "enrollment": {"capacity": 150, "enrolled": 150, "waitlist_capacity": 30, "waitlist_count": 18}},
+    {"course": "COMP 210", "section": "002", "instructor": "Staff B", "meetings": [{"days": "TR", "start": "14:00", "end": "15:15", "location": "Sitterson 014"}], "enrollment": {"capacity": 150, "enrolled": 146, "reserved_open_seats": 2, "waitlist_capacity": 30, "waitlist_count": 0}},
+    {"course": "COMP 211", "section": "001", "instructor": "Staff", "meetings": [{"days": "TR", "start": "11:00", "end": "12:15", "location": "Fred Brooks 009"}], "enrollment": {"capacity": 120, "enrolled": 120, "waitlist_capacity": 20, "waitlist_count": 20}},
+    {"course": "COMP 301", "section": "001", "instructor": "Staff", "meetings": [{"days": "MWF", "start": "13:25", "end": "14:15", "location": "Sitterson 011"}], "enrollment": {"capacity": 100, "enrolled": 100, "waitlist_capacity": 25, "waitlist_count": 9}},
+    {"course": "COMP 311", "section": "001", "instructor": "Staff", "meetings": [{"days": "TR", "start": "14:00", "end": "15:15", "location": "Sitterson 011"}], "enrollment": {"capacity": 90, "enrolled": 84}},
+    {"course": "COMP 455", "section": "001", "instructor": "Staff", "meetings": [{"days": "TR", "start": "09:30", "end": "10:45", "location": "Fred Brooks 008"}], "enrollment": {"capacity": 80, "enrolled": 80, "waitlist_capacity": 15, "waitlist_count": 6}},
+    {"course": "COMP 550", "section": "001", "instructor": "Staff", "meetings": [{"days": "MW", "start": "15:35", "end": "16:50", "location": "Sitterson 014"}], "enrollment": {"capacity": 100, "enrolled": 97}},
+    {"course": "MATH 232", "section": "001", "instructor": "Staff", "meetings": [{"days": "MWF", "start": "10:10", "end": "11:00", "location": "Phillips 332"}], "enrollment": {"capacity": 40, "enrolled": 40, "waitlist_capacity": 10, "waitlist_count": 4}},
+    {"course": "MATH 232", "section": "002", "instructor": "Staff", "meetings": [{"days": "MWF", "start": "12:20", "end": "13:10", "location": "Phillips 381"}], "enrollment": {"capacity": 40, "enrolled": 37}},
+    {"course": "STOR 155", "section": "001", "instructor": "Staff", "meetings": [{"days": "MWF", "start": "09:05", "end": "09:55", "location": "Hanes 120"}], "enrollment": {"capacity": 200, "enrolled": 191}}
+  ]
+}

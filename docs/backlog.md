@@ -38,3 +38,4 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [x] Schedule builder: backtracking over sections with conflict pruning, ranked by preferences (#3)
 - [x] Planner: front-load gen eds instead of leaving them for the end (#4)
 - [x] v0.2.0: README, screenshots, license, release (#5)
+- [x] Live demo on GitHub Pages, running in the browser with Pyodide (#6)

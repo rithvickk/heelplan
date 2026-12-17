@@ -9,7 +9,7 @@ and zero users don't need distributed-systems problems
 
 ```
         Browser (web/index.html now, React in Phase 4)
-                       │  HTTP + JSON
+                       │  HTTP + JSON   (live demo: api/browser.py inside Pyodide, ADR 0005)
 ┌──────────────────────▼───────────────────────────────────────┐
 │ api/            routes: parse request → call domain → schema │  knows HTTP + Pydantic
 │ api/container   builds everything once at startup (DI)       │

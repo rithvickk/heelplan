@@ -1,0 +1,23 @@
+{
+ "id": "GEOLOGICAL-SCIENCES-MINOR",
+ "name": "Geological Sciences Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geological-sciences-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Four EMES courses from the list of options below.",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "EMES"
+   },
+   "id": "r1"
+  }
+ ]
+}

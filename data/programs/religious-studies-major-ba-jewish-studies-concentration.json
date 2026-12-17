@@ -1,0 +1,50 @@
+{
+ "id": "RELIGIOUS-STUDIES-MAJOR-BA-JEWISH-STUDIES-CONCENTRATION",
+ "name": "Religious Studies Major, B.A.–Jewish Studies Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/religious-studies-major-ba-jewish-studies-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "JWST 100I",
+    "RELI 123I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Seven (7) additional Jewish Studies (JWST) elective courses, with at least two courses numbered 400 or higher.",
+   "kind": "credits",
+   "credits": 21,
+   "match": {
+    "text": "Seven (7) additional Jewish Studies (JWST) elective courses, with at least two courses numbered 400 or higher."
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements: Two language courses relevant to Jewish Studies, chosen from the following options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "HEBR 101",
+    "HEBR 102",
+    "HEBR 203",
+    "HEBR 204",
+    "RELI 211",
+    "RELI 212",
+    "RELI 401",
+    "RELI 402",
+    "RELI 403",
+    "RELI 404"
+   ],
+   "id": "r3"
+  }
+ ]
+}

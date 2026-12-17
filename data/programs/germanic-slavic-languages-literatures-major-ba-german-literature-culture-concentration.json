@@ -1,0 +1,65 @@
+{
+ "id": "GERMANIC-SLAVIC-LANGUAGES-LITERATURES-MAJOR-BA-GERMAN-LITERATURE-CULTURE-CONCENTRATION",
+ "name": "Germanic and Slavic Languages and Literatures Major, B.A.–German Studies Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/germanic-slavic-languages-literatures-major-ba-german-literature-culture-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: A minimum of eight courses (24 credit hours). Three of these courses are taught in German (204, 301, 302). The courses for the German Studies",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GERM 204",
+    "GERM 301",
+    "GERM 302"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One “Themes” course: GERM 210 -290 and GSLL 212 -259, 269, 270, 274, 278, 280, 282, 284, 288, 295 (taught in English)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One “Themes” course: GERM 210 -290 and GSLL 212 -259, 269, 270, 274, 278, 280, 282, 284, 288, 295 (taught in English)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One “Histories” course: GERM 401-492 (taught in English)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One “Histories” course: GERM 401-492 (taught in English)"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One “Theories” course: GERM 550-589 (taught in English)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One “Theories” course: GERM 550-589 (taught in English)"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Two Electives: Students can choose two German-language classes, or two English-language classes, or one German-language and one English-langu",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "GERM 303",
+    "GERM 304",
+    "GERM 305",
+    "GERM 306",
+    "GERM 493"
+   ],
+   "id": "r5"
+  }
+ ]
+}

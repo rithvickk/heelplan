@@ -1,0 +1,90 @@
+{
+ "id": "POLITICAL-SCIENCE-MAJOR-BA",
+ "name": "Political Science Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/political-science-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Nine courses, including the following courses and including at least one 400-level political science (POLI) course",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "POLI 100",
+    "POLI 150"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course in comparative politics chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "POLI 130",
+    "POLI 232",
+    "POLI 233",
+    "POLI 234",
+    "POLI 235",
+    "POLI 236",
+    "POLI 237",
+    "POLI 238",
+    "POLI 239",
+    "POLI 241"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course in political theory chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "POLI 265",
+    "POLI 270",
+    "POLI 271",
+    "POLI 272",
+    "POLI 275",
+    "POLI 276",
+    "POLI 280",
+    "POLI 470",
+    "POLI 471",
+    "POLI 472",
+    "POLI 475",
+    "POLI 476",
+    "POLI 478"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One course in research methods chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "POLI 209",
+    "POLI 281",
+    "POLI 285",
+    "POLI 287",
+    "POLI 288",
+    "POLI 381",
+    "POLI 417",
+    "POLI 487",
+    "POLI 488",
+    "POLI 691H"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Four political science (POLI) electives at the 100 level or above",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four political science (POLI) electives at the 100 level or above"
+   },
+   "id": "r5"
+  }
+ ]
+}

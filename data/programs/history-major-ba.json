@@ -1,0 +1,51 @@
+{
+ "id": "HISTORY-MAJOR-BA",
+ "name": "History Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/history-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "A total of 10 HIST courses",
+  "At least six courses numbered 200 or above"
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Four to six courses in a field of concentration (geographical or thematic). See lists below.",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four to six courses in a field of concentration (geographical or thematic). See lists below."
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four to six courses outside the field of concentration",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four to six courses outside the field of concentration"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "HIST 398"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One course in Latin America or Africa, Asia, and Middle East history",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course in Latin America or Africa, Asia, and Middle East history"
+   },
+   "id": "r4"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "ECONOMICS-MAJOR-BA",
+ "name": "Economics Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/economics-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "ECON 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 400",
+    "ECON 410",
+    "ECON 420"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Four ECON courses at the 400, 500, or 600 level, with at least one course numbered ECON 500 or higher.",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "ECON"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: One calculus course chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 152",
+    "MATH 231",
+    "STOR 113"
+   ],
+   "id": "r4"
+  }
+ ]
+}

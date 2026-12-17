@@ -1,0 +1,43 @@
+{
+ "id": "CLASSICS-MAJOR-BA-CLASSICAL-CIVILIZATION",
+ "name": "Classics Major, B.A.–Classical Civilization",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/classics-major-ba-classical-civilization/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CLAS 121",
+    "CLAS 122",
+    "CLAS 391"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CLAR 244",
+    "CLAR 247"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Five additional courses chosen from the following list:",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five additional courses chosen from the following list:"
+   },
+   "id": "r3"
+  }
+ ]
+}

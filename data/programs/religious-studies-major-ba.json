@@ -1,0 +1,42 @@
+{
+ "id": "RELIGIOUS-STUDIES-MAJOR-BA",
+ "name": "Religious Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/religious-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Of the nine courses required in the major, students must take at least one course in three of the department’s five subfields listed below."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Six RELI courses, including courses cross-listed with other units",
+   "kind": "choose",
+   "count": 6,
+   "match": {
+    "subject": "RELI"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two RELI courses numbered 400 or above, including courses cross-listed with other units",
+   "kind": "choose",
+   "count": 2,
+   "match": {
+    "subject": "RELI",
+    "min_level": 400
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "RELI 697"
+   ],
+   "id": "r3"
+  }
+ ]
+}

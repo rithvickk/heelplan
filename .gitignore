@@ -28,3 +28,4 @@ Thumbs.db
 # Frontend (Phase 4)
 node_modules/
 _site/
+.cache/

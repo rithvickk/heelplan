@@ -1,0 +1,52 @@
+{
+ "id": "ENVIRONMENTAL-MICROBIOLOGY-MINOR",
+ "name": "Environmental Microbiology Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-microbiology-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One course emphasizing microbiology fundamentals, chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 204",
+    "BIOL 422",
+    "BIOL 422L",
+    "MCRO 251"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three courses emphasizing microbial ecological theory, evolution, or within the environment, chosen from",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ENVR 413",
+    "EMES 444",
+    "BIOL 456",
+    "ENEC 444",
+    "EMES 446",
+    "BIOL 452",
+    "EMES 447",
+    "ENEC 450",
+    "BIOL 466",
+    "ENEC 471",
+    "BIOL 480",
+    "BIOL 481",
+    "BIOL 620",
+    "ENVR 135",
+    "ENVR 335",
+    "ENVR 412",
+    "ENVR 421",
+    "ENVR 705"
+   ],
+   "id": "r2"
+  }
+ ]
+}

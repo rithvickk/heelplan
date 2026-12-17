@@ -1,0 +1,40 @@
+{
+ "id": "ENVIRONMENTAL-HUMANITIES-MINOR",
+ "name": "Environmental Humanities Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-humanities-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "FOLK 205"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select two elective courses from List 1 (see below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Select two elective courses from List 1 (see below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select two elective courses from List 2 (see below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Select two elective courses from List 2 (see below)"
+   },
+   "id": "r3"
+  }
+ ]
+}

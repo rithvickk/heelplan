@@ -1,0 +1,86 @@
+{
+ "id": "DRAMATIC-ART-MAJOR-BA",
+ "name": "Dramatic Art Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/dramatic-art-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "DRAM 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three courses in dramatic literature/theatre history/criticism",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DRAM 220"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: And two courses chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "DRAM 281",
+    "DRAM 282",
+    "DRAM 283",
+    "DRAM 284",
+    "DRAM 285",
+    "DRAM 287",
+    "DRAM 292",
+    "DRAM 294",
+    "DRAM 486",
+    "DRAM 488",
+    "AAAD 334",
+    "AAAD 344",
+    "ASIA 163",
+    "ASIA 332",
+    "ASIA 382",
+    "ASIA 383",
+    "CHIN 361"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Three foundational courses in acting, design, and directing",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "DRAM 150",
+    "DRAM 277",
+    "DRAM 300"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: One course in technical production or costume production",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DRAM 191",
+    "DRAM 192"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Production Practicum",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DRAM 193"
+   ],
+   "id": "r6"
+  }
+ ]
+}

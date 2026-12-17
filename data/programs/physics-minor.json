@@ -1,0 +1,32 @@
+{
+ "id": "PHYSICS-MINOR",
+ "name": "Physics Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/physics-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PHYS 118",
+    "PHYS 119"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three additional courses chosen from ASTR 202 , ASTR (numbered above 300), and PHYS (numbered above 200). Each course must be 3 credit hours ",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ASTR 202"
+   ],
+   "id": "r2"
+  }
+ ]
+}

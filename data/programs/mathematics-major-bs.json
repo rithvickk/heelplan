@@ -1,0 +1,111 @@
+{
+ "id": "MATHEMATICS-MAJOR-BS",
+ "name": "Mathematics Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/mathematics-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 110",
+    "COMP 116",
+    "STOR 120",
+    "STOR 155",
+    "MATH 347",
+    "MATH 577",
+    "MATH 381",
+    "MATH 383",
+    "MATH 521"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 522",
+    "MATH 523",
+    "MATH 528",
+    "MATH 566"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 533",
+    "MATH 534",
+    "MATH 578",
+    "MATH 548"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: At least three additional MATH courses numbered above 520, excluding MATH 528L and MATH 529L",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "At least three additional MATH courses numbered above 520, excluding MATH 528L and MATH 529L"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 233, MATH 235",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 233",
+    "MATH 235"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: Physics course chosen from the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 118",
+    "PHYS 114"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: At least three additional courses in the Division of Natural Sciences and Mathematics",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "At least three additional courses in the Division of Natural Sciences and Mathematics"
+   },
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements: Remaining General Education requirements and enough free electives to accumulate 120 academic hours",
+   "kind": "credits",
+   "credits": 61,
+   "match": {
+    "text": "Remaining General Education requirements and enough free electives to accumulate 120 academic hours"
+   },
+   "id": "r9"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "STATISTICS-ANALYTICS-MAJORS-BS",
+ "name": "Statistics and Analytics Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/statistics-analytics-majors-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of STOR 235, MATH 233",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 235",
+    "MATH 233"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of STOR 315, MATH 381, COMP 283",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 315",
+    "MATH 381",
+    "COMP 283"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of STOR 320, STOR 520",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 320",
+    "STOR 520"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "STOR 415"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: one of STOR 435, STOR 535",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 435",
+    "STOR 535"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "STOR 445",
+    "STOR 455"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: One STOR course at the 500 level",
+   "kind": "choose",
+   "count": 1,
+   "match": {
+    "subject": "STOR",
+    "min_level": 500,
+    "max_level": 599
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: one of COMP 116, COMP 110",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 116",
+    "COMP 110"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232",
+    "MATH 347"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 155, STOR 120",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 155",
+    "STOR 120"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements: Three additional courses from either Group A or Group B (see lists below)",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three additional courses from either Group A or Group B (see lists below)"
+   },
+   "id": "r11"
+  }
+ ]
+}

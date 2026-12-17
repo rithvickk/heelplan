@@ -1,0 +1,138 @@
+{
+ "id": "BIOMEDICAL-ENGINEERING-MAJOR-BS",
+ "name": "Biomedical Engineering Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/biomedical-engineering-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Students should take the following courses, preferably in their second year",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BMME 201",
+    "BMME 205",
+    "BMME 209",
+    "BMME 298"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Students should take the following courses, preferably in their third year",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BMME 207",
+    "BMME 301",
+    "BMME 302",
+    "BMME 398"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Take three gateway electives to prepare for specialty electives in one or two areas",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Take three gateway electives to prepare for specialty electives in one or two areas"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "BMME 315"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: one of BMME 325, CHEM 430",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BMME 325",
+    "CHEM 430"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "BMME 335",
+    "BMME 345",
+    "BMME 355",
+    "BMME 365",
+    "BMME 375",
+    "BMME 385"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: STEM elective - see requirements below",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "STEM elective - see requirements below"
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements: Students should take the following courses, preferably in their final year",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BMME 697",
+    "BMME 698"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Core Requirements: Four specialty electives - see requirements below",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four specialty electives - see requirements below"
+   },
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: Students should take the following courses, preferably in their first two years",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 102L",
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "CHEM 261",
+    "MATH 231",
+    "MATH 232",
+    "MATH 233",
+    "MATH 383",
+    "MATH 383L",
+    "PHYS 118",
+    "PHYS 119"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements: Remaining General Education courses and electives to reach 124 hours",
+   "kind": "credits",
+   "credits": 28,
+   "match": {
+    "text": "Remaining General Education courses and electives to reach 124 hours"
+   },
+   "id": "r11"
+  }
+ ]
+}

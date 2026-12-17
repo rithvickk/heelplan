@@ -1,0 +1,23 @@
+{
+ "id": "RUSSIAN-CULTURE-MINOR",
+ "name": "Russian Culture Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/russian-culture-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: A minimum of five RUSS courses (15 hours) covering any aspect of Russian language, literature, or culture.",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "A minimum of five RUSS courses (15 hours) covering any aspect of Russian language, literature, or culture."
+   },
+   "id": "r1"
+  }
+ ]
+}

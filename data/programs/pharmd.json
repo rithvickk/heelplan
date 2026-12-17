@@ -1,0 +1,100 @@
+{
+ "id": "PHARMD",
+ "name": "Doctor of Pharmacy (Pharm.D.)",
+ "kind": "major",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/pharmd/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Fall Semester",
+  "Spring Semester",
+  "Summer Term"
+ ],
+ "requirements": [
+  {
+   "name": "Requirements",
+   "kind": "all",
+   "courses": [
+    "PHCY 500",
+    "PHCY 501",
+    "PHCY 502",
+    "PHCY 503",
+    "PHCY 508",
+    "PHCY 509",
+    "PHCY 512",
+    "PHCY 513L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Requirements: Fall total credit hours",
+   "kind": "credits",
+   "credits": 17,
+   "match": {
+    "text": "Fall total credit hours"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Requirements",
+   "kind": "all",
+   "courses": [
+    "PHCY 504",
+    "PHCY 510",
+    "PHCY 511",
+    "PHCY 516",
+    "PHCY 519",
+    "PHCY 529"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Requirements: Summer Semester - Assigned 1 immersion below:",
+   "kind": "credits",
+   "credits": 8,
+   "match": {
+    "text": "Summer Semester - Assigned 1 immersion below:"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Requirements: Spring total credit hours",
+   "kind": "credits",
+   "credits": 14,
+   "match": {
+    "text": "Spring total credit hours"
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Requirements: Assigned 1 immersion experience",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "EXPR 591",
+    "EXPR 691"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Requirements: Summer total credit hours",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Summer total credit hours"
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Requirements: PY1 total credit hours",
+   "kind": "credits",
+   "credits": 37,
+   "match": {
+    "text": "PY1 total credit hours"
+   },
+   "id": "r8"
+  }
+ ]
+}

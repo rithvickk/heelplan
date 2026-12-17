@@ -1,0 +1,147 @@
+{
+ "id": "MUSIC-MAJOR-BMUS",
+ "name": "Music Major, Bachelor of Music (B.Mus.)",
+ "kind": "major",
+ "degree": "Bachelor",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/music-major-bmus/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Foundations",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Musicianship",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 128"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two additional courses (two hours), chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 129",
+    "MUSC 130",
+    "MUSC 133"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Music Theory",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 131"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Two courses (six hours), chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 132",
+    "MUSC 135",
+    "MUSC 137",
+    "MUSC 156",
+    "MUSC 166",
+    "MUSC 232",
+    "MUSC 234",
+    "MUSC 381"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Critical Approaches to Music",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 270",
+    "MUSC 271",
+    "MUSC 351"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Individual Lessons (twelve hours): chosen from MUSC 200 – MUSC 207 taken over six semesters (or the equivalent for students whose primary foc",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 200",
+    "MUSC 207"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements: Ensemble performance (eight hours) chosen from",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "MUSC 211",
+    "MUSC 212",
+    "MUSC 214"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Core Requirements: Keyboard skills (two hours) chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 135",
+    "MUSC 136",
+    "MUSC 200",
+    "MUSC 236"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Core Requirements: Senior Presentation",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Senior Presentation"
+   },
+   "id": "r10"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "MUSC 300",
+    "MUSC 302",
+    "MUSC 303",
+    "MUSC 304",
+    "MUSC 305",
+    "MUSC 306",
+    "MUSC 307",
+    "MUSC 308",
+    "MUSC 309"
+   ],
+   "id": "r11"
+  },
+  {
+   "name": "Additional Requirements: Music electives (fifteen hours) chosen from MUSC courses: students may count no more than six additional hours from MUSC 211 - MUSC 214",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 211",
+    "MUSC 214"
+   ],
+   "id": "r12"
+  }
+ ]
+}

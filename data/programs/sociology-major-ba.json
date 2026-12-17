@@ -1,0 +1,46 @@
+{
+ "id": "SOCIOLOGY-MAJOR-BA",
+ "name": "Sociology Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/sociology-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "SOCI 101",
+    "SOCI 250",
+    "SOCI 251",
+    "SOCI 252"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three SOCI electives numbered above 400 (upper-level). With permission of the director of undergraduate studies, one of the following courses",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "SOCI 290",
+    "SOCI 396",
+    "SOCI 691H",
+    "SOCI 692H"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two additional three-hour SOCI courses (six hours)",
+   "kind": "choose",
+   "count": 2,
+   "match": {
+    "subject": "SOCI"
+   },
+   "id": "r3"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "MUSICAL-THEATRE-PERFORMANCE-MINOR",
+ "name": "Musical Theatre Performance Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/musical-theatre-performance-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "MUSC 151"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: At least 4 hours in Music Literacy",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 102",
+    "MUSC 111",
+    "MUSC 121",
+    "MUSC 202"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: At least 4 hours in Movement Literacy",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 10",
+    "EXSS 11",
+    "EXSS 12",
+    "EXSS 20",
+    "EXSS 22",
+    "EXSS 30",
+    "DRAM 154",
+    "DRAM 155"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: The remaining 4 hours can come from either list above or from the Acting Literacy list below",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DRAM 144"
+   ],
+   "id": "r4"
+  }
+ ]
+}

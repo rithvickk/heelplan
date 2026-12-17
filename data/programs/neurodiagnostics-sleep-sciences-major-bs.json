@@ -1,0 +1,98 @@
+{
+ "id": "NEURODIAGNOSTICS-SLEEP-SCIENCES-MAJOR-BS",
+ "name": "Neurodiagnostics and Sleep Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/neurodiagnostics-sleep-sciences-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 252",
+    "BIOL 252L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Additional Requirements: one of CHEM 101, CHEM 101L, BIOC 107",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "BIOC 107"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 130, MATH 231",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 130",
+    "MATH 231"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: one of PHYS 114, PHYS 118",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 114",
+    "PHYS 118"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: one of PHYS 115, PHYS 119",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 115",
+    "PHYS 119"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "PSYC 101"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "NDSS 393",
+    "NDSS 401",
+    "NDSS 410",
+    "NDSS 415L",
+    "NDSS 420",
+    "NDSS 430",
+    "NDSS 440",
+    "NDSS 450",
+    "NDSS 460",
+    "NDSS 493",
+    "NDSS 500",
+    "NDSS 510",
+    "NDSS 520",
+    "NDSS 530",
+    "NDSS 593",
+    "NDSS 697",
+    "NDSS 698"
+   ],
+   "id": "r7"
+  }
+ ]
+}

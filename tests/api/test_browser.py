@@ -24,7 +24,7 @@ def browser() -> BrowserApp:
     return BrowserApp(SETTINGS)
 
 
-PLAN = {"programs": ["COMP-BS-2025"], "class_year": 1, "next_term": "Fall 2027"}
+PLAN = {"programs": ["COMPUTER-SCIENCE-MAJOR-BS"], "class_year": 1, "next_term": "Fall 2027"}
 SEMESTERS = [
     {"term": "Fall 2027", "courses": ["COMP 110"]},
     {"term": "Spring 2028", "courses": ["COMP 210"]},

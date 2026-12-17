@@ -1,0 +1,32 @@
+{
+ "id": "CREATIVE-WRITING-MINOR",
+ "name": "Creative Writing Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/creative-writing-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Requirements: Select five (5) courses from any track below and/or from the following list of courses",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "ENGL 156",
+    "ENGL 259",
+    "ENGL 307",
+    "ENGL 351",
+    "ENGL 396",
+    "ENGL 412",
+    "ENGL 490",
+    "COMM 330",
+    "COMM 433",
+    "MEJO 356"
+   ],
+   "id": "r1"
+  }
+ ]
+}

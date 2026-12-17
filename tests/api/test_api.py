@@ -34,12 +34,12 @@ def test_course_search(client: TestClient) -> None:
     response = client.get("/courses", params={"subject": "COMP", "min_level": 500})
     assert response.status_code == 200
     ids = [c["course_id"] for c in response.json()]
-    assert ids and all(i.startswith("COMP 5") for i in ids)
+    assert ids and all(i.startswith("COMP ") and int(i.split()[1][:3]) >= 500 for i in ids)
 
 
 def test_course_detail_and_404(client: TestClient) -> None:
     body = client.get("/courses/COMP/210").json()
-    assert body["prerequisites"] == "COMP 110 (C or better)"
+    assert body["prerequisites"] == "COMP 110 (C or better) and MATH 231 (C or better)"
     assert client.get("/courses/COMP/999").status_code == 404
 
 
@@ -52,7 +52,7 @@ def test_generate_plan(client: TestClient) -> None:
     response = client.post(
         "/plans/generate",
         json={
-            "programs": ["COMP-BS-2025"],
+            "programs": ["COMPUTER-SCIENCE-MAJOR-BS"],
             "class_year": 2,
             "next_term": "Fall 2027",
             "credits_earned": 30,
@@ -68,7 +68,10 @@ def test_generate_plan(client: TestClient) -> None:
     assert plan["projected_total_credits"] >= 120
     planned = [i["course_id"] for s in plan["semesters"] for i in s["items"]]
     assert "COMP 110" not in planned and "COMP 210" in planned
-    assert {p["program_id"] for p in plan["progress"]} == {"COMP-BS-2025", "UNC-GENED-IDEAS-2025"}
+    assert {p["program_id"] for p in plan["progress"]} == {
+        "COMPUTER-SCIENCE-MAJOR-BS",
+        "UNC-GENED-IDEAS-2025",
+    }
 
 
 @pytest.mark.parametrize(
@@ -83,7 +86,12 @@ def test_generate_plan(client: TestClient) -> None:
 def test_generate_plan_rejects_bad_input(
     client: TestClient, patch: dict[str, object], status: int
 ) -> None:
-    body = {"programs": ["COMP-BS-2025"], "class_year": 1, "next_term": "Fall 2027", **patch}
+    body = {
+        "programs": ["COMPUTER-SCIENCE-MAJOR-BS"],
+        "class_year": 1,
+        "next_term": "Fall 2027",
+        **patch,
+    }
     assert client.post("/plans/generate", json=body).status_code == status
 
 
@@ -144,6 +152,10 @@ def test_delay_course_in_plan(client: TestClient) -> None:
         "/plans/delay",
         json={
             "course_id": "comp210",
+            "completed_courses": [
+                {"course_id": "MATH 231", "grade": "A"},
+                {"course_id": "COMP 283", "grade": "A"},
+            ],
             "semesters": [
                 {"term": "Fall 2027", "courses": ["COMP 110"]},
                 {"term": "Spring 2028", "courses": ["COMP 210"]},
@@ -164,3 +176,14 @@ def test_delay_rejects_course_not_in_plan(client: TestClient) -> None:
     assert client.post("/plans/delay", json=payload).status_code == 422
     payload["course_id"] = "COMP 999"
     assert client.post("/plans/delay", json=payload).status_code == 404
+
+
+def test_subjects_and_program_course_lists(client: TestClient) -> None:
+    subjects = {s["subject"]: s["course_count"] for s in client.get("/courses/subjects").json()}
+    assert subjects["COMP"] > 20
+    programs = {p["id"]: p for p in client.get("/programs").json()}
+    cs = programs["COMPUTER-SCIENCE-MAJOR-BS"]
+    listed = {c["course_id"]: c for r in cs["requirements"] for c in r["courses"]}
+    assert listed["COMP 210"]["title"] == "Data Structures and Analysis"
+    assert listed["COMP 210"]["credits"] == 3
+    assert any(p["kind"] == "minor" for p in programs.values())

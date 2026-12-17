@@ -28,11 +28,13 @@ courses, no later graduation, and no later finish for required courses.
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 
 from heelplan.catalog.catalog import Catalog
+from heelplan.catalog.models import Course
 from heelplan.common import Grade, Season, Term
 from heelplan.planning.models import (
     CompletedCourse,
@@ -307,7 +309,15 @@ class DegreePlanner:
                         and c.course_id not in used
                         and c.course_id not in selection.reasons
                     ),
-                    key=lambda c: (self._cost(c.course_id, passed), c.level, c.course_id),
+                    key=lambda c: (
+                        _unlikely_suggestion(c),
+                        # From an explicit list, prefer the introductory option; for open
+                        # rules ("any COMP 420+"), prefer the fewest extra prerequisites.
+                        0 if req.matcher.is_rule_based else c.level,
+                        self._cost(c.course_id, passed),
+                        c.level,
+                        c.course_id,
+                    ),
                 )
 
             for course in already_planned + suggestions:
@@ -548,6 +558,20 @@ class DegreePlanner:
             if not self._place(item, semesters, profile, limit, warnings):
                 break
             total += credits
+
+
+_UNLIKELY_TITLE = re.compile(
+    r"independent study|research|thesis|internship|practicum|directed (?:reading|study)|"
+    r"special topics|tutorial|study abroad|first-year seminar",
+    re.I,
+)
+
+
+def _unlikely_suggestion(course: Course) -> bool:
+    """Courses an advisor wouldn't pick for a student by default: they need arranging
+    (research, internships) or only make sense paired with another course (labs)."""
+    lab_only = course.number.endswith("L") and course.credits <= 2
+    return lab_only or _UNLIKELY_TITLE.search(course.title) is not None
 
 
 def best_grades(completed: Iterable[CompletedCourse]) -> dict[str, Grade]:

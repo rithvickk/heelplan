@@ -1,0 +1,53 @@
+{
+ "id": "MEDIEVAL-EARLY-MODERN-STUDIES-MINOR",
+ "name": "Medieval and Early Modern Studies (MEMS) Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/medieval-early-modern-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One core course chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ARTH 264",
+    "HIST 135",
+    "CMPL 120",
+    "ENGL 120",
+    "HIST 250",
+    "HIST 107",
+    "ASIA 138",
+    "HIST 158",
+    "ITAL 359",
+    "JAPN 231",
+    "HIST 271",
+    "MUSC 251",
+    "ASIA 180"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: At least one course at the 300 level or above",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "At least one course at the 300 level or above"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: No more than three courses at the 100 level (including the core course)",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "No more than three courses at the 100 level (including the core course)"
+   },
+   "id": "r3"
+  }
+ ]
+}

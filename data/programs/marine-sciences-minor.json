@@ -1,0 +1,76 @@
+{
+ "id": "MARINE-SCIENCES-MINOR",
+ "name": "Marine Sciences Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/marine-sciences-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One course emphasizing global oceanic processes",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EMES 103",
+    "EMES 202"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Additional 9 credit hours in marine sciences courses from the following list",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "EMES 51",
+    "EMES 52",
+    "EMES 53",
+    "EMES 55",
+    "EMES 89",
+    "EMES 203",
+    "BIOL 204",
+    "EMES 310",
+    "EMES 320",
+    "EMES 320L",
+    "EMES 325",
+    "ENEC 352",
+    "EMES 395",
+    "EMES 402",
+    "EMES 415",
+    "EMES 431",
+    "EMES 432",
+    "EMES 434",
+    "EMES 440",
+    "BIOL 462",
+    "ENEC 441",
+    "EMES 442",
+    "BIOL 457",
+    "EMES 442L",
+    "ENEC 444",
+    "BIOL 456",
+    "EMES 446",
+    "BIOL 452",
+    "EMES 447",
+    "ENEC 448",
+    "EMES 449",
+    "EMES 450",
+    "ENEC 471",
+    "EMES 474",
+    "EMES 483",
+    "EMES 484",
+    "ENVR 505",
+    "EMES 507",
+    "BIOL 657",
+    "ENVR 520",
+    "ENEC 512",
+    "EMES 515",
+    "EMES 520",
+    "EMES 525"
+   ],
+   "id": "r2"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HeelPlan (dev preview)</title>
+<title>HeelPlan: UNC course planner</title>
 <!--
   Temporary, dependency-free UI so the backend is usable today.
   Phase 4 replaces this with a React + TypeScript app in frontend/.
@@ -44,21 +44,38 @@
   .req.done::before { content: "✓ "; color: var(--ok); } .req.todo::before { content: "○ "; color: var(--bad); }
   .error { color: var(--bad); font-weight: 600; }
   .muted { color: #6b7685; font-size: 13px; }
+  h3 { font-size: 15px; color: var(--navy); margin: 18px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #e9eef5; border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 13px; }
+  .chip select { width: auto; padding: 1px 4px; font-size: 12px; }
+  .chip button { margin: 0; background: transparent; color: #44505f; padding: 0 8px; font-size: 16px; line-height: 1; }
+  .chip button:hover { background: #d5dde8; }
+  details.program { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  details.program summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  .req-group { margin: 8px 0 4px; }
+  .req-group > strong { font-size: 13px; display: block; margin-bottom: 2px; }
+  .course-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 12px; }
+  .course-checks label { display: flex; gap: 6px; align-items: baseline; font-weight: 400; font-size: 13px; margin: 2px 0; }
+  .course-checks input, .days input { width: auto; }
+  .days { display: flex; gap: 14px; flex-wrap: wrap; }
+  .days label { display: flex; gap: 5px; align-items: center; font-weight: 400; margin: 4px 0; }
 </style>
 </head>
 <body>
 <header>
-  <h1>HeelPlan <span style="font-weight:400">(dev preview)</span></h1>
-  <p>Plan your path to graduation at UNC. Sample data only; not an official degree audit.</p>
+  <h1>HeelPlan</h1>
+  <p>Plan your path to graduation at UNC. Courses and requirements are imported from the UNC catalog and unverified; not an official degree audit.</p>
 </header>
 <main>
   <section class="card">
     <h2>1. Tell us about you</h2>
     <div class="row">
-      <div>
-        <label>Programs (majors, minors)</label>
-        <div id="programs" class="checks"><span class="muted">Loading…</span></div>
-      </div>
+      <div><label for="major-pick">Add a major</label><select id="major-pick"><option value="">Loading programs…</option></select></div>
+      <div><label for="minor-pick">Add a minor (optional)</label><select id="minor-pick"></select></div>
+    </div>
+    <div id="chosen-programs" class="chips"></div>
+    <p class="muted">Programs and courses come from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a>. Gen eds (IDEAs in Action) are included automatically.</p>
+    <div class="row">
       <div>
         <label for="year">Class year next semester</label>
         <select id="year">
@@ -66,18 +83,20 @@
           <option value="3">Junior</option><option value="4">Senior</option>
           <option value="5">Fifth year</option>
         </select>
-        <label for="term">First semester to plan</label>
-        <input id="term" value="Fall 2027">
       </div>
-      <div>
-        <label for="credits">Total credits earned (incl. AP/transfer)</label>
-        <input id="credits" type="number" min="0" max="300" placeholder="e.g. 32">
-        <label for="max">Max credits per semester</label>
-        <input id="max" type="number" min="3" max="24" value="15">
-      </div>
+      <div><label for="term">First semester to plan</label><select id="term"></select></div>
+      <div><label for="ap">AP / transfer credits (not listed below)</label><select id="ap"></select></div>
+      <div><label for="max">Max credits per semester</label><select id="max"></select></div>
     </div>
-    <label for="completed">Completed courses: one per line, "COURSE GRADE" (grade optional; TR = AP/transfer)</label>
-    <textarea id="completed" placeholder="COMP 110 A&#10;MATH 231 B+&#10;ENGL 105 TR"></textarea>
+
+    <h3>Courses you've already taken</h3>
+    <p class="muted">Tick what you've completed, then set your grade for each one below. Placed out of a course (e.g. into MATH 231)? Add it and choose <em>AP / transfer / placement</em>.</p>
+    <div id="taken-programs"></div>
+    <div class="row">
+      <div><label for="add-subject">Another course: subject</label><select id="add-subject"><option value="">Loading…</option></select></div>
+      <div><label for="add-course">Course</label><select id="add-course" disabled><option value="">Pick a subject first</option></select></div>
+    </div>
+    <div id="taken-list" class="chips"></div>
     <button id="plan-btn">Build my plan</button>
   </section>
 
@@ -110,13 +129,28 @@
   </section>
   <section class="card">
     <h2>4. Schedule builder</h2>
-    <p class="muted">List the courses you want next term. HeelPlan finds every combination of sections with no time conflicts and ranks them by your preferences. <strong>Sections are simulated.</strong></p>
+    <p class="muted">Pick the courses you want next term. HeelPlan finds every combination of sections with no time conflicts and ranks them by your preferences. <strong>Sections are simulated; only a few sample courses have sections so far.</strong></p>
     <div class="row">
-      <div><label for="sched-term">Term</label><input id="sched-term" value="Spring 2027"></div>
-      <div><label for="sched-courses">Courses (comma-separated)</label><input id="sched-courses" value="COMP 210, COMP 211, MATH 232"></div>
-      <div><label for="sched-start">No classes before</label><input id="sched-start" type="time" value="10:00"></div>
-      <div><label for="sched-free">Days to keep free (MTWRF)</label><input id="sched-free" value="F" maxlength="5"></div>
+      <div><label for="sched-term">Term</label><select id="sched-term"></select></div>
+      <div>
+        <label for="sched-start">No classes before</label>
+        <select id="sched-start">
+          <option value="">No preference</option><option value="08:00">8:00 AM</option>
+          <option value="09:00">9:00 AM</option><option value="10:00" selected>10:00 AM</option>
+          <option value="11:00">11:00 AM</option><option value="12:00">12:00 PM</option>
+        </select>
+      </div>
+      <div>
+        <label>Days to keep free</label>
+        <div class="days" id="sched-free">
+          <label><input type="checkbox" value="M">Mon</label><label><input type="checkbox" value="T">Tue</label>
+          <label><input type="checkbox" value="W">Wed</label><label><input type="checkbox" value="R">Thu</label>
+          <label><input type="checkbox" value="F" checked>Fri</label>
+        </div>
+      </div>
     </div>
+    <label>Courses</label>
+    <div class="course-checks" id="sched-courses"></div>
     <button id="sched-btn">Find schedules</button>
     <div id="sched-result"></div>
   </section>
@@ -144,23 +178,120 @@ async function api(path, options) {
   return body;
 }
 
-async function loadPrograms() {
-  const programs = await api("/programs");
-  const box = $("programs");
-  box.replaceChildren();
-  for (const p of programs.filter(p => p.kind !== "gen_ed")) {
-    const input = el("input", { type: "checkbox", value: p.id, checked: p.id === "COMP-BS-2025" });
-    box.append(el("label", {}, input, `${p.name} (${p.catalog_year})`));
+const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"], ["C+", "C+"],
+  ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"]];
+const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
+// completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded
+const state = { programs: [], chosen: [], completed: new Map(), open: new Set() };
+
+function option(value, text, selected = false) {
+  return el("option", { value, textContent: text, selected });
+}
+function upcomingTerms(count) {
+  const now = new Date();
+  let season = now.getMonth() >= 7 ? "Spring" : "Fall";
+  let year = now.getMonth() >= 7 ? now.getFullYear() + 1 : now.getFullYear();
+  const terms = [];
+  for (let i = 0; i < count; i++) {
+    terms.push(`${season} ${year}`);
+    if (season === "Fall") { season = "Spring"; year += 1; } else { season = "Fall"; }
   }
-  box.append(el("p", { className: "muted", textContent: "Gen eds (IDEAs in Action) are included automatically." }));
+  return terms;
+}
+function fillStaticPickers() {
+  $("term").replaceChildren(...upcomingTerms(6).map((t, i) => option(t, t, i === 0)));
+  $("ap").replaceChildren(...Array.from({ length: 61 }, (_, n) => option(String(n), n === 0 ? "None" : `${n} credits`)));
+  $("max").replaceChildren(...[12, 13, 14, 15, 16, 17, 18].map(n => option(String(n), `${n} credits`, n === 15)));
 }
 
-function parseCompleted(text) {
-  return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-    const m = line.match(/^([A-Za-z]{2,5}\s*-?\s*\d{1,3}[A-Za-z]?)\s*(\S+)?$/);
-    if (!m) throw new Error(`Couldn't read "${line}". Use e.g. "COMP 110 A".`);
-    return { course_id: m[1], grade: m[2] || "P" };
+async function loadPrograms() {
+  state.programs = (await api("/programs")).filter(p => p.kind !== "gen_ed");
+  const fill = (select, kind, prompt) => select.replaceChildren(option("", prompt),
+    ...state.programs.filter(p => p.kind === kind).map(p => option(p.id, p.name)));
+  fill($("major-pick"), "major", "Choose a major…");
+  fill($("minor-pick"), "minor", "Choose a minor…");
+  if (state.programs.some(p => p.id === DEFAULT_PROGRAM)) {
+    state.chosen = [DEFAULT_PROGRAM];
+    state.open.add(DEFAULT_PROGRAM);
+  }
+  renderPrograms();
+}
+function addProgram(select) {
+  if (select.value && !state.chosen.includes(select.value)) {
+    state.chosen.push(select.value);
+    state.open.add(select.value);
+  }
+  select.value = "";
+  renderPrograms();
+}
+function renderPrograms() {
+  const byId = new Map(state.programs.map(p => [p.id, p]));
+  $("chosen-programs").replaceChildren(...state.chosen.map(id => el("span", { className: "chip" },
+    byId.get(id)?.name ?? id,
+    el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => {
+      state.chosen = state.chosen.filter(x => x !== id); renderPrograms();
+    } }))));
+  $("taken-programs").replaceChildren(...state.chosen.map(id => {
+    const p = byId.get(id);
+    const groups = p.requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
+      el("strong", { textContent: r.name }),
+      el("div", { className: "course-checks" }, ...r.courses.map(c => {
+        const box = el("input", { type: "checkbox", checked: state.completed.has(c.course_id) });
+        box.addEventListener("change", () => toggleCourse(c, box.checked));
+        return el("label", {}, box, `${c.course_id}: ${c.title}`);
+      }))));
+    const details = el("details", { className: "program", open: state.open.has(id) },
+      el("summary", { textContent: `${p.name} (${p.catalog_year} catalog)` }), ...groups);
+    details.addEventListener("toggle", () => {
+      if (details.open) state.open.add(id); else state.open.delete(id);
+    });
+    return details;
+  }));
+}
+function toggleCourse(course, on) {
+  if (on) state.completed.set(course.course_id, { grade: "B", credits: course.credits, title: course.title });
+  else state.completed.delete(course.course_id);
+  renderCompleted();
+  renderPrograms();
+}
+function renderCompleted() {
+  const chips = [...state.completed.entries()].sort().map(([id, info]) => {
+    const grade = el("select", { title: `Your grade in ${id}` },
+      ...GRADES.map(([v, t]) => option(v, t, v === info.grade)));
+    grade.addEventListener("change", () => { info.grade = grade.value; });
+    return el("span", { className: "chip", title: info.title }, id, grade,
+      el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => toggleCourse({ course_id: id }, false) }));
   });
+  $("taken-list").replaceChildren(...(chips.length ? chips : [el("span", { className: "muted", textContent: "No courses selected yet." })]));
+}
+async function loadSubjects() {
+  const subjects = await api("/courses/subjects");
+  $("add-subject").replaceChildren(option("", "Choose a subject…"),
+    ...subjects.map(s => option(s.subject, `${s.subject} (${s.course_count} courses)`)));
+}
+async function pickSubject() {
+  const subject = $("add-subject").value;
+  const select = $("add-course");
+  select.disabled = !subject;
+  if (!subject) { select.replaceChildren(option("", "Pick a subject first")); return; }
+  select.replaceChildren(option("", "Loading…"));
+  const courses = await api(`/courses?subject=${encodeURIComponent(subject)}`);
+  select.replaceChildren(option("", "Choose a course to add…"),
+    ...courses.map(c => { const o = option(c.course_id, `${c.course_id}: ${c.title}`); o.dataset.credits = c.credits; o.dataset.title = c.title; return o; }));
+}
+function pickCourse() {
+  const o = $("add-course").selectedOptions[0];
+  if (!o || !o.value) return;
+  toggleCourse({ course_id: o.value, credits: Number(o.dataset.credits), title: o.dataset.title }, true);
+  $("add-course").value = "";
+}
+function completedCourses() {
+  return [...state.completed.entries()].map(([course_id, info]) => ({ course_id, grade: info.grade }));
+}
+function creditsEarned() {
+  const ap = Number($("ap").value);
+  if (!ap) return null;  // let the planner add up the listed courses itself
+  return ap + [...state.completed.values()].reduce((sum, c) => sum + (c.grade === "F" ? 0 : c.credits || 0), 0);
 }
 
 async function buildPlan() {
@@ -169,17 +300,17 @@ async function buildPlan() {
   $("semesters").replaceChildren(); $("progress").replaceChildren(); $("summary").replaceChildren();
   $("warnings").replaceChildren(el("p", { className: "muted", textContent: "Planning…" }));
   try {
-    const credits = $("credits").value;
+    if (!state.chosen.length) throw new Error("Add at least one major or minor first.");
     const plan = await api("/plans/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        programs: [...document.querySelectorAll("#programs input:checked")].map(i => i.value),
+        programs: state.chosen,
         class_year: Number($("year").value),
         next_term: $("term").value,
-        credits_earned: credits === "" ? null : Number(credits),
+        credits_earned: creditsEarned(),
         max_credits_per_semester: Number($("max").value),
-        completed_courses: parseCompleted($("completed").value),
+        completed_courses: completedCourses(),
       }),
     });
     renderPlan(plan);
@@ -227,7 +358,7 @@ async function showDelay() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         course_id: $("delay-course").value,
-        completed_courses: parseCompleted($("completed").value),
+        completed_courses: completedCourses(),
         max_credits_per_semester: Number($("max").value),
         semesters: lastPlan.semesters.map(s => ({
           term: s.term,
@@ -247,6 +378,10 @@ async function showDelay() {
 }
 async function loadSections() {
   const rows = await api("/enrollment/sections");
+  sectionRows = rows;
+  const terms = [...new Set(rows.map(r => r.section.term))];
+  $("sched-term").replaceChildren(...terms.map(t => option(t, t)));
+  renderScheduleCourses();
   const options = rows.map(r => {
     const s = r.section;
     const times = s.meetings.map(m => `${m.days} ${m.start}`).join(", ");
@@ -284,14 +419,34 @@ async function showInsight() {
   }
 }
 
+fillStaticPickers();
+renderCompleted();
+$("major-pick").addEventListener("change", e => addProgram(e.target));
+$("minor-pick").addEventListener("change", e => addProgram(e.target));
+$("add-subject").addEventListener("change", () => pickSubject().catch(err => alert(err.message)));
+$("add-course").addEventListener("change", pickCourse);
+$("sched-term").addEventListener("change", renderScheduleCourses);
+loadSubjects().catch(e => $("add-subject").replaceChildren(option("", e.message)));
 $("plan-btn").addEventListener("click", buildPlan);
 $("insight-btn").addEventListener("click", showInsight);
 $("delay-btn").addEventListener("click", showDelay);
-loadPrograms().catch(e => $("programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
+loadPrograms().catch(e => $("chosen-programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
 loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "error", textContent: e.message })));
 
+let sectionRows = [];
+const SCHED_DEFAULTS = new Set(["COMP 210", "COMP 211", "MATH 232"]);
+function renderScheduleCourses() {
+  const term = $("sched-term").value;
+  const ids = [...new Set(sectionRows.filter(r => r.section.term === term).map(r => r.section.course_id))].sort();
+  $("sched-courses").replaceChildren(...ids.map(id => el("label", {},
+    el("input", { type: "checkbox", value: id, checked: SCHED_DEFAULTS.has(id) }), id)));
+}
 async function buildSchedules() {
   const out = $("sched-result");
+  if (!document.querySelector("#sched-courses input:checked")) {
+    out.replaceChildren(el("p", { className: "error", textContent: "Tick at least one course." }));
+    return;
+  }
   out.replaceChildren(el("p", { className: "muted", textContent: "Searching…" }));
   try {
     const data = await api("/schedules/generate", {
@@ -299,8 +454,11 @@ async function buildSchedules() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         term: $("sched-term").value,
-        courses: $("sched-courses").value.split(",").map(c => c.trim()).filter(Boolean),
-        preferences: { earliest_start: $("sched-start").value || null, free_days: $("sched-free").value.trim() },
+        courses: [...document.querySelectorAll("#sched-courses input:checked")].map(i => i.value),
+        preferences: {
+          earliest_start: $("sched-start").value || null,
+          free_days: [...document.querySelectorAll("#sched-free input:checked")].map(i => i.value).join(""),
+        },
       }),
     });
     const nodes = [el("p", { className: "muted", textContent:

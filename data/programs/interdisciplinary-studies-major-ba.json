@@ -1,0 +1,23 @@
+{
+ "id": "INTERDISCIPLINARY-STUDIES-MAJOR-BA",
+ "name": "Interdisciplinary Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/interdisciplinary-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Ten courses chosen from at least three departments and which must be appropriate for juniors and seniors majoring in those departments.",
+   "kind": "credits",
+   "credits": 30,
+   "match": {
+    "text": "Ten courses chosen from at least three departments and which must be appropriate for juniors and seniors majoring in those departments."
+   },
+   "id": "r1"
+  }
+ ]
+}

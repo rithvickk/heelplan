@@ -1,0 +1,46 @@
+{
+ "id": "MEDICAL-ANTHROPOLOGY-MAJOR-BA",
+ "name": "Medical Anthropology Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/medical-anthropology-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Select two foundational courses",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ANTH 53",
+    "ANTH 56",
+    "ANTH 104",
+    "ANTH 147",
+    "ANTH 270",
+    "ANTH 319"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one research methods and experience courses (see list below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Select one research methods and experience courses (see list below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select six elective courses, apportioned in the following ways:",
+   "kind": "credits",
+   "credits": 18,
+   "match": {
+    "text": "Select six elective courses, apportioned in the following ways:"
+   },
+   "id": "r3"
+  }
+ ]
+}

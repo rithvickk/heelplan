@@ -1,0 +1,44 @@
+{
+ "id": "ECONOMICS-MINOR",
+ "name": "Economics Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/economics-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "ECON 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select at least two courses from the following list",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ECON 400",
+    "ECON 410",
+    "ECON 420"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two additional ECON courses at the 400 level",
+   "kind": "choose",
+   "count": 2,
+   "match": {
+    "subject": "ECON",
+    "min_level": 400,
+    "max_level": 499
+   },
+   "id": "r3"
+  }
+ ]
+}

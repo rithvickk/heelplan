@@ -1,0 +1,48 @@
+{
+ "id": "AMERICAN-STUDIES-MAJOR-BA",
+ "name": "American Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/american-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Of the nine (9) total courses in the major, at least four (4) must be numbered 200 or higher"
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AMST 101I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two of the following options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "AMST 102",
+    "HIST 110",
+    "AMST 210",
+    "AMST 211",
+    "AMST 255",
+    "AMST 275",
+    "AMST 277",
+    "FOLK 202"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Six additional elective courses selected from other AMST, FOLK, and CHER courses.",
+   "kind": "credits",
+   "credits": 18,
+   "match": {
+    "text": "Six additional elective courses selected from other AMST, FOLK, and CHER courses."
+   },
+   "id": "r3"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "CONTEMPORARY-EUROPEAN-STUDIES-MAJOR-BA",
+ "name": "Contemporary European Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/contemporary-european-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "HIST 159",
+    "POLI 239"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four courses from one of the two themes listed below",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four courses from one of the two themes listed below"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course chosen from the other theme",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course chosen from the other theme"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One additional course from Theme 1, Theme 2, or the list of approved elective courses on contemporary Europe",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One additional course from Theme 1, Theme 2, or the list of approved elective courses on contemporary Europe"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: A modern European foreign language through level 5, chosen from the following languages: Arabic, Bosnian-Croatian-Serbian, Czech, Frenc",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "A modern European foreign language through level 5, chosen from the following languages: Arabic, Bosnian-Croatian-Serbian, Czech, French, German, Italian, Polish, Portuguese, Russian, Spanish, Turkish"
+   },
+   "id": "r5"
+  }
+ ]
+}

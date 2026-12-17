@@ -60,6 +60,7 @@ def _courses(c: AppContainer, _m: re.Match[str], q: Params, _b: Any) -> Any:
 _ROUTES: list[tuple[str, re.Pattern[str], Handler]] = [
     ("GET", re.compile(r"/programs"), lambda c, m, q, b: programs.list_programs(c)),
     ("GET", re.compile(r"/courses"), _courses),
+    ("GET", re.compile(r"/courses/subjects"), lambda c, m, q, b: catalog.list_subjects(c)),
     (
         "GET",
         re.compile(r"/courses/(?P<s>[^/]+)/(?P<n>[^/]+)/impact"),

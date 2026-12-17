@@ -1,0 +1,56 @@
+{
+ "id": "EXERCISE-SPORT-SCIENCE-MAJOR-BA-SPORT-ADMINISTRATION",
+ "name": "Exercise and Sport Science Major, B.A.–Sport Administration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-major-ba-sport-administration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EXSS 221",
+    "EXSS 322",
+    "EXSS 323",
+    "EXSS 324",
+    "EXSS 326",
+    "EXSS 424"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Nine (9) additional credits must be earned in EXSS courses (at least one course, 3 hours, must be at the 200 level or above).",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Nine (9) additional credits must be earned in EXSS courses (at least one course, 3 hours, must be at the 200 level or above)."
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 101",
+    "EXSS 324"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 151, STOR 155, PSYC 210",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 151",
+    "STOR 155",
+    "PSYC 210"
+   ],
+   "id": "r4"
+  }
+ ]
+}

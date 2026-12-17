@@ -1,0 +1,65 @@
+{
+ "id": "EDUCATION-MINOR",
+ "name": "Education Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/education-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 240"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one of the following courses related to learning and development",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 330",
+    "EDUC 401",
+    "EDUC 528",
+    "EDUC 532"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select one of the following courses related to culture, curriculum, and teacher education",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 508",
+    "EDUC 529",
+    "EDUC 533"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Select one of the following courses related to educational policy and organizational leadership",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 257",
+    "EDUC 506",
+    "EDUC 570"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: One additional 3-credit EDUC course numbered 100 to 699",
+   "kind": "choose",
+   "count": 1,
+   "match": {
+    "subject": "EDUC"
+   },
+   "id": "r5"
+  }
+ ]
+}

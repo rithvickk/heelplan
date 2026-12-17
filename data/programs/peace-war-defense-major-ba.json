@@ -1,0 +1,53 @@
+{
+ "id": "PEACE-WAR-DEFENSE-MAJOR-BA",
+ "name": "Peace, War, and Defense Major, B.A.",
+ "kind": "major",
+ "degree": "War",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/peace-war-defense-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PWAD 250",
+    "HIST 266",
+    "POLI 272"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four courses from one concentration (see course lists below)",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four courses from one concentration (see course lists below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two additional courses from any concentration or the list of PWAD major electives (see course lists below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two additional courses from any concentration or the list of PWAD major electives (see course lists below)"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "POLI 281",
+    "STOR 120",
+    "STOR 155"
+   ],
+   "id": "r4"
+  }
+ ]
+}

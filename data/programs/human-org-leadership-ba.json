@@ -1,0 +1,38 @@
+{
+ "id": "HUMAN-ORG-LEADERSHIP-BA",
+ "name": "Human and Organizational Leadership Development Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/human-org-leadership-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 257",
+    "EDUC 309",
+    "EDUC 357",
+    "EDUC 472",
+    "EDUC 505",
+    "EDUC 508",
+    "EDUC 585",
+    "EDUC 695"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: At least five elective courses from the list below.",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "At least five elective courses from the list below."
+   },
+   "id": "r2"
+  }
+ ]
+}

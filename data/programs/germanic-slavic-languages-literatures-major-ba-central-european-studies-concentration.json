@@ -1,0 +1,63 @@
+{
+ "id": "GERMANIC-SLAVIC-LANGUAGES-LITERATURES-MAJOR-BA-CENTRAL-EUROPEAN-STUDIES-CONCENTRATION",
+ "name": "Germanic and Slavic Languages and Literatures Major, B.A.–Slavic and East European Studies Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/germanic-slavic-languages-literatures-major-ba-central-european-studies-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "GSLL 260"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of HIST 250, HIST 260",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "HIST 250",
+    "HIST 260"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Four departmental courses (12 credit hours) in CZCH, GSLL, PLSH, RUSS, or SLAV numbered above 200 (not including introductory or intermediate",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Four departmental courses (12 credit hours) in CZCH, GSLL, PLSH, RUSS, or SLAV numbered above 200 (not including introductory or intermediate foreign language courses)"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Two additional courses (6 credit hours), which may include departmental courses in CZCH, GSLL, PLSH, RUSS, or SLAV numbered above 100, or app",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Two additional courses (6 credit hours), which may include departmental courses in CZCH, GSLL, PLSH, RUSS, or SLAV numbered above 100, or approved Slavic & East European studies electives (see list be"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: Students must establish credit for level 4 (four semesters) of one East or Central European language (3 credit hours)",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "BCS 404",
+    "CZCH 404",
+    "PLSH 404",
+    "RUSS 204",
+    "GERM 204"
+   ],
+   "id": "r5"
+  }
+ ]
+}

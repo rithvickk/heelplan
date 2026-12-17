@@ -1,0 +1,144 @@
+{
+ "id": "DATA-SCIENCE-MAJOR-BS",
+ "name": "Data Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/data-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "DATA 110",
+    "DATA 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Communications",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 150"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Mathematical and Statistical Foundations (2 courses)",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "DATA 441",
+    "BIOS 650",
+    "STOR 435",
+    "MATH 535",
+    "STOR 535",
+    "STOR 634"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Optimization (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 560",
+    "STOR 415",
+    "STOR 612"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Machine Learning and AI (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 635",
+    "COMP 560",
+    "COMP 562",
+    "DATA 521",
+    "DATA 522",
+    "STOR 565",
+    "STOR 566"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Computational Thinking (2 courses)",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "DATA 215",
+    "BIOS 511",
+    "DATA 440",
+    "MATH 566",
+    "STOR 520",
+    "STOR 572"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Choose four upper-division electives (see list below) OR a four-course concentration.",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Choose four upper-division electives (see list below) OR a four-course concentration."
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 233, MATH 235",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 233",
+    "MATH 235"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 347"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 381, STOR 315, COMP 283",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 381",
+    "STOR 315",
+    "COMP 283"
+   ],
+   "id": "r11"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 120, COMP 110, COMP 116",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 120",
+    "COMP 110",
+    "COMP 116"
+   ],
+   "id": "r12"
+  }
+ ]
+}

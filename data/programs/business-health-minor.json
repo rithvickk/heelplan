@@ -1,0 +1,34 @@
+{
+ "id": "BUSINESS-HEALTH-MINOR",
+ "name": "Business of Health Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/business-health-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Prerequisite Courses",
+   "kind": "all",
+   "courses": [
+    "BUSI 100",
+    "ECON 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Prerequisite Courses: One course from this list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 155",
+    "STOR 120",
+    "DATA 110"
+   ],
+   "id": "r2"
+  }
+ ]
+}

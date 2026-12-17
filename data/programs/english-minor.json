@@ -1,0 +1,40 @@
+{
+ "id": "ENGLISH-MINOR",
+ "name": "English Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/english-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ENGL 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course from Survey II in the core curriculum for the English and Comparative Literature major (see list below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course from Survey II in the core curriculum for the English and Comparative Literature major (see list below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three (3) additional ENGL courses, with at least two (2) at or above the 200 level.",
+   "kind": "choose",
+   "count": 3,
+   "match": {
+    "subject": "ENGL"
+   },
+   "id": "r3"
+  }
+ ]
+}

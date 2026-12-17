@@ -1,0 +1,92 @@
+{
+ "id": "ARABIC-MINOR",
+ "name": "Arabic Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/arabic-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Three language courses beyond ARAB 203",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three language courses beyond ARAB 203"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ARAB 204",
+    "ARAB 300",
+    "ARAB 305",
+    "ARAB 306",
+    "ARAB 407",
+    "ARAB 408",
+    "ARAB 409",
+    "ARAB 410"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One additional course chosen from among the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 59",
+    "ASIA 73",
+    "ASIA 74",
+    "HIST 138",
+    "HIST 139",
+    "ARAB 150",
+    "ARAB 151",
+    "RELI 180",
+    "RELI 181",
+    "RELI 185",
+    "ARAB 211",
+    "ANTH 214",
+    "ARAB 255",
+    "HIST 276",
+    "PWAD 277",
+    "ASIA 279",
+    "WGST 329",
+    "ARAB 434",
+    "ARAB 337",
+    "ANTH 354",
+    "CMPL 359",
+    "ARAB 407",
+    "ARAB 408",
+    "ARAB 409",
+    "ARAB 410",
+    "SOCI 419",
+    "PWAD 425",
+    "ANTH 432",
+    "PWAD 435",
+    "CMPL 535",
+    "CMPL 442",
+    "GEOG 448",
+    "ARAB 453",
+    "PWAD 462",
+    "WGST 471",
+    "RELI 480",
+    "ASIA 485",
+    "ASIA 486",
+    "HIST 536",
+    "WGST 537",
+    "HIST 538",
+    "RELI 581",
+    "RELI 582",
+    "RELI 584",
+    "FREN 617",
+    "RELI 681"
+   ],
+   "id": "r3"
+  }
+ ]
+}

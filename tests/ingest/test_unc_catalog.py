@@ -1,0 +1,208 @@
+"""Parser tests on small HTML snippets copied from catalog.unc.edu's markup."""
+
+from heelplan.ingest.unc_catalog import parse_course_page, parse_program_page, parse_requisites
+
+
+def a(code: str, text: str | None = None) -> str:
+    """A catalog course link: the title attribute holds the full code."""
+    return f'<a href="/search/?P={code}" title="{code}" class="bubblelink code">{text or code}</a>'
+
+
+# ------------------------------------------------------------------- prerequisites
+
+
+def test_semicolons_are_and_and_or_is_any() -> None:
+    tree, coreqs = parse_requisites(
+        f"Requisites: Prerequisite, {a('COMP 210')} ; {a('COMP 283')} or {a('MATH 381')} ."
+    )
+    assert tree == {"all": ["COMP 210", {"any": ["COMP 283", "MATH 381"]}]}
+    assert coreqs == []
+
+
+def test_bare_numbers_inherit_the_subject() -> None:
+    tree, _ = parse_requisites(f"Prerequisites, {a('MATH 231')} or 241.")
+    assert tree == {"any": ["MATH 231", "MATH 241"]}
+
+
+def test_global_minimum_grade_applies_to_every_course() -> None:
+    tree, _ = parse_requisites(
+        f"Prerequisites, {a('COMP 110')} and {a('MATH 231')} ; a grade of C or better is required"
+    )
+    assert tree == {
+        "all": [
+            {"course": "COMP 110", "min_grade": "C"},
+            {"course": "MATH 231", "min_grade": "C"},
+        ]
+    }
+
+
+def test_c_or_better_is_not_an_or() -> None:
+    tree, _ = parse_requisites(
+        f"Prerequisite, A C or better in one of the following courses: {a('MATH 130')} , "
+        f"{a('MATH 231')} , or {a('STOR 155')} ."
+    )
+    assert tree == {
+        "any": [
+            {"course": "MATH 130", "min_grade": "C"},
+            {"course": "MATH 231", "min_grade": "C"},
+            {"course": "STOR 155", "min_grade": "C"},
+        ]
+    }
+
+
+def test_and_binds_looser_than_or() -> None:
+    tree, _ = parse_requisites(
+        f"Prerequisites, {a('COMP 210')} or {a('COMP 410')} and {a('COMP 283')} or {a('MATH 381')}"
+    )
+    assert tree == {"all": [{"any": ["COMP 210", "COMP 410"]}, {"any": ["COMP 283", "MATH 381"]}]}
+
+
+def test_leading_or_clause_is_an_alternative() -> None:
+    tree, _ = parse_requisites(
+        f"Prerequisites, {a('COMP 211')} and {a('COMP 301')} ; or {a('COMP 401')} , "
+        f"{a('COMP 410')} , and {a('COMP 411')}"
+    )
+    assert tree == {
+        "any": [
+            {"all": ["COMP 211", "COMP 301"]},
+            {"all": ["COMP 401", "COMP 410", "COMP 411"]},
+        ]
+    }
+
+
+def test_pre_or_corequisites_and_permission_are_skipped() -> None:
+    tree, coreqs = parse_requisites(
+        f"Prerequisites, {a('COMP 110')} ; Pre- or corequisites, {a('COMP 283')} ."
+    )
+    assert tree == "COMP 110"
+    tree, _ = parse_requisites(f"Prerequisites, permission of the instructor; {a('COMP 110')}")
+    assert tree == "COMP 110"
+    tree, coreqs = parse_requisites(f"Corequisite, {a('PHYS 118L')} .")
+    assert tree is None
+    assert coreqs == ["PHYS 118L"]
+
+
+# ------------------------------------------------------------------------- courses
+
+COURSE_PAGE = f"""
+<div class="courseblock"><div class="cols noindent">
+<span class="text detail-code margin--tiny"><strong>COMP 210.</strong></span>
+<span class="text detail-title margin--tiny"><strong>Data Structures and Analysis.</strong></span>
+<span class="text detail-hours margin--tiny"><strong>3 Credits.</strong></span></div>
+<div class="noindent"><p class="courseblockextra">Trees &amp; graphs.</p></div>
+<div class="noindent"><span class="text detail-idea_action margin--default"><span class="label">
+<strong>IDEAs in Action Gen Ed:</strong></span> FC-QUANT, HI-INTERN.</span> </div>
+<div class="noindent"><span class="text detail-requisites margin--default"><span class="label">
+<strong>Requisites: </strong></span>Prerequisite, {a("COMP 110")} .</span> </div>
+</div>
+<div class="courseblock"><div class="cols noindent">
+<span class="text detail-code margin--tiny"><strong>COMP 691H.</strong></span>
+<span class="text detail-title margin--tiny"><strong>Honors Thesis.</strong></span>
+<span class="text detail-hours margin--tiny"><strong>1-3 Credits.</strong></span></div>
+</div>
+"""
+
+
+def test_course_page() -> None:
+    first, second = parse_course_page(COURSE_PAGE)
+    assert first == {
+        "subject": "COMP",
+        "number": "210",
+        "title": "Data Structures and Analysis",
+        "credits": 3,
+        "description": "Trees & graphs.",
+        "gen_eds": ["FC-QUANT", "HI-INTERN"],
+        "prerequisites": "COMP 110",
+    }
+    assert (second["number"], second["credits"]) == ("691H", 1)  # ranges use the minimum
+
+
+# ------------------------------------------------------------------------ programs
+
+
+def row(cls: str, body: str) -> str:
+    return f'<tr class="{cls}">{body}</tr>'
+
+
+def course_row(code: str, hours: int = 3) -> str:
+    return row(
+        "odd", f'<td class="codecol">{a(code)}</td><td>Title</td><td class="hourscol">{hours}</td>'
+    )
+
+
+def or_row(code: str) -> str:
+    return row("orclass odd", f'<td class="codecol orclass">or {a(code)}</td><td>Title</td>')
+
+
+def comment_row(text: str, hours: int | None = None) -> str:
+    return row(
+        "even",
+        f'<td colspan="2"><span class="courselistcomment">{text}</span> <sup>1</sup></td>'
+        f'<td class="hourscol">{hours or ""}</td>',
+    )
+
+
+def header_row(text: str) -> str:
+    return row(
+        "areaheader",
+        f'<td colspan="2"><span class="courselistcomment areaheader">{text}</span></td>',
+    )
+
+
+PROGRAM_PAGE = (
+    "<title>Computer Science Major, B.S. &lt; UNC</title> 2026-2027 Undergraduate Catalog"
+    '<div id="requirementstextcontainer"><table class="sc_courselist">'
+    '<thead><tr class="hidden noscript"><th>Code</th><th>Title</th></tr></thead><tbody>'
+    + header_row("Core Requirements")
+    + course_row("COMP 210")
+    + course_row("COMP 211")
+    + course_row("COMP 283")
+    + or_row("MATH 381")
+    + comment_row(
+        f"Five additional COMP courses numbered 420 or higher (excluding {a('COMP 496')}).", 15
+    )
+    + header_row("Additional Requirements")
+    + comment_row("Two science courses chosen from:", 8)
+    + course_row("PHYS 118", 4)
+    + course_row("CHEM 101", 4)
+    + course_row("BIOL 101", 4)
+    + comment_row("An approved capstone experience", 3)
+    + comment_row("Majors must complete all IDEAs in Action requirements.")
+    + row("listsum", '<td colspan="2">Total Hours</td><td class="hourscol">65</td>')
+    + "</tbody></table></div>"
+)
+
+
+def test_program_page() -> None:
+    program = parse_program_page(PROGRAM_PAGE, "computer-science-major-bs")
+    assert program is not None
+    assert program["id"] == "COMPUTER-SCIENCE-MAJOR-BS"
+    assert (program["kind"], program["degree"], program["catalog_year"]) == (
+        "major",
+        "BS",
+        "2026-2027",
+    )
+    reqs = program["requirements"]
+    assert reqs[0] == {
+        "id": "r1",
+        "name": "Core Requirements",
+        "kind": "all",
+        "courses": ["COMP 210", "COMP 211"],
+    }
+    assert reqs[1]["kind"] == "choose" and reqs[1]["courses"] == ["COMP 283", "MATH 381"]
+    assert reqs[2]["match"] == {"subject": "COMP", "min_level": 420, "exclude": ["COMP 496"]}
+    assert reqs[2]["count"] == 5
+    assert reqs[3]["count"] == 2
+    assert reqs[3]["courses"] == ["PHYS 118", "CHEM 101", "BIOL 101"]
+    assert reqs[3]["name"] == "Additional Requirements: Two science courses chosen from"
+    assert reqs[4]["kind"] == "credits" and reqs[4]["match"] == {
+        "text": "An approved capstone experience"
+    }
+    assert "Majors must complete all IDEAs in Action requirements." in program["notes"]
+
+
+def test_minor_and_missing_table() -> None:
+    minor = PROGRAM_PAGE.replace("Computer Science Major, B.S.", "Computer Science Minor")
+    program = parse_program_page(minor, "computer-science-minor")
+    assert program is not None and program["kind"] == "minor"
+    assert parse_program_page("<title>Nothing &lt; UNC</title>", "nothing") is None

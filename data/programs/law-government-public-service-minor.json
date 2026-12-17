@@ -1,0 +1,39 @@
+{
+ "id": "LAW-GOVERNMENT-PUBLIC-SERVICE-MINOR",
+ "name": "Law, Government, and Public Service Minor",
+ "kind": "minor",
+ "degree": "Government",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/law-government-public-service-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "GOVT 401",
+    "GOVT 402"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select three (3) elective courses from the following list (one elective must be a GOVT course)",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "GOVT 410",
+    "GOVT 411",
+    "PLCY 360",
+    "PLCY 375",
+    "POLI 201",
+    "POLI 205",
+    "POLI 405",
+    "POLI 406"
+   ],
+   "id": "r2"
+  }
+ ]
+}

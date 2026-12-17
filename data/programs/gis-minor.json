@@ -1,0 +1,42 @@
+{
+ "id": "GIS-MINOR",
+ "name": "Geographic Information Sciences Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/gis-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "GEOG 215",
+    "GEOG 370"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select three courses from the following list",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ANTH 419",
+    "GEOG 456",
+    "GEOG 477",
+    "PLAN 491",
+    "GEOG 541",
+    "GEOG 544",
+    "GEOG 555",
+    "GEOG 577",
+    "GEOG 591",
+    "GEOG 592",
+    "GEOG 594"
+   ],
+   "id": "r2"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "ELEMENTARY-EDUCATION-MAJOR-BAED",
+ "name": "Elementary Education Major, B.A.Ed.",
+ "kind": "major",
+ "degree": "BAEd",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/elementary-education-major-baed/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 412",
+    "EDUC 416",
+    "EDUC 419",
+    "EDUC 420",
+    "EDUC 427",
+    "EDUC 428",
+    "EDUC 482",
+    "EDUC 483",
+    "EDUC 502",
+    "EDUC 615",
+    "EDUC 685",
+    "EDUC 747"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select three courses from one of the dual licensure pathways (see below)",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three courses from one of the dual licensure pathways (see below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 307",
+    "EDUC 628"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 401",
+    "EDUC 532",
+    "PSYC 250"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 516",
+    "EDUC 689"
+   ],
+   "id": "r5"
+  }
+ ]
+}

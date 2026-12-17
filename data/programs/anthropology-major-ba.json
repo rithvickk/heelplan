@@ -1,0 +1,139 @@
+{
+ "id": "ANTHROPOLOGY-MAJOR-BA",
+ "name": "Anthropology Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/anthropology-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "No more than three courses used to fulfill the major can be numbered below 200.",
+  "No more than six hours of field-oriented coursework can be counted toward the major."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One course from biological anthropology chosen from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 143",
+    "ANTH 148",
+    "ANTH 217",
+    "ANTH 237",
+    "ANTH 238",
+    "ANTH 315",
+    "ANTH 318",
+    "ANTH 319"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course from archaeology chosen from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 72",
+    "ANTH 121",
+    "ANTH 123",
+    "ANTH 145",
+    "ANTH 149",
+    "ANTH 220",
+    "ANTH 222",
+    "ANTH 231",
+    "ANTH 232",
+    "ANTH 233",
+    "ANTH 250",
+    "ANTH 252",
+    "ANTH 409",
+    "ANTH 454",
+    "ANTH 457"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course from sociocultural anthropology chosen from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 101",
+    "ANTH 102",
+    "ANTH 120",
+    "ANTH 142",
+    "ANTH 147",
+    "ANTH 202",
+    "ANTH 203",
+    "ANTH 280",
+    "ANTH 284",
+    "ANTH 330",
+    "ANTH 331",
+    "ANTH 361"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One theoretical perspectives course chosen from the following list (taken in the junior year)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 291",
+    "ANTH 294",
+    "ANTH 298"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Capstone Seminar in Anthropology",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Capstone Seminar in Anthropology"
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ANTH 490"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Four additional three-hour courses in anthropology",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four additional three-hour courses in anthropology"
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "ANTH 393",
+    "ANTH 395",
+    "ANTH 451",
+    "ANTH 453"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements: No more than three hours of coursework from the following list may be counted toward the major",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ANTH 93",
+    "ANTH 195",
+    "ANTH 196",
+    "ANTH 295",
+    "ANTH 296",
+    "ANTH 396",
+    "ANTH 691H",
+    "ANTH 692H"
+   ],
+   "id": "r9"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "STUDY-CHRISTIANITY-CULTURE-MINOR",
+ "name": "Study of Christianity and Culture Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/study-christianity-culture-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "The minor requires the completion of five courses, including at least one course from each of the following categories."
+ ],
+ "requirements": [
+  {
+   "name": "Requirements: Core course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RELI 161",
+    "RELI 167",
+    "RELI 209",
+    "RELI 225",
+    "RELI 266",
+    "RELI 332"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Requirements: Ancient, medieval, or early modern Christianity (see list below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Ancient, medieval, or early modern Christianity (see list below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Requirements: Christianity in the modern world (see list below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Christianity in the modern world (see list below)"
+   },
+   "id": "r3"
+  }
+ ]
+}

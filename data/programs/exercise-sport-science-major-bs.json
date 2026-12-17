@@ -1,0 +1,89 @@
+{
+ "id": "EXERCISE-SPORT-SCIENCE-MAJOR-BS",
+ "name": "Exercise and Sport Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EXSS 155",
+    "EXSS 256",
+    "EXSS 273",
+    "EXSS 376",
+    "EXSS 380",
+    "EXSS 385"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Five elective courses from the following list, with at least 9 credits from courses numbered 400 and above",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "EXSS 181",
+    "EXSS 265",
+    "EXSS 275L",
+    "EXSS 288",
+    "EXSS 360",
+    "EXSS 366",
+    "EXSS 395",
+    "EXSS 408",
+    "EXSS 409",
+    "EXSS 410",
+    "EXSS 433L",
+    "EXSS 450",
+    "EXSS 475",
+    "EXSS 478",
+    "EXSS 573",
+    "EXSS 576",
+    "EXSS 580",
+    "EXSS 581",
+    "EXSS 694H"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: Select three courses from the following options",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "PHYS 114",
+    "PHYS 118",
+    "PHYS 115",
+    "PHYS 119",
+    "MATH 231"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: A choice of four additional allied sciences electives, selected from the course list below (some courses are more than 3 credits)",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "A choice of four additional allied sciences electives, selected from the course list below (some courses are more than 3 credits)"
+   },
+   "id": "r5"
+  }
+ ]
+}

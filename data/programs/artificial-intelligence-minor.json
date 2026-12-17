@@ -1,0 +1,36 @@
+{
+ "id": "ARTIFICIAL-INTELLIGENCE-MINOR",
+ "name": "Artificial Intelligence Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/artificial-intelligence-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "DATA 110",
+    "DATA 117",
+    "DATA 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select two courses from the following list",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "DATA 317",
+    "DATA 320",
+    "DATA 420I",
+    "DATA 520"
+   ],
+   "id": "r2"
+  }
+ ]
+}

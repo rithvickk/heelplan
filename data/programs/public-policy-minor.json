@@ -1,0 +1,40 @@
+{
+ "id": "PUBLIC-POLICY-MINOR",
+ "name": "Public Policy Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/public-policy-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Requirements: Students must complete at least four of the following core courses",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "PLCY 210",
+    "PLCY 220",
+    "PLCY 340",
+    "PLCY 460",
+    "PLCY 581",
+    "PLCY 310",
+    "ECON 410"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Requirements: One elective course selected from the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLCY 130",
+    "PLCY 291",
+    "PLCY 293"
+   ],
+   "id": "r2"
+  }
+ ]
+}

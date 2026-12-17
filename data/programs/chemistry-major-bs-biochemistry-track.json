@@ -1,0 +1,101 @@
+{
+ "id": "CHEMISTRY-MAJOR-BS-BIOCHEMISTRY-TRACK",
+ "name": "Chemistry Major, B.S.–Biochemistry Track",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/chemistry-major-bs-biochemistry-track/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 102, CHEM 102H",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 102"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 102L",
+    "CHEM 241"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 241L, CHEM 245L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 241L",
+    "CHEM 245L"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 251",
+    "CHEM 431",
+    "CHEM 433",
+    "CHEM 432",
+    "CHEM 481"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 481L, CHEM 482L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 481L",
+    "CHEM 482L"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 482",
+    "CHEM 530L",
+    "CHEM 261",
+    "CHEM 262",
+    "CHEM 262L"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 103",
+    "BIOL 220",
+    "MATH 232",
+    "MATH 233",
+    "MATH 383",
+    "PHYS 118",
+    "PHYS 119"
+   ],
+   "id": "r8"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "SPEECH-HEARING-SCIENCES-MINOR",
+ "name": "Speech and Hearing Sciences Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/speech-hearing-sciences-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "SPHS 510",
+    "SPHS 530",
+    "SPHS 570",
+    "SPHS 582",
+    "SPHS 540"
+   ],
+   "id": "r1"
+  }
+ ]
+}

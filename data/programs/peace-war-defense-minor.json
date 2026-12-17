@@ -1,0 +1,33 @@
+{
+ "id": "PEACE-WAR-DEFENSE-MINOR",
+ "name": "Peace, War, and Defense Minor",
+ "kind": "minor",
+ "degree": "War",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/peace-war-defense-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PWAD 250",
+    "HIST 266",
+    "POLI 272"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two courses from the list of minor electives (see below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two courses from the list of minor electives (see below)"
+   },
+   "id": "r2"
+  }
+ ]
+}

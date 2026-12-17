@@ -1,0 +1,33 @@
+{
+ "id": "WRITING-EDITING-DIGITAL-PUBLISHING-MINOR",
+ "name": "Writing, Editing, and Digital Publishing Minor",
+ "kind": "minor",
+ "degree": "Editing",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/writing-editing-digital-publishing-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Up to four courses from the list of electives to reach the five course total (see list below)"
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: At least one (and up to five) of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENGL 300",
+    "ENGL 300I",
+    "ENGL 301",
+    "ENGL 302",
+    "ENGL 303",
+    "ENGL 304",
+    "ENGL 305",
+    "ENGL 312",
+    "ENGL 317",
+    "ENGL 318"
+   ],
+   "id": "r1"
+  }
+ ]
+}

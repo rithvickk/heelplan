@@ -1,0 +1,23 @@
+{
+ "id": "PHILOSOPHY-MINOR",
+ "name": "Philosophy Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/philosophy-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: A minor in philosophy requires five philosophy courses. No more than three of the five may be numbered 199 and below. The five courses must i",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "A minor in philosophy requires five philosophy courses. No more than three of the five may be numbered 199 and below. The five courses must include at least one course in three of the following four d"
+   },
+   "id": "r1"
+  }
+ ]
+}

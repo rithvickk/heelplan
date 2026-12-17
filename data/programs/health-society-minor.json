@@ -1,0 +1,67 @@
+{
+ "id": "HEALTH-SOCIETY-MINOR",
+ "name": "Health and Society Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/health-society-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "SOCI 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three courses chosen from the following list",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "SOCI 121",
+    "SOCI 172",
+    "SOCI 180",
+    "SOCI 422",
+    "SOCI 430",
+    "SOCI 469"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One elective course chosen from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SOCI 122",
+    "SOCI 123",
+    "SOCI 124",
+    "SOCI 125",
+    "SOCI 126",
+    "SOCI 129",
+    "SOCI 130",
+    "SOCI 425",
+    "SOCI 274",
+    "SOCI 277",
+    "SOCI 410",
+    "SOCI 411",
+    "SOCI 412",
+    "SOCI 414",
+    "SOCI 415",
+    "SOCI 420",
+    "SOCI 421",
+    "SOCI 424",
+    "SOCI 429",
+    "SOCI 431",
+    "SOCI 433",
+    "SOCI 444",
+    "SOCI 468"
+   ],
+   "id": "r3"
+  }
+ ]
+}

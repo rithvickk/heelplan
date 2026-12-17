@@ -1,0 +1,59 @@
+{
+ "id": "ASIAN-STUDIES-MAJOR-BA-JAPANESE-CONCENTRATION",
+ "name": "Asian Studies Major, B.A.–Japanese Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-japanese-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "JAPN 305",
+    "JAPN 306"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: At least three advanced Japanese courses from the list below",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "At least three advanced Japanese courses from the list below"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: At least two culture courses from the list below",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "At least two culture courses from the list below"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One more course that may be from either the advanced Japanese list or the culture list",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One more course that may be from either the advanced Japanese list or the culture list"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: Japanese through level 4",
+   "kind": "credits",
+   "credits": 4,
+   "match": {
+    "text": "Japanese through level 4"
+   },
+   "id": "r5"
+  }
+ ]
+}

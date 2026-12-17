@@ -1,0 +1,74 @@
+{
+ "id": "PERSIAN-MINOR",
+ "name": "Persian Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/persian-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Two language courses beyond PRSN 203 (the first semester of intermediate Persian), chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "PRSN 204",
+    "PRSN 305",
+    "PRSN 306",
+    "PRSN 203"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course chosen from among the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PWAD 69",
+    "HIST 74",
+    "ASIA 124",
+    "ASIA 125I",
+    "ASIA 126",
+    "WGST 127",
+    "HIST 135",
+    "HIST 138",
+    "HIST 139",
+    "HIST 163",
+    "RELI 180",
+    "RELI 181",
+    "CMPL 256",
+    "CMPL 258",
+    "HIST 276",
+    "WGST 329",
+    "CMPL 359",
+    "SOCI 419",
+    "ASIA 431",
+    "ASIA 435",
+    "CMPL 535",
+    "PWAD 435",
+    "CMPL 442",
+    "WGST 471",
+    "RELI 480",
+    "HIST 536",
+    "WGST 537",
+    "HIST 538",
+    "RELI 581",
+    "RELI 582",
+    "RELI 583"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: A fourth course chosen from either the language or culture list above.",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "A fourth course chosen from either the language or culture list above."
+   },
+   "id": "r3"
+  }
+ ]
+}

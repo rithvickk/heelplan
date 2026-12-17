@@ -1,0 +1,123 @@
+{
+ "id": "MUSIC-MAJOR-BA",
+ "name": "Music Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/music-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Foundations",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 120"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Musicianship",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 128"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One additional course (one hour), chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 129",
+    "MUSC 130"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Music theory (six hours), two of",
+   "kind": "choose",
+   "count": 6,
+   "courses": [
+    "MUSC 131",
+    "MUSC 132",
+    "MUSC 135",
+    "MUSC 137",
+    "MUSC 156",
+    "MUSC 166",
+    "MUSC 234",
+    "MUSC 381"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Critical approaches to music",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 270",
+    "MUSC 271",
+    "MUSC 351"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Individual/group lessons (taken over two semesters) chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 100",
+    "MUSC 102",
+    "MUSC 103",
+    "MUSC 104",
+    "MUSC 105",
+    "MUSC 106",
+    "MUSC 107",
+    "MUSC 110",
+    "MUSC 111",
+    "MUSC 112",
+    "MUSC 113",
+    "MUSC 114",
+    "MUSC 115",
+    "MUSC 156",
+    "MUSC 157",
+    "MUSC 200",
+    "MUSC 202",
+    "MUSC 203",
+    "MUSC 204",
+    "MUSC 205",
+    "MUSC 206",
+    "MUSC 207",
+    "MUSC 266",
+    "MUSC 381"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Ensemble performance (four hours) chosen from",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "MUSC 211",
+    "MUSC 212",
+    "MUSC 213",
+    "MUSC 214"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements: Music electives (nine hours) chosen from MUSC courses: students may count no more than three additional hours from MUSC 211 - MUSC 214 toward",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "MUSC 211",
+    "MUSC 214"
+   ],
+   "id": "r8"
+  }
+ ]
+}

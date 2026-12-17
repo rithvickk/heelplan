@@ -1,0 +1,41 @@
+{
+ "id": "MEDIA-JOURNALISM-MAJOR-BA",
+ "name": "Media and Journalism Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/media-journalism-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Government/Politics: Select one from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "POLI 100",
+    "POLI 130",
+    "POLI 150",
+    "POLI 202",
+    "POLI 203",
+    "POLI 205"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Ethical and Civic Values: Select one from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MEJO 141",
+    "PHIL 160",
+    "PHIL 163",
+    "PHIL 170",
+    "PHIL 272"
+   ],
+   "id": "r2"
+  }
+ ]
+}

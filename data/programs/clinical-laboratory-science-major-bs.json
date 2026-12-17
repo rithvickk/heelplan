@@ -1,0 +1,56 @@
+{
+ "id": "CLINICAL-LABORATORY-SCIENCE-MAJOR-BS",
+ "name": "Clinical Laboratory Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/clinical-laboratory-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Additional Requirements: A second biology course ( BIOL 202 or BIOL 103 is highly recommended)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "A second biology course ( BIOL 202 or BIOL 103 is highly recommended)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "CHEM 241",
+    "CHEM 241L"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 130",
+    "MATH 231",
+    "STOR 151"
+   ],
+   "id": "r4"
+  }
+ ]
+}

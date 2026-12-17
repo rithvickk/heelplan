@@ -1,0 +1,68 @@
+{
+ "id": "LINGUISTICS-MAJOR-BA",
+ "name": "Linguistics Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/linguistics-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "LING 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course each from three of the following four pairs (total of three courses)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "LING 200",
+    "LING 520",
+    "LING 201",
+    "LING 537",
+    "LING 202",
+    "LING 541",
+    "LING 203",
+    "LING 427"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Five additional linguistics courses chosen from the following lists",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "AAAD 421",
+    "CHIN 253",
+    "COMP 455",
+    "ENGL 115",
+    "ENGL 213",
+    "GERM 500",
+    "GERM 501",
+    "GERM 514",
+    "GERM 515",
+    "GERM 521",
+    "GERM 545",
+    "ITAL 526",
+    "PHIL 345",
+    "PHIL 455",
+    "PORT 526",
+    "PSYC 432",
+    "SPAN 378",
+    "SPAN 683",
+    "SPHS 530",
+    "SPHS 540",
+    "SPHS 570",
+    "SPHS 582"
+   ],
+   "id": "r3"
+  }
+ ]
+}

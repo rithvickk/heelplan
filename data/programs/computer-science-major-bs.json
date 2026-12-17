@@ -1,0 +1,141 @@
+{
+ "id": "COMPUTER-SCIENCE-MAJOR-BS",
+ "name": "Computer Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/computer-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "B.S. majors in computer science must fulfill all IDEAs in Action General Education requirements."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "COMP 110"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMP 210",
+    "COMP 211",
+    "COMP 301",
+    "COMP 311"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of COMP 283, MATH 381, STOR 315",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 283",
+    "MATH 381",
+    "STOR 315"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMP 455",
+    "COMP 550"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Five additional three-or-more credit hour COMP courses numbered 420 or higher (excluding COMP 496 and COMP 692H ).",
+   "kind": "choose",
+   "count": 5,
+   "match": {
+    "subject": "COMP",
+    "min_level": 420,
+    "exclude": [
+     "COMP 496",
+     "COMP 692H"
+    ]
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 233, STOR 235",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 233",
+    "STOR 235"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 347, MATH 577",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 347",
+    "MATH 577"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 435, STOR 535, BIOS 650",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 435",
+    "STOR 535",
+    "BIOS 650"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: Two science courses chosen from",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ASTR 100",
+    "ASTR 100L",
+    "ASTR 101",
+    "ASTR 102",
+    "ASTR 103",
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 202",
+    "BIOL 205",
+    "BIOL 220",
+    "BIOL 240",
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "EMES 101",
+    "EMES 101L",
+    "EMES 103",
+    "EMES 103L",
+    "PHYS 114",
+    "PHYS 115",
+    "PHYS 118",
+    "PHYS 119",
+    "PHYS 451",
+    "PHYS 452"
+   ],
+   "id": "r10"
+  }
+ ]
+}

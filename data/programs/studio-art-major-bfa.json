@@ -1,0 +1,59 @@
+{
+ "id": "STUDIO-ART-MAJOR-BFA",
+ "name": "Studio Art Major, Bachelor of Fine Arts (B.F.A)",
+ "kind": "major",
+ "degree": "Bachelor",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/studio-art-major-bfa/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Three Tier 1 studio courses",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three Tier 1 studio courses"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four Tier II studio courses (see list below)",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "II"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Five Tier III studio courses (see list below)",
+   "kind": "choose",
+   "count": 5,
+   "match": {
+    "subject": "III"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Six studio art elective courses",
+   "kind": "credits",
+   "credits": 18,
+   "match": {
+    "text": "Six studio art elective courses"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Two art history (ARTH) courses",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two art history (ARTH) courses"
+   },
+   "id": "r5"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "GLOBAL-STUDIES-MAJOR-BA",
+ "name": "Global Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/global-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "GLBL 210I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One core methodology/methods course",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One core methodology/methods course"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AMST 203",
+    "FOLK 202",
+    "GEOG 124",
+    "GEOG 391",
+    "GEOG 392",
+    "HIST 395",
+    "POLI 285",
+    "POLI 350",
+    "PLCY 310",
+    "PLCY 435",
+    "SOCI 251",
+    "SOCI 252"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Additional core course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 142",
+    "ARTH 150",
+    "RELI 180",
+    "RELI 181",
+    "COMM 82",
+    "DRAM 117",
+    "ECON 360",
+    "ENEC 201",
+    "ENGL 141",
+    "FREN 150",
+    "GEOG 121",
+    "GEOG 123",
+    "GEOG 130",
+    "GEOG 212",
+    "GEOG 232",
+    "PWAD 120",
+    "HIST 140",
+    "MEJO 446",
+    "MUSC 146",
+    "PWAD 272",
+    "PWAD 110",
+    "POLI 130",
+    "POLI 150",
+    "SOCI 111",
+    "SOCI 121",
+    "WGST 124",
+    "WGST 281"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Four courses from one of the following thematic areas",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four courses from one of the following thematic areas"
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Three courses from one of the following world areas",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three courses from one of the following world areas"
+   },
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: Credit for six levels of modern language study.",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Credit for six levels of modern language study."
+   },
+   "id": "r7"
+  }
+ ]
+}

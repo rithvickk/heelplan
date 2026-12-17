@@ -1,0 +1,34 @@
+{
+ "id": "HISPANIC-STUDIES-MINOR",
+ "name": "Hispanic Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/hispanic-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of SPAN 300, SPAN 301, SPAN 302",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SPAN 300",
+    "SPAN 301",
+    "SPAN 302"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four courses numbered above SPAN 330 , excluding SPAN 401 , SPAN 402 , SPAN 404 , SPAN 405 , and SPAN 601",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four courses numbered above SPAN 330 , excluding SPAN 401 , SPAN 402 , SPAN 404 , SPAN 405 , and SPAN 601"
+   },
+   "id": "r2"
+  }
+ ]
+}

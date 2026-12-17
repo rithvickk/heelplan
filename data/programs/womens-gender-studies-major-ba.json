@@ -1,0 +1,54 @@
+{
+ "id": "WOMENS-GENDER-STUDIES-MAJOR-BA",
+ "name": "Women’s and Gender Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/womens-gender-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Four intellectual and theoretical foundations courses",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "WGST 101",
+    "WGST 202",
+    "WGST 695",
+    "WGST 691H"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course on minority/Third World/non-Western women or gender (see list below).",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course on minority/Third World/non-Western women or gender (see list below)."
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three interdisciplinary perspectives courses chosen from at least two of the three categories (see lists below).",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three interdisciplinary perspectives courses chosen from at least two of the three categories (see lists below)."
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One course in the theory and practice of women’s and gender studies from the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "WGST 393",
+    "WGST 692H"
+   ],
+   "id": "r4"
+  }
+ ]
+}

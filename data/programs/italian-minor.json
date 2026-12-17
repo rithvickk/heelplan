@@ -1,0 +1,39 @@
+{
+ "id": "ITALIAN-MINOR",
+ "name": "Italian Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/italian-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ITAL 300"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four additional ITAL courses excluding ITAL 101 , ITAL 102 , ITAL 203 , ITAL 204 , ITAL 401 and ITAL 402 .",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "ITAL",
+    "exclude": [
+     "ITAL 101",
+     "ITAL 102",
+     "ITAL 203",
+     "ITAL 204",
+     "ITAL 401",
+     "ITAL 402"
+    ]
+   },
+   "id": "r2"
+  }
+ ]
+}

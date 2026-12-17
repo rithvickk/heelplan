@@ -1,0 +1,58 @@
+{
+ "id": "LATIN-AMERICAN-STUDIES-MAJOR-BA",
+ "name": "Latin American Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/latin-american-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements (9 courses): Select two (2) courses numbered under 200 (see list below). LTAM 101 is strongly recommended",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Select two (2) courses numbered under 200 (see list below). LTAM 101 is strongly recommended"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements (9 courses): Select three (3) courses numbered 200-399 (see list below).",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three (3) courses numbered 200-399 (see list below)."
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements (9 courses): Select three (3) courses numbered 400 and above (see list below).",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three (3) courses numbered 400 and above (see list below)."
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements (9 courses)",
+   "kind": "all",
+   "courses": [
+    "LTAM 697"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements (2 courses): Spanish or Portuguese at least through the fifth-semester course",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Spanish or Portuguese at least through the fifth-semester course"
+   },
+   "id": "r5"
+  }
+ ]
+}

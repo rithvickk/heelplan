@@ -1,0 +1,116 @@
+{
+ "id": "COMPUTER-SCIENCE-MAJOR-BA",
+ "name": "Computer Science Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/computer-science-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "B.A. majors in computer science must fulfill all General Education requirements, including the Supplemental General Education requirement."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "COMP 110"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMP 210",
+    "COMP 211",
+    "COMP 301",
+    "COMP 311"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of COMP 283, MATH 381, STOR 315",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 283",
+    "MATH 381",
+    "STOR 315"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Six additional elective courses chosen from the following, with no more than two courses from other departments",
+   "kind": "choose",
+   "count": 6,
+   "courses": [
+    "COMP 496",
+    "COMP 692H",
+    "COMP 790",
+    "BIOL 525",
+    "BIOL 553",
+    "BIOL 554",
+    "BIOS 512",
+    "BIOS 611",
+    "BIOS 635",
+    "BMME 575",
+    "COMM 638",
+    "ECON 525",
+    "ECON 573I",
+    "GEOG 592",
+    "INLS 318",
+    "INLS 418",
+    "INLS 509",
+    "INLS 512",
+    "INLS 523",
+    "INLS 609",
+    "INLS 613",
+    "INLS 623",
+    "INLS 641",
+    "INLS 642",
+    "INLS 718",
+    "LING 401",
+    "LING 460",
+    "LING 540",
+    "MATH 560",
+    "MATH 566",
+    "ENVR 661",
+    "MEJO 581",
+    "PHYS 231",
+    "PHYS 331",
+    "PHYS 332",
+    "PSYC 559",
+    "STOR 512",
+    "STOR 520",
+    "STOR 565",
+    "STOR 566"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 155, STOR 120, STOR 435, STOR 535, PSYC 210, EMES 520, BIOS 650",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 155",
+    "STOR 120",
+    "STOR 435",
+    "STOR 535",
+    "PSYC 210",
+    "EMES 520",
+    "BIOS 650"
+   ],
+   "id": "r6"
+  }
+ ]
+}

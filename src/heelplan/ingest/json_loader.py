@@ -82,6 +82,7 @@ def parse_program(raw: dict[str, Any]) -> Program:
             max_level=m.get("max_level"),
             attribute=m.get("attribute"),
             exclude=frozenset(m.get("exclude", [])),
+            text=m.get("text", ""),
         )
         requirements.append(
             Requirement(

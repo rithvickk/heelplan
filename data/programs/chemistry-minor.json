@@ -1,0 +1,52 @@
+{
+ "id": "CHEMISTRY-MINOR",
+ "name": "Chemistry Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/chemistry-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of CHEM 102, CHEM 102H",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 102"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 102L",
+    "CHEM 241"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 241L, CHEM 245L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 241L",
+    "CHEM 245L"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 261",
+    "CHEM 262",
+    "CHEM 262L"
+   ],
+   "id": "r4"
+  }
+ ]
+}

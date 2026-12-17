@@ -1,0 +1,109 @@
+{
+ "id": "GEOSPATIAL-DATA-SCIENCE-MAJOR-BS",
+ "name": "Geospatial Data Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geospatial-data-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of GEOG 110, GEOG 111",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 110",
+    "GEOG 111"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 120",
+    "GEOG 121",
+    "GEOG 123",
+    "GEOG 130",
+    "GEOG 141",
+    "GEOG 215",
+    "GEOG 370",
+    "GEOG 391",
+    "GEOG 392",
+    "GEOG 455",
+    "GEOG 477",
+    "GEOG 491",
+    "GEOG 515"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select two courses from the following options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "GEOG 419",
+    "GEOG 456",
+    "GEOG 541",
+    "GEOG 544",
+    "GEOG 555",
+    "GEOG 567",
+    "GEOG 570",
+    "GEOG 577",
+    "GEOG 586",
+    "GEOG 591",
+    "GEOG 592",
+    "GEOG 594",
+    "GEOG 597",
+    "GEOG 598"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Select three elective courses from the list below",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three elective courses from the list below"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Select one of the following capstone or senior thesis options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 697",
+    "GEOG 691H",
+    "GEOG 692H"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: one of MATH 231, MATH 210",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 231",
+    "MATH 210"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 110",
+    "STOR 120",
+    "STOR 151",
+    "STOR 155"
+   ],
+   "id": "r7"
+  }
+ ]
+}

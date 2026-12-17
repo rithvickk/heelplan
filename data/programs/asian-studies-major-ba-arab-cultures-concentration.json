@@ -1,0 +1,61 @@
+{
+ "id": "ASIAN-STUDIES-MAJOR-BA-ARAB-CULTURES-CONCENTRATION",
+ "name": "Asian Studies Major, B.A.–Arab Cultures Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-arab-cultures-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ARAB 300"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two additional Arabic language courses beyond ARAB 204",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two additional Arabic language courses beyond ARAB 204"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One of the following introductory-level classes",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ASIA 73",
+    "ASIA 74",
+    "ARAB 150",
+    "ARAB 151"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Four Arabic literature and culture courses (list below)",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four Arabic literature and culture courses (list below)"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: Arabic through level 4",
+   "kind": "credits",
+   "credits": 4,
+   "match": {
+    "text": "Arabic through level 4"
+   },
+   "id": "r5"
+  }
+ ]
+}

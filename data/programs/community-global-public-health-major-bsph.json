@@ -1,0 +1,79 @@
+{
+ "id": "COMMUNITY-GLOBAL-PUBLIC-HEALTH-MAJOR-BSPH",
+ "name": "Community and Global Public Health Major, B.S.P.H.",
+ "kind": "major",
+ "degree": "BSPH",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/community-global-public-health-major-bsph/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Public health core courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SPHG 351",
+    "SPHG 352",
+    "BIOS 600",
+    "EPID 600"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Health Behavior courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "HBEH 510",
+    "HBEH 520",
+    "HBEH 531",
+    "HBEH 532",
+    "HBEH 555"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three additional elective courses chosen from the list below.",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three additional elective courses chosen from the list below."
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: One of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 130",
+    "MATH 152",
+    "MATH 231"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: One of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SOCI 101",
+    "PSYC 101",
+    "ANTH 102"
+   ],
+   "id": "r6"
+  }
+ ]
+}

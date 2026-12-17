@@ -1,0 +1,65 @@
+{
+ "id": "ASIAN-STUDIES-MAJOR-BA-CHINESE-CONCENTRATION",
+ "name": "Asian Studies Major, B.A.–Chinese Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-chinese-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: At least four language courses above CHIN 204 , chosen from",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "CHIN 305",
+    "CHIN 306",
+    "CHIN 407",
+    "CHIN 408",
+    "CHIN 441",
+    "CHIN 443",
+    "CHIN 445",
+    "CHIN 490",
+    "CHIN 510",
+    "CHIN 520",
+    "CHIN 521",
+    "CHIN 525",
+    "CHIN 590",
+    "CHIN 624",
+    "CHIN 631",
+    "CHIN 204"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: At least two culture courses (chosen from list below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "At least two culture courses (chosen from list below)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two more courses that may be from either the language list or the culture list",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two more courses that may be from either the language list or the culture list"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: Chinese through level 4",
+   "kind": "credits",
+   "credits": 4,
+   "match": {
+    "text": "Chinese through level 4"
+   },
+   "id": "r4"
+  }
+ ]
+}

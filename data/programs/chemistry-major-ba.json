@@ -1,0 +1,132 @@
+{
+ "id": "CHEMISTRY-MAJOR-BA",
+ "name": "Chemistry Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/chemistry-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 102, CHEM 102H",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 102"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 102L",
+    "CHEM 241"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 241L, CHEM 245L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 241L",
+    "CHEM 245L"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 251",
+    "CHEM 433"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: one of CHEM 480, CHEM 481",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 480",
+    "CHEM 481"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 550L",
+    "CHEM 261",
+    "CHEM 262",
+    "CHEM 262L"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements: One course from the following list (three hours)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 395",
+    "CHEM 420",
+    "CHEM 421",
+    "CHEM 431",
+    "CHEM 432",
+    "CHEM 441",
+    "CHEM 444",
+    "CHEM 446",
+    "CHEM 448",
+    "CHEM 450",
+    "CHEM 460",
+    "CHEM 463",
+    "CHEM 530L"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 114",
+    "PHYS 118"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 115",
+    "PHYS 119"
+   ],
+   "id": "r11"
+  }
+ ]
+}

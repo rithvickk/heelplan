@@ -1,0 +1,66 @@
+{
+ "id": "COMPARATIVE-LITERATURE-MINOR",
+ "name": "Comparative Literature Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/comparative-literature-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One course from Great Books I (CMPL courses numbered between 120 and 129)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course from Great Books I (CMPL courses numbered between 120 and 129)"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CMPL 120",
+    "CMPL 121",
+    "CMPL 122",
+    "CMPL 123",
+    "CMPL 124"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course from Great Books II (CMPL courses numbered between 130 and 142)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course from Great Books II (CMPL courses numbered between 130 and 142)"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CMPL 130",
+    "CMPL 131",
+    "CMPL 132",
+    "CMPL 133",
+    "CMPL 134",
+    "CMPL 142"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Three additional courses numbered between CMPL 200 and CMPL 699",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three additional courses numbered between CMPL 200 and CMPL 699"
+   },
+   "id": "r5"
+  }
+ ]
+}

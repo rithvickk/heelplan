@@ -1,0 +1,97 @@
+{
+ "id": "DATA-SCIENCE-MAJOR-BA",
+ "name": "Data Science Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/data-science-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Foundations of Data and Information (two courses)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 110"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 130",
+    "ENGL 480",
+    "ENGL 482",
+    "INLS 201",
+    "SOCI 318"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Responsible Data Science (one course)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 120"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Computational Thinking (two courses)",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "COMP 110",
+    "COMP 116",
+    "DATA 140"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Mathematical and Statistical Foundations (four courses)",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "MATH 210",
+    "MATH 347",
+    "MATH 231",
+    "STOR 120",
+    "STOR 320",
+    "STOR 455"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Communication (select one course from the following options)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMM 113",
+    "COMM 171",
+    "DATA 150",
+    "ENGL 119",
+    "ENGL 303",
+    "ENGL 411",
+    "GEOG 115",
+    "GEOG 415",
+    "INLS 541",
+    "MEJO 102"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Four additional courses from a concentration area (see below)",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four additional courses from a concentration area (see below)"
+   },
+   "id": "r7"
+  }
+ ]
+}

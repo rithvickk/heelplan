@@ -1,0 +1,34 @@
+{
+ "id": "AFRICAN-AFRICAN-AMERICAN-DIASPORA-STUDIES-MAJOR-BA",
+ "name": "African, African American, and Diaspora Studies Major, B.A.",
+ "kind": "major",
+ "degree": "African",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/african-african-american-diaspora-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AAAD 101",
+    "AAAD 130",
+    "AAAD 395",
+    "AAAD 487"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Five additional AAAD courses.",
+   "kind": "choose",
+   "count": 5,
+   "match": {
+    "subject": "AAAD"
+   },
+   "id": "r2"
+  }
+ ]
+}

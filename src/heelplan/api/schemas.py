@@ -8,6 +8,7 @@ Pydantic validates everything that crosses the network boundary.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, time
 from typing import Any
 
@@ -97,6 +98,12 @@ class SectionOut(BaseModel):
 # ----------------------------------------------------------------------------- programs
 
 
+class CourseRefOut(BaseModel):
+    course_id: str
+    title: str
+    credits: int
+
+
 class RequirementOut(BaseModel):
     id: str
     name: str
@@ -105,6 +112,12 @@ class RequirementOut(BaseModel):
     count: int
     credits: int
     notes: str
+    courses: list[CourseRefOut] = Field(description="Explicitly listed courses, for pickers")
+
+
+class SubjectOut(BaseModel):
+    subject: str
+    course_count: int
 
 
 class ProgramOut(BaseModel):
@@ -119,7 +132,8 @@ class ProgramOut(BaseModel):
     requirements: list[RequirementOut]
 
     @classmethod
-    def from_domain(cls, p: Program) -> ProgramOut:
+    def from_domain(cls, p: Program, courses: Mapping[str, Course] | None = None) -> ProgramOut:
+        courses = courses or {}
         return cls(
             id=p.id,
             name=p.name,
@@ -138,6 +152,11 @@ class ProgramOut(BaseModel):
                     count=r.count,
                     credits=r.credits,
                     notes=r.notes,
+                    courses=[
+                        CourseRefOut(course_id=c, title=course.title, credits=course.credits)
+                        for c in sorted(r.matcher.courses)
+                        if (course := courses.get(c)) is not None
+                    ],
                 )
                 for r in p.requirements
             ],
@@ -156,7 +175,7 @@ class CompletedCourseIn(BaseModel):
 
 
 class StudentProfileIn(BaseModel):
-    programs: list[str] = Field(min_length=1, examples=[["COMP-BS-2025"]])
+    programs: list[str] = Field(min_length=1, examples=[["COMPUTER-SCIENCE-MAJOR-BS"]])
     class_year: int = Field(ge=1, le=6, description="1 = first-year ... 4 = senior")
     next_term: str = Field(examples=["Fall 2027"], description="First semester to plan")
     completed_courses: list[CompletedCourseIn] = Field(default_factory=list, max_length=200)

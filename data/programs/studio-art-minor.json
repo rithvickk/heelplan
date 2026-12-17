@@ -1,0 +1,50 @@
+{
+ "id": "STUDIO-ART-MINOR",
+ "name": "Studio Art Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/studio-art-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One Tier I studio course (see list below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One Tier I studio course (see list below)"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One Tier II studio course (see list below)",
+   "kind": "choose",
+   "count": 1,
+   "match": {
+    "subject": "II"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One Tier III studio course (see list below)",
+   "kind": "choose",
+   "count": 1,
+   "match": {
+    "subject": "III"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Two studio art elective courses (any ARTS course, including FYS)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two studio art elective courses (any ARTS course, including FYS)"
+   },
+   "id": "r4"
+  }
+ ]
+}

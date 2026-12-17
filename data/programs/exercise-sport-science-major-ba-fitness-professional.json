@@ -1,0 +1,84 @@
+{
+ "id": "EXERCISE-SPORT-SCIENCE-MAJOR-BA-FITNESS-PROFESSIONAL",
+ "name": "Exercise and Sport Science Major, B.A.–Fitness Professional",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-major-ba-fitness-professional/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EXSS 155",
+    "EXSS 256",
+    "EXSS 220",
+    "EXSS 360",
+    "EXSS 376"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of EXSS 380, EXSS 385",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 380",
+    "EXSS 385"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of EXSS 408, EXSS 478",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 408",
+    "EXSS 478"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EXSS 410",
+    "EXSS 593"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Select two courses from the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 593"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: Select one",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOC 107",
+    "CHEM 101",
+    "CHEM 101L"
+   ],
+   "id": "r7"
+  }
+ ]
+}

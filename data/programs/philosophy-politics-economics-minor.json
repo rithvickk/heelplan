@@ -1,0 +1,87 @@
+{
+ "id": "PHILOSOPHY-POLITICS-ECONOMICS-MINOR",
+ "name": "Philosophy, Politics, and Economics (PPE) Minor",
+ "kind": "minor",
+ "degree": "Politics",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/philosophy-politics-economics-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 384",
+    "ECON 698"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Requirements: One philosophy course chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHIL 140",
+    "PHIL 157",
+    "PHIL 160",
+    "PHIL 161",
+    "PHIL 163",
+    "PHIL 164",
+    "PHIL 165",
+    "PHIL 170",
+    "PHIL 171",
+    "PHIL 265",
+    "PHIL 272",
+    "PHIL 273",
+    "PHIL 274",
+    "PHIL 276",
+    "PHIL 280",
+    "PHIL 364",
+    "PHIL 368",
+    "PHIL 370",
+    "PLCY 71",
+    "PLCY 340"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Requirements: One political science course chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PWAD 101",
+    "PWAD 220",
+    "PLCY 352H",
+    "POLI 130",
+    "POLI 270",
+    "POLI 271",
+    "POLI 280",
+    "POLI 288",
+    "POLI 401",
+    "POLI 442",
+    "POLI 470",
+    "POLI 472",
+    "POLI 474",
+    "POLI 478"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Requirements: One economics course chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 101",
+    "ECON 411",
+    "ECON 434",
+    "ECON 460",
+    "ECON 510",
+    "ECON 511"
+   ],
+   "id": "r4"
+  }
+ ]
+}

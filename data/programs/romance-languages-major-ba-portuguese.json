@@ -1,0 +1,44 @@
+{
+ "id": "ROMANCE-LANGUAGES-MAJOR-BA-PORTUGUESE",
+ "name": "Romance Languages Major, B.A.–Portuguese",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/romance-languages-major-ba-portuguese/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Eight courses chosen from among the following",
+   "kind": "choose",
+   "count": 8,
+   "courses": [
+    "PORT 270I",
+    "PORT 296",
+    "PORT 310",
+    "PORT 316",
+    "PORT 323",
+    "PORT 370",
+    "PORT 375",
+    "PORT 382",
+    "PORT 385",
+    "PORT 387",
+    "PORT 388",
+    "PORT 396",
+    "PORT 398",
+    "PORT 408",
+    "PORT 420",
+    "PORT 501",
+    "PORT 520",
+    "PORT 521",
+    "PORT 526",
+    "PORT 535",
+    "PORT 540",
+    "PORT 691H"
+   ],
+   "id": "r1"
+  }
+ ]
+}

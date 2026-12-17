@@ -1,0 +1,60 @@
+{
+ "id": "CLASSICS-MAJOR-BA-GREEK-LATIN",
+ "name": "Classics Major, B.A.–Greek, Latin, and Combined Greek and Latin",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/classics-major-ba-greek-latin/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CLAS 391"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of GREK 204, GREK 205",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GREK 204",
+    "GREK 205"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Five additional courses in Greek above GREK 203",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five additional courses in Greek above GREK 203"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Two additional courses in CLAS or CLAR with full or partial emphasis on ancient Greek culture (see list below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two additional courses in CLAS or CLAR with full or partial emphasis on ancient Greek culture (see list below)"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "GREK 101",
+    "GREK 102",
+    "GREK 203"
+   ],
+   "id": "r5"
+  }
+ ]
+}

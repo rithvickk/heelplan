@@ -1,0 +1,23 @@
+{
+ "id": "PHILOSOPHY-MAJOR-BA",
+ "name": "Philosophy Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/philosophy-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core requirements: A major in philosophy requires nine philosophy courses. No more than three of the nine may be numbered 199 and below. The nine courses must i",
+   "kind": "credits",
+   "credits": 27,
+   "match": {
+    "text": "A major in philosophy requires nine philosophy courses. No more than three of the nine may be numbered 199 and below. The nine courses must include at least one course in three of the following four d"
+   },
+   "id": "r1"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Runs HeelPlan's Python API inside the browser for the static GitHub Pages demo.
 //
 // Pyodide (CPython compiled to WebAssembly) loads FastAPI and Pydantic, installs the
-// heelplan wheel that scripts/build_site.py put next to this file, copies data/ into
+// heelplan wheel that scripts/build_site.py put next to this file, unpacks data.zip into
 // Pyodide's in-memory file system, and builds heelplan.api.browser.BrowserApp.
 // The page's api() helper then calls window.heelplanBackend instead of fetch().
 (() => {
@@ -27,12 +27,8 @@
     await loadScript(PYODIDE + "pyodide.js");
     const pyodide = await globalThis.loadPyodide({ indexURL: PYODIDE });
     await pyodide.loadPackage(["micropip", "pydantic", "fastapi"]);
-    for (const file of manifest.data) {
-      const bytes = new Uint8Array(await (await fetch("data/" + file)).arrayBuffer());
-      const target = "/data/" + file;
-      pyodide.FS.mkdirTree(target.slice(0, target.lastIndexOf("/")));
-      pyodide.FS.writeFile(target, bytes);
-    }
+    const archive = await (await fetch(manifest.data)).arrayBuffer();
+    pyodide.unpackArchive(archive, "zip", { extractDir: "/data" });
     const wheelUrl = new URL(manifest.wheel, location.href).href;
     await pyodide.runPythonAsync(`
 import micropip
@@ -42,7 +38,7 @@ from heelplan.api.browser import BrowserApp
 from heelplan.config import Settings
 app = BrowserApp(Settings(environment="demo", data_dir=Path("/data"), log_level="WARNING"))
 `);
-    banner.textContent = "Live demo: HeelPlan's Python code is running in your browser. Sample data; not an official degree audit.";
+    banner.textContent = "Live demo: HeelPlan's Python code is running in your browser. Catalog data is auto-imported and unverified; not an official degree audit.";
     banner.classList.add("ready");
     return pyodide.globals.get("app");
   }

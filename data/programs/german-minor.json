@@ -1,0 +1,48 @@
+{
+ "id": "GERMAN-MINOR",
+ "name": "German Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/german-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "GERM 204",
+    "GERM 301",
+    "GERM 302"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two electives courses. Students can choose two German-language classes, or two English-language classes, or one German-language and one Engli",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "GERM 303",
+    "GERM 304",
+    "GERM 305",
+    "GERM 306",
+    "GERM 493",
+    "GERM 210",
+    "GERM 290",
+    "GSLL 212",
+    "GSLL 259",
+    "GSLL 269",
+    "GSLL 270",
+    "GSLL 278",
+    "GSLL 280",
+    "GSLL 282",
+    "GSLL 288",
+    "GSLL 295"
+   ],
+   "id": "r2"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "FOOD-STUDIES-MINOR",
+ "name": "Food Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/food-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Select two (2) of the following courses",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Select two (2) of the following courses"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "NUTR 175",
+    "AMST 375",
+    "ENEC 325"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select three (3) electives from the following list (at least one at the 300 level or higher)",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "AAAD 188",
+    "AMST 75",
+    "AMST 220",
+    "AMST 275",
+    "AMST 353",
+    "ANTH 151",
+    "ANTH 252",
+    "ANTH 459",
+    "ANTH 551",
+    "ASIA 52",
+    "BIOL 53",
+    "BIOL 221",
+    "BIOL 221L",
+    "BIOL 351",
+    "BIOL 351L",
+    "CBPH 243",
+    "COMM 82",
+    "COMM 625",
+    "ANTH 237",
+    "ENEC 280",
+    "ENEC 370",
+    "EXSS 360",
+    "FREN 186",
+    "GEOG 232",
+    "GEOG 298",
+    "HIST 325",
+    "IDST 119I",
+    "IDST 130I",
+    "ITAL 365",
+    "JAPN 411",
+    "NUTR 240",
+    "NUTR 245",
+    "NUTR 250",
+    "NUTR 630",
+    "PLAN 546",
+    "PLCY 362",
+    "ENEC 475",
+    "SOCI 430"
+   ],
+   "id": "r3"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "ROMANCE-LANGUAGES-MAJOR-BA-HISPANIC-LINGUISTICS",
+ "name": "Romance Languages Major, B.A.–Hispanic Linguistics",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/romance-languages-major-ba-hispanic-linguistics/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "SPAN 300"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two introductory Hispanic linguistics courses",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "LING 360",
+    "LING 376"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course in a language relevant to Spanish chosen from",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PORT 401",
+    "SPAN 414",
+    "SPAN 416",
+    "ROML 461"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Four additional courses chosen from the following",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "PORT 402",
+    "SPAN 375",
+    "SPAN 378",
+    "SPAN 397",
+    "SPAN 415",
+    "SPAN 417",
+    "ROML 462",
+    "ROML 578",
+    "SPAN 621",
+    "SPAN 676",
+    "SPAN 677",
+    "SPAN 678",
+    "SPAN 679",
+    "SPAN 680",
+    "SPAN 681",
+    "SPAN 682",
+    "SPAN 683",
+    "SPAN 684"
+   ],
+   "id": "r4"
+  }
+ ]
+}

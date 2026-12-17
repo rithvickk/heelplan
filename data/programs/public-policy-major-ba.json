@@ -1,0 +1,71 @@
+{
+ "id": "PUBLIC-POLICY-MAJOR-BA",
+ "name": "Public Policy Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/public-policy-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Policy Field (optional), see list below"
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PLCY 210",
+    "PLCY 220",
+    "PLCY 340"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of PLCY 310, PLCY 410, ECON 410",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLCY 310",
+    "ECON 410"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PLCY 460",
+    "PLCY 581"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: one of PLCY 698, PLCY 692H",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLCY 698",
+    "PLCY 692H"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: At least six credit hours of approved public policy electives.",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "At least six credit hours of approved public policy electives."
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 101"
+   ],
+   "id": "r6"
+  }
+ ]
+}

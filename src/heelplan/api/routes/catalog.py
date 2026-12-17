@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from heelplan.api.container import AppContainer, get_container
-from heelplan.api.schemas import CourseImpactOut, CourseOut, SectionOut
+from heelplan.api.schemas import CourseImpactOut, CourseOut, SectionOut, SubjectOut
 from heelplan.catalog.search import search_courses
 from heelplan.common import Term
 from heelplan.planning.impact import blocked_by
@@ -41,6 +41,15 @@ def list_courses(
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return [CourseOut.from_domain(c) for c in courses]
+
+
+@router.get("/subjects", response_model=list[SubjectOut])
+def list_subjects(container: Container) -> list[SubjectOut]:
+    """Every subject code with how many courses it has, for course pickers."""
+    counts: dict[str, int] = {}
+    for course in container.catalog.courses():
+        counts[course.subject] = counts.get(course.subject, 0) + 1
+    return [SubjectOut(subject=s, course_count=n) for s, n in sorted(counts.items())]
 
 
 @router.get("/{subject}/{number}", response_model=CourseOut)

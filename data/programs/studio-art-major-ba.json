@@ -1,0 +1,59 @@
+{
+ "id": "STUDIO-ART-MAJOR-BA",
+ "name": "Studio Art Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/studio-art-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Three Tier I studio courses",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three Tier I studio courses"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three Tier II studio courses (see list below)",
+   "kind": "choose",
+   "count": 3,
+   "match": {
+    "subject": "II"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two Tier III studio courses (see list below)",
+   "kind": "choose",
+   "count": 2,
+   "match": {
+    "subject": "III"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Three studio art elective courses",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three studio art elective courses"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: One art history (ARTH) course",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One art history (ARTH) course"
+   },
+   "id": "r5"
+  }
+ ]
+}

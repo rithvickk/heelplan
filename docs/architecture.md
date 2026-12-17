@@ -17,7 +17,7 @@ and zero users don't need distributed-systems problems
 │ planning/  requirements/  prerequisites/  scheduling/        │  DOMAIN: pure Python,
 │ catalog/   enrollment/    common.py                          │  no frameworks, no I/O
 ├──────────────────────────────────────────────────────────────┤
-│ ingest/  (JSON today → PostgreSQL in Phase 2)                │  data in/out
+│ ingest/  (JSON + UNC catalog parser → PostgreSQL in Phase 2) │  data in/out
 │ enrollment/sources  (simulated today → authorized API later) │  external integrations
 └──────────────────────────────────────────────────────────────┘
 ```

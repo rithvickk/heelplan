@@ -1,0 +1,67 @@
+{
+ "id": "ENTREPRENEURSHIP-MINOR",
+ "name": "Entrepreneurship Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/entrepreneurship-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Complete a 280-hour internship with a start-up or employer approved by the internship coordinator of the minor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course: One principles of entrepreneurship course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 125",
+    "ECON 57H"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One principles of economics course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 101",
+    "ECON 111"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: The core course in entrepreneurship",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 325"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One track course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 327",
+    "ENEC 473",
+    "MEJO 592",
+    "PLCY 326",
+    "SOCI 302",
+    "SOCI 427"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Capstone course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ECON 393"
+   ],
+   "id": "r5"
+  }
+ ]
+}

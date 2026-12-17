@@ -9,7 +9,10 @@ A ``Program`` (CS B.S., the gen-ed curriculum, a minor) is an ordered list of
 - CREDITS  ``credits`` of matching courses  ("9 credits of BUSI 500+")
 
 "Which courses" is a ``CourseMatcher``: an explicit list, a subject plus level
-range, a gen-ed attribute, or a combination of these. Adding a new major means
+range, a gen-ed attribute, or a combination of these. A matcher with only ``text``
+is a rule copied from the catalog that HeelPlan can't check automatically
+("an approved capstone experience"): it matches no course, so the planner shows it
+as a placeholder for the student to confirm with an advisor. Adding a new major means
 writing a new JSON file, not new code. That is the extensibility requirement.
 """
 
@@ -42,6 +45,7 @@ class CourseMatcher:
     max_level: int | None = None
     attribute: str | None = None
     exclude: frozenset[str] = frozenset()
+    text: str = ""  # catalog wording, for rules HeelPlan can't check automatically
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "courses", frozenset(normalize_course_id(c) for c in self.courses))
@@ -50,8 +54,8 @@ class CourseMatcher:
             object.__setattr__(self, "subject", self.subject.strip().upper())
         if self.attribute is not None:
             object.__setattr__(self, "attribute", self.attribute.strip().upper())
-        if not self.courses and self.subject is None and self.attribute is None:
-            raise ValueError("A CourseMatcher needs courses, a subject, or an attribute")
+        if not self.courses and self.subject is None and self.attribute is None and not self.text:
+            raise ValueError("A CourseMatcher needs courses, a subject, an attribute, or text")
 
     @property
     def is_rule_based(self) -> bool:
@@ -86,6 +90,8 @@ class CourseMatcher:
             parts.append(rule)
         if self.attribute is not None:
             parts.append(f"any {self.attribute} course")
+        if not parts and self.text:
+            return self.text
         return " or ".join(parts)
 
 

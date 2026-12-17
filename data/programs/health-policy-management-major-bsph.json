@@ -1,0 +1,80 @@
+{
+ "id": "HEALTH-POLICY-MANAGEMENT-MAJOR-BSPH",
+ "name": "Health Policy and Management Major, B.S.P.H.",
+ "kind": "major",
+ "degree": "BSPH",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/health-policy-management-major-bsph/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Public Health Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 600",
+    "ECON 400",
+    "EPID 600",
+    "SPHG 351",
+    "SPHG 352"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Health Policy Management Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "HPM 501",
+    "HPM 502",
+    "HPM 503",
+    "HPM 510",
+    "HPM 520",
+    "HPM 530",
+    "HPM 540",
+    "HPM 541",
+    "HPM 570",
+    "HPM 593",
+    "HPM 697"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "ECON 101"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: one of STOR 120, STOR 155",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 120",
+    "STOR 155"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: One of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 130",
+    "MATH 152",
+    "MATH 231",
+    "MATH 232",
+    "MATH 233",
+    "STOR 113"
+   ],
+   "id": "r5"
+  }
+ ]
+}

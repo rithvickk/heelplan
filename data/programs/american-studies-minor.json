@@ -1,0 +1,47 @@
+{
+ "id": "AMERICAN-STUDIES-MINOR",
+ "name": "American Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/american-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AMST 101I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "AMST 102",
+    "AMST 110",
+    "AMST 210",
+    "AMST 211",
+    "AMST 255",
+    "AMST 275",
+    "AMST 277",
+    "FOLK 202"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three additional elective courses selected from other AMST, FOLK, and CHER courses.",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three additional elective courses selected from other AMST, FOLK, and CHER courses."
+   },
+   "id": "r3"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "HERITAGE-GLOBAL-ENGAGEMENT-MINOR",
+ "name": "Heritage and Global Engagement Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/heritage-global-engagement-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Select five (5) courses from the following list. At least one course must involve engaged anthropological research.",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "ANTH 54",
+    "ANTH 60",
+    "ANTH 62",
+    "ANTH 63",
+    "ANTH 64",
+    "ANTH 120",
+    "ANTH 121",
+    "ANTH 142",
+    "ANTH 144",
+    "ANTH 145",
+    "ANTH 151",
+    "FOLK 202",
+    "ANTH 231",
+    "ANTH 232",
+    "ANTH 233",
+    "ANTH 248",
+    "ANTH 250",
+    "ANTH 252",
+    "ANTH 259",
+    "ANTH 284",
+    "ANTH 330",
+    "ANTH 331",
+    "ANTH 356",
+    "ANTH 361",
+    "ANTH 375",
+    "ANTH 406",
+    "ANTH 420",
+    "ANTH 425",
+    "ANTH 429",
+    "ANTH 445",
+    "ANTH 452",
+    "ANTH 454",
+    "ANTH 461",
+    "ANTH 477",
+    "ANTH 550",
+    "ANTH 625",
+    "ANTH 674"
+   ],
+   "id": "r1"
+  }
+ ]
+}

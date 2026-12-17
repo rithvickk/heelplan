@@ -1,0 +1,49 @@
+{
+ "id": "HUMAN-DEVELOPMENT-SUSTAINABILITY-RIGHTS-AFRICA-AFRICAN-DIASPORA-MINOR",
+ "name": "Human Development, Sustainability, and Rights in Africa and the African Diaspora Minor",
+ "kind": "minor",
+ "degree": "Sustainability",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/human-development-sustainability-rights-africa-african-diaspora-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AAAD 191"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four additional courses from the list below, at least two of which must be AAAD classes",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "AAAD 239",
+    "AAAD 300",
+    "AAAD 316",
+    "AAAD 333",
+    "AAAD 351",
+    "AAAD 360",
+    "AAAD 392",
+    "AAAD 387",
+    "AAAD 403",
+    "AAAD 488",
+    "ANTH 320",
+    "ECON 101",
+    "ENEC 325",
+    "GEOG 268",
+    "GLBL 489",
+    "HIST 340",
+    "ENEC 475",
+    "PLCY 485",
+    "PLCY 662"
+   ],
+   "id": "r2"
+  }
+ ]
+}

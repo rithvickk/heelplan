@@ -1,0 +1,73 @@
+{
+ "id": "CLIMATE-CHANGE-MINOR",
+ "name": "Climate Change Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/climate-change-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ENVR 275"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One course from the following list",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 110",
+    "GEOG 111",
+    "ENEC 201",
+    "ENEC 202I"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Climate Science and Methods (select two courses from the following list)",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "EMES 203",
+    "EMES 432",
+    "EMES 434",
+    "ENEC 530",
+    "GEOG 212",
+    "GEOG 410",
+    "GEOG 412",
+    "GEOG 414",
+    "GEOG 416",
+    "GEOG 477"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Human Impacts or Additional Climate Perspectives (select two courses from the following list)",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "POLI 254",
+    "ENEC 330",
+    "ENEC 373",
+    "ENEC 471",
+    "ENVR 575",
+    "GEOG 232",
+    "GEOG 436",
+    "ENEC 437",
+    "GLBL 413",
+    "HIST 204",
+    "PLAN 655",
+    "PLAN 656",
+    "PLCY 373"
+   ],
+   "id": "r4"
+  }
+ ]
+}

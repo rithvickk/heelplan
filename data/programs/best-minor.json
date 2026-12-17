@@ -1,0 +1,27 @@
+{
+ "id": "BEST-MINOR",
+ "name": "Baccalaureate Education in Science and Teaching (BEST) Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/best-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 532",
+    "EDUC 615",
+    "EDUC 689",
+    "EDUC 760",
+    "EDUC 746",
+    "EDUC 747"
+   ],
+   "id": "r1"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "NUTRITION-MAJOR-BSPH",
+ "name": "Nutrition Major, B.S.P.H.",
+ "kind": "major",
+ "degree": "BSPH",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/nutrition-major-bsph/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Courses: Public Health Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 600",
+    "EPID 600",
+    "SPHG 351",
+    "SPHG 352"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Courses: Other Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "NUTR 175",
+    "NUTR 240",
+    "NUTR 245",
+    "NUTR 250",
+    "NUTR 405",
+    "NUTR 470",
+    "NUTR 611",
+    "NUTR 622",
+    "NUTR 630"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Courses: Research and Capstone",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "NUTR 295"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "BIOL 252",
+    "BIOL 252L"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements: 18 hours of elective courses (e.g., 6 courses) from other fields of study",
+   "kind": "credits",
+   "credits": 18,
+   "match": {
+    "text": "18 hours of elective courses (e.g., 6 courses) from other fields of study"
+   },
+   "id": "r5"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "MUSIC-MINOR",
+ "name": "Music Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/music-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: One of",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 120",
+    "MUSC 121",
+    "MUSC 131",
+    "MUSC 141",
+    "MUSC 142",
+    "MUSC 143",
+    "MUSC 144",
+    "MUSC 145",
+    "MUSC 146",
+    "MUSC 147",
+    "MUSC 148",
+    "MUSC 149",
+    "MUSC 155",
+    "MUSC 156",
+    "MUSC 157",
+    "MUSC 158",
+    "MUSC 161",
+    "MUSC 164",
+    "MUSC 166",
+    "MUSC 188"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MUSC 223",
+    "MUSC 226",
+    "MUSC 227",
+    "MUSC 234",
+    "MUSC 239",
+    "MUSC 240",
+    "MUSC 248",
+    "MUSC 251",
+    "MUSC 258",
+    "MUSC 261",
+    "MUSC 269",
+    "MUSC 280",
+    "MUSC 281",
+    "MUSC 282",
+    "MUSC 283",
+    "MUSC 284",
+    "MUSC 285",
+    "MUSC 286",
+    "MUSC 287",
+    "MUSC 288",
+    "MUSC 289",
+    "MUSC 291",
+    "MUSC 292",
+    "MUSC 294",
+    "MUSC 363",
+    "MUSC 364",
+    "MUSC 381",
+    "MUSC 390"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: The remaining nine hours are to be taken from other MUSC courses (which may include lessons or ensembles) subject to prerequisites and other ",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "The remaining nine hours are to be taken from other MUSC courses (which may include lessons or ensembles) subject to prerequisites and other admissions requirements."
+   },
+   "id": "r3"
+  }
+ ]
+}

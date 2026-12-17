@@ -1,0 +1,56 @@
+{
+ "id": "RADIOLOGIC-SCIENCE-MAJOR-BS",
+ "name": "Radiologic Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/radiologic-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Quantitative reasoning requirement:: one of MATH 130, MATH 231",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 130",
+    "MATH 231"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Six courses in the physical and life sciences",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 252",
+    "BIOL 252L"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Six courses in the physical and life sciences: one of CHEM 101, CHEM 101L, BIOC 107",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "BIOC 107"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Six courses in the physical and life sciences",
+   "kind": "all",
+   "courses": [
+    "PHYS 114",
+    "PHYS 115",
+    "PSYC 101"
+   ],
+   "id": "r4"
+  }
+ ]
+}

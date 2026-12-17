@@ -1,0 +1,138 @@
+{
+ "id": "ENVIRONMENTAL-STUDIES-MAJOR-BA",
+ "name": "Environmental Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Enough General Education and free electives to accumulate at least 120 credit hours."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ENEC 201",
+    "ENEC 202I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of ENEC 698, ENEC 694H",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENEC 698",
+    "ENEC 694H"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One of the following earth system science courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 104",
+    "BIOL 103",
+    "EMES 200",
+    "EMES 201",
+    "EMES 202",
+    "EMES 324"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Two courses from one of the following skills categories:",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two courses from one of the following skills categories:"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: GIS",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 419",
+    "ENEC 340",
+    "ENEC 479",
+    "GEOG 370",
+    "GEOG 491",
+    "GEOG 541",
+    "GEOG 591",
+    "GEOG 456",
+    "GEOG 592"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Remote Sensing",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 370",
+    "GEOG 477",
+    "GEOG 577",
+    "EMES 483"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Statistics & Analytics",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "STOR 155",
+    "BIOS 600",
+    "ECON 400",
+    "EMES 203",
+    "ENEC 492",
+    "ENEC 562",
+    "ENVR 570",
+    "PLCY 460"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements: Five courses chosen from one of the concentrations list below",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five courses chosen from one of the concentrations list below"
+   },
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "ECON 101",
+    "MATH 231"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "PHYS 114",
+    "PHYS 115",
+    "PHYS 118",
+    "PHYS 119"
+   ],
+   "id": "r10"
+  }
+ ]
+}

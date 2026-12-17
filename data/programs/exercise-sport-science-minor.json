@@ -1,0 +1,40 @@
+{
+ "id": "EXERCISE-SPORT-SCIENCE-MINOR",
+ "name": "Exercise and Sport Science Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Five courses chosen from",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "EXSS 180",
+    "EXSS 181",
+    "EXSS 265",
+    "EXSS 288",
+    "EXSS 360",
+    "EXSS 376",
+    "EXSS 380",
+    "EXSS 385",
+    "EXSS 408"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r2"
+  }
+ ]
+}

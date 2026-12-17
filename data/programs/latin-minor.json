@@ -1,0 +1,23 @@
+{
+ "id": "LATIN-MINOR",
+ "name": "Latin Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/latin-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Four (4) coures in Latin numbered LATN 221 or higher",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four (4) coures in Latin numbered LATN 221 or higher"
+   },
+   "id": "r1"
+  }
+ ]
+}

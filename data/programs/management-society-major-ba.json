@@ -1,0 +1,128 @@
+{
+ "id": "MANAGEMENT-SOCIETY-MAJOR-BA",
+ "name": "Management and Society Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/management-society-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 101",
+    "SOCI 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of MNGT 310, PLCY 310, ECON 410",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MNGT 310",
+    "PLCY 310",
+    "ECON 410"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: one of SOCI 252, SOCI 318, PSYC 210, ECON 400",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SOCI 252",
+    "SOCI 318",
+    "PSYC 210",
+    "ECON 400"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Five courses on the social and economic foundations of work.",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five courses on the social and economic foundations of work."
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "MNGT 364",
+    "MNGT 365",
+    "MNGT 330"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: one of MNGT 345, ECON 445",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MNGT 345",
+    "ECON 445"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: one of MNGT 380, ECON 480",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MNGT 380",
+    "ECON 480"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 440",
+    "ECON 450",
+    "SOCI 131",
+    "SOCI 410",
+    "SOCI 412",
+    "SOCI 415",
+    "SOCI 427"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Core Requirements: One course on leadership and communication",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One course on leadership and communication"
+   },
+   "id": "r9"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "BUSI 405",
+    "MNGT 120",
+    "MNGT 325",
+    "MNGT 223",
+    "EDUC 309",
+    "EDUC 505",
+    "ENGL 304",
+    "HIST 340",
+    "PHIL 164",
+    "PHIL 364",
+    "PWAD 450",
+    "SOCI 112",
+    "MNGT 474"
+   ],
+   "id": "r10"
+  }
+ ]
+}

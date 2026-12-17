@@ -206,3 +206,34 @@ def test_minor_and_missing_table() -> None:
     program = parse_program_page(minor, "computer-science-minor")
     assert program is not None and program["kind"] == "minor"
     assert parse_program_page("<title>Nothing &lt; UNC</title>", "nothing") is None
+
+
+def indent_row(text: str) -> str:
+    return row(
+        "even",
+        '<td colspan="2"><div style="margin-left:20px;" class="blockindent">'
+        f'<span class="courselistcomment commentindent">{text}</span></div></td>'
+        '<td class="hourscol"></td>',
+    )
+
+
+def test_list_with_a_level_rule_and_exclusions() -> None:
+    # CS minor: "Two courses from: COMP 311, or COMP courses 420 or greater excluding ..."
+    page = (
+        "<title>Computer Science Minor &lt; UNC</title> 2026-2027 Undergraduate Catalog"
+        '<div id="requirementstextcontainer"><table class="sc_courselist"><tbody>'
+        + comment_row("Two courses from the following options:", 6)
+        + course_row("COMP 311")
+        + indent_row(f"COMP courses 420 or greater excluding {a('COMP 495')} and {a('COMP 692H')}")
+        + "</tbody></table></div>"
+    )
+    program = parse_program_page(page, "computer-science-minor")
+    assert program is not None
+    (req,) = program["requirements"]
+    assert req["courses"] == ["COMP 311"]  # the excluded courses are not options
+    assert req["match"] == {
+        "subject": "COMP",
+        "min_level": 420,
+        "exclude": ["COMP 495", "COMP 692H"],
+    }
+    assert req["count"] == 2  # not capped at the one listed course: the rule is open-ended

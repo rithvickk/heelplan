@@ -5,7 +5,7 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | # | Debt / assumption | Why | Pay back by |
 |---|---|---|---|
 | 1 | Course and program data is auto-parsed from catalog text and unverified | Parsing human-written sentences is heuristic | Verify one program line by line; ask the Registrar for structured data |
-| 2 | `P` and `TR` grades satisfy any minimum grade | Rules vary by department and weren't researched | Verify UNC policy; model per-requirement exceptions |
+| 2 | `P`, `TR` and `IP` (in progress) grades satisfy any minimum grade | Rules vary by department and weren't researched | Verify UNC policy; model per-requirement exceptions |
 | 3 | A course counts toward at most one requirement per program; unlimited across programs | Simple and common, but not universal | Model real double-counting rules per program |
 | 4 | Planner is greedy (chain-height list scheduling), not optimal | Fast, explainable, good first version | Phase 5: compare against CP-SAT |
 | 5 | Planner assumes every planned course is passed with an A | Plans show what's possible | Fine long-term; surface it in the UI |
@@ -15,10 +15,14 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 9 | Dispatcher dedupe keys live in memory | Same | Phase 6: unique constraint in DB or a Redis set |
 | 10 | Simulated history is generated at startup | Demo data for insights | Replace when real data exists |
 | 11 | Course `offered` seasons default to fall + spring | Unknown for most courses | Fill from historical schedules |
-| 12 | Gen-ed model covers only focus capacities + 2 foundations | Scope | Model the remaining IDEAs components |
+| 12 | Gen-ed model omits the Campus Life Experience and the B.A. disciplinary-distribution rule; overlap between IDEAs components is simplified (`overlaps` flag) | Not course-based, or rules not yet researched | Model them; verify double-counting rules with the IDEAs office |
 | 13 | Course credits are a single integer | Simplicity | Support ranges |
 | 14 | Schedule generator treats each component (LEC/LAB/REC) independently; any lab pairs with any lecture | Sample data has no linked sections | Model section links when real schedule data arrives |
 | 15 | Schedule ranking weights (`scheduling/generator.py`) are guesses | No user research yet | Ask students to pick between ranked options and tune |
 | 16 | Importer reads only each program's first requirements table (concentrations / emphasis tables skipped) | Later tables are usually optional tracks | Model concentrations as separate selectable options |
 | 17 | Pairs like `ASTR 100/100L` in "choose from" lists are flattened, so a lab can count as one of the choices | Structure isn't in the markup | Parse slash pairs into bundled options |
 | 18 | Course credit ranges (`1-3 Credits`) import as the minimum | `Course.credits` is a single int (#13) | Support ranges |
+| 19 | Tar Heel Tracker import parses the PDF's text layout and wording | The PDF is a report, not a data format | Re-test against new Tracker PDFs each catalog year; ask for a structured export |
+| 20 | "Mark done" trusts the student; it isn't checked against anything | Covers what the catalog can't express | Keep it visible in the plan ("You marked this as done") |
+| 21 | Fractional credits (BUSI 1.5-hour courses) import as whole numbers | `Course.credits` is an int (#13) | Support decimal credits |
+| 22 | Suggestions from mixed-department lists prefer the program's home department | Approximates "no more than two courses from other departments" | Model per-list department caps |

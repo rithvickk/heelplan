@@ -1,6 +1,15 @@
+import pytest
+
 from heelplan.catalog.catalog import Catalog
-from heelplan.requirements.evaluator import evaluate_program
-from heelplan.requirements.models import Program
+from heelplan.requirements.evaluator import evaluate_program, requirement_key
+from heelplan.requirements.models import (
+    CourseMatcher,
+    Program,
+    ProgramKind,
+    Requirement,
+    RequirementKind,
+)
+from tests.conftest import make_course
 
 
 def _by_id(progress):  # type: ignore[no-untyped-def]
@@ -36,3 +45,49 @@ def test_attribute_requirement(catalog: Catalog, mini_gen_ed: Program) -> None:
     reqs = _by_id(evaluate_program(mini_gen_ed, ["MATH 231"], catalog))
     assert reqs["quant"].satisfied
     assert not reqs["aesth"].satisfied
+
+
+def test_self_reported_requirement_counts_as_done(catalog: Catalog, mini_gen_ed: Program) -> None:
+    reqs = _by_id(evaluate_program(mini_gen_ed, [], catalog, {requirement_key("GE", "aesth")}))
+    assert reqs["aesth"].satisfied and reqs["aesth"].self_reported
+    assert reqs["aesth"].applied == ()
+    assert not reqs["quant"].satisfied  # only the one the student marked
+
+
+def test_overlapping_requirement_may_reuse_a_course(catalog: Catalog) -> None:
+    def program(overlaps: bool) -> Program:
+        return Program(
+            "P",
+            "P",
+            ProgramKind.GEN_ED,
+            "2026-2027",
+            (
+                Requirement("quant", "Quant", RequirementKind.CHOOSE, QUANT, count=1),
+                Requirement(
+                    "again", "Again", RequirementKind.CHOOSE, QUANT, count=1, overlaps=overlaps
+                ),
+            ),
+        )
+
+    assert not _by_id(evaluate_program(program(False), ["MATH 231"], catalog))["again"].satisfied
+    assert _by_id(evaluate_program(program(True), ["MATH 231"], catalog))["again"].satisfied
+
+
+QUANT = CourseMatcher(attribute="FC-QUANT")
+
+
+@pytest.mark.parametrize(
+    ("pattern", "gen_eds", "expected"),
+    [
+        ("FC-QUANT", {"FC-QUANT"}, True),
+        ("FY-SEMINAR|FY-LAUNCH", {"FY-LAUNCH"}, True),
+        ("HI-*", {"HI-INTERN"}, True),
+        ("HI-*", {"FC-QUANT"}, False),
+        ("FY-SEMINAR|FY-LAUNCH", {"FY-DATA"}, False),
+    ],
+)
+def test_attribute_alternatives_and_wildcards(
+    pattern: str, gen_eds: set[str], expected: bool
+) -> None:
+    course = make_course("TEST 101", gen_eds=gen_eds)
+    assert CourseMatcher(attribute=pattern).matches(course) is expected

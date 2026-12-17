@@ -50,7 +50,15 @@ _GRADE_POINTS: dict[str, float] = {
     "F": 0.0,
 }
 
-_GRADE_ALIASES = {"PASS": "P", "PS": "P", "TRANSFER": "TR", "AP": "TR", "IB": "TR"}
+_GRADE_ALIASES = {
+    "PASS": "P",
+    "PS": "P",
+    "TRANSFER": "TR",
+    "AP": "TR",
+    "IB": "TR",
+    "BE": "TR",  # credit by examination (placement), as Tar Heel Tracker shows it
+    "IN PROGRESS": "IP",
+}
 
 
 class Grade(Enum):
@@ -67,6 +75,7 @@ class Grade(Enum):
     F = "F"
     PASS = "P"  # pass/fail courses
     TRANSFER = "TR"  # AP / IB / transfer credit: no letter grade
+    IN_PROGRESS = "IP"  # taking it now; planned as if passed (re-check after grades post)
 
     @classmethod
     def parse(cls, raw: str) -> Grade:
@@ -80,7 +89,7 @@ class Grade(Enum):
 
     @property
     def points(self) -> float | None:
-        """Grade points, or ``None`` for grades with no letter (P, TR)."""
+        """Grade points, or ``None`` for grades with no letter (P, TR, IP)."""
         return _GRADE_POINTS.get(self.value)
 
     @property
@@ -90,7 +99,7 @@ class Grade(Enum):
     def meets(self, minimum: Grade) -> bool:
         """Does earning ``self`` satisfy a requirement of "``minimum`` or better"?
 
-        ASSUMPTION (see docs/tech-debt.md): P and TR satisfy any minimum grade.
+        ASSUMPTION (see docs/tech-debt.md): P, TR and IP satisfy any minimum grade.
         Real UNC rules vary by department; verify before relying on this.
         """
         if not self.is_passing:
@@ -104,7 +113,7 @@ class Grade(Enum):
         """Sort key for choosing the best attempt when a course was retaken."""
         if self.points is not None:
             return self.points
-        return 2.0  # P / TR rank like a C: passing, but no better than letter grades
+        return 2.0  # P / TR / IP rank like a C: passing, but no better than letter grades
 
 
 # --------------------------------------------------------------------------- terms

@@ -125,9 +125,11 @@ def load_programs(known: set[str]) -> list[dict[str, Any]]:
         for req in raw["requirements"]:
             if "courses" in req:
                 req["courses"] = [c for c in req["courses"] if c in known]
-                if not req["courses"]:
+                # A list with a subject rule ("COMP 311 or COMP 420+") can't run out of options.
+                open_rule = bool(req.get("match", {}).get("subject"))
+                if not req["courses"] and not open_rule:
                     continue
-                if req["kind"] == "choose":
+                if req["kind"] == "choose" and not open_rule:
                     req["count"] = min(req["count"], len(req["courses"]))
             if "match" in req and "exclude" in req["match"]:
                 req["match"]["exclude"] = [c for c in req["match"]["exclude"] if c in known]

@@ -84,9 +84,13 @@
    "count": 1,
    "courses": [
     "CHEM 395",
-    "CHEM 420",
-    "CHEM 692H"
+    "CHEM 420"
    ],
+   "match": {
+    "exclude": [
+     "CHEM 692H"
+    ]
+   },
    "id": "r8"
   },
   {

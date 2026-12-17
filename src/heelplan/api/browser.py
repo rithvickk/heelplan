@@ -22,8 +22,13 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ValidationError
 
 from heelplan.api.container import AppContainer, build_container
-from heelplan.api.routes import catalog, enrollment, plans, programs, schedules
-from heelplan.api.schemas import DelayPlanIn, ScheduleRequestIn, StudentProfileIn
+from heelplan.api.routes import catalog, enrollment, plans, programs, schedules, tracker
+from heelplan.api.schemas import (
+    DelayPlanIn,
+    ScheduleRequestIn,
+    StudentProfileIn,
+    TrackerTextIn,
+)
 from heelplan.config import Settings
 
 Params = dict[str, list[str]]
@@ -87,6 +92,11 @@ _ROUTES: list[tuple[str, re.Pattern[str], Handler]] = [
         lambda c, m, q, b: enrollment.list_availability(c),
     ),
     ("GET", re.compile(r"/enrollment/sections/(?P<section_id>[^/]+)/insight"), _insight),
+    (
+        "POST",
+        re.compile(r"/tracker/import"),
+        lambda c, m, q, b: tracker.import_tracker(TrackerTextIn.model_validate(b), c),
+    ),
 ]
 
 

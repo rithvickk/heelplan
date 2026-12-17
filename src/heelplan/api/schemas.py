@@ -19,6 +19,7 @@ from heelplan.common import Grade, Term
 from heelplan.enrollment.history import EnrollmentChange
 from heelplan.enrollment.insights import WaitlistInsight
 from heelplan.enrollment.models import EnrollmentSnapshot
+from heelplan.ingest.tar_heel_tracker import TrackerImport
 from heelplan.planning.impact import BlockedCourse, DelayResult
 from heelplan.planning.models import CompletedCourse, Plan, PlanIssue, StudentProfile
 from heelplan.prerequisites.expressions import describe, to_data
@@ -168,7 +169,9 @@ class ProgramOut(BaseModel):
 
 class CompletedCourseIn(BaseModel):
     course_id: str = Field(examples=["COMP 110"])
-    grade: str = Field("P", examples=["A-"], description="Letter grade, P, or TR (AP/transfer)")
+    grade: str = Field(
+        "P", examples=["A-"], description="Letter grade, P, TR (AP/transfer), or IP (in progress)"
+    )
 
     def to_domain(self) -> CompletedCourse:
         return CompletedCourse(self.course_id, Grade.parse(self.grade))
@@ -183,6 +186,12 @@ class StudentProfileIn(BaseModel):
         None, ge=0, le=300, description="Total credits incl. AP/transfer"
     )
     max_credits_per_semester: int = Field(15, ge=3, le=24)
+    satisfied_requirements: list[str] = Field(
+        default_factory=list,
+        max_length=200,
+        examples=[["UNC-GENED-IDEAS-2025:fc-aesth"]],
+        description="Requirements already met, as '<program id>:<requirement id>'",
+    )
 
     def to_domain(self) -> StudentProfile:
         return StudentProfile(
@@ -192,6 +201,7 @@ class StudentProfileIn(BaseModel):
             completed=tuple(c.to_domain() for c in self.completed_courses),
             credits_earned=self.credits_earned,
             max_credits_per_semester=self.max_credits_per_semester,
+            satisfied_requirements=frozenset(self.satisfied_requirements),
         )
 
 
@@ -219,6 +229,7 @@ class RequirementProgressOut(BaseModel):
     missing_courses: list[str]
     remaining_courses: int
     remaining_credits: int
+    self_reported: bool = False
 
 
 class ProgramProgressOut(BaseModel):
@@ -289,6 +300,7 @@ class PlanOut(BaseModel):
                             missing_courses=list(rp.missing_courses),
                             remaining_courses=rp.remaining_count,
                             remaining_credits=rp.remaining_credits,
+                            self_reported=rp.self_reported,
                         )
                         for rp in pp.requirements
                     ],
@@ -574,4 +586,54 @@ class ScheduleSearchOut(BaseModel):
             missing_courses=list(result.missing),
             combinations_found=result.combinations_found,
             truncated=result.truncated,
+        )
+
+
+# --------------------------------------------------------------------------- tracker
+
+
+class TrackerTextIn(BaseModel):
+    text: str = Field(
+        min_length=1,
+        max_length=500_000,
+        description="Text of a Tar Heel Tracker PDF, one visual line per line. The web UI "
+        "extracts it in the browser, so the PDF itself is never uploaded.",
+    )
+
+
+class ImportedCourseOut(BaseModel):
+    course_id: str
+    grade: str
+    credits: int
+    title: str
+
+
+class TrackerImportOut(BaseModel):
+    programs: list[str]
+    completed_courses: list[ImportedCourseOut]
+    satisfied_requirements: list[str]
+    credits_earned: int | None
+    next_term: str | None
+    class_year: int | None
+    in_progress: list[str]
+    other_credit: list[str]
+    notes: list[str]
+
+    @classmethod
+    def from_domain(cls, result: TrackerImport) -> TrackerImportOut:
+        return cls(
+            programs=list(result.program_ids),
+            completed_courses=[
+                ImportedCourseOut(
+                    course_id=c.course_id, grade=c.grade, credits=c.credits, title=c.title
+                )
+                for c in result.completed
+            ],
+            satisfied_requirements=list(result.satisfied_requirements),
+            credits_earned=result.credits_earned,
+            next_term=str(result.next_term) if result.next_term else None,
+            class_year=result.class_year,
+            in_progress=list(result.in_progress),
+            other_credit=list(result.other_credit),
+            notes=list(result.notes),
         )

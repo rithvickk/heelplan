@@ -163,13 +163,24 @@ def test_four_year_plan_finishes_on_time(client: TestClient) -> None:
 
 
 def test_late_plan_offers_a_heavier_load(client: TestClient) -> None:
-    body = {**PLAN, "target_graduation": "Fall 2030"}  # 7 semesters: 15 credits is too few
+    body = {**PLAN, "max_credits_per_semester": 12}  # 8 x 12 = 96 credits: not enough
     plan = client.post("/plans/generate", json=body).json()
-    assert plan["expected_graduation"] == "Fall 2030"
     assert not plan["on_track"]
-    assert plan["suggested_max_credits"] == 18
-    # 6 semesters would need 20 a semester: over the 18 cap, so no suggestion.
+    assert plan["suggested_max_credits"] == 15
+    assert any("15 credits per semester" in w for w in plan["warnings"])
+    # 6 semesters can't fit the prerequisite chain at any load, so no suggestion.
     body = {**PLAN, "target_graduation": "Spring 2030"}
     plan = client.post("/plans/generate", json=body).json()
     assert plan["suggested_max_credits"] is None
     assert any("Even 18 credits" in w for w in plan["warnings"])
+
+
+def test_placeholders_come_with_course_ideas(client: TestClient) -> None:
+    plan = client.post("/plans/generate", json=PLAN).json()
+    items = [i for s in plan["semesters"] for i in s["items"]]
+    gen_eds = [i for i in items if (i["requirement"] or "").startswith("UNC-GENED")]
+    assert gen_eds and all(i["options"] for i in gen_eds)
+    option = gen_eds[0]["options"][0]
+    assert option["title"] and option["credits"] > 0 and option["gen_eds"]
+    planned = {i["course_id"] for i in items if i["course_id"]}
+    assert not planned & {o["course_id"] for i in items for o in i["options"]}

@@ -4,8 +4,14 @@ import pytest
 
 from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course
-from heelplan.common import Season, Term
-from heelplan.planning.models import CompletedCourse, ItemKind, Plan, StudentProfile
+from heelplan.common import Grade, Season, Term
+from heelplan.planning.models import (
+    CompletedCourse,
+    ItemKind,
+    Plan,
+    PlannedItem,
+    StudentProfile,
+)
 from heelplan.planning.planner import (
     GRADUATION_CREDITS,
     DegreePlanner,
@@ -13,7 +19,7 @@ from heelplan.planning.planner import (
     semesters_between,
     semesters_until_graduation,
 )
-from heelplan.prerequisites.expressions import CourseReq
+from heelplan.prerequisites.expressions import AnyOf, CourseReq
 from heelplan.requirements.models import (
     CourseMatcher,
     Program,
@@ -283,3 +289,110 @@ def test_prerequisites_already_planned_cost_nothing() -> None:
     # COMP 401 only needs MATH 101, which is in the plan anyway; COMP 400 would add PHYS 101.
     assert "COMP 401" in _planned(plan)
     assert "PHYS 101" not in _planned(plan)
+
+
+# ------------------------------------------------------------------ suggestions (step 6)
+
+
+def _items(plan: Plan) -> list[PlannedItem]:
+    return [i for s in plan.semesters for i in s.items]
+
+
+def test_gen_ed_placeholders_suggest_takeable_double_dippers() -> None:
+    courses = [
+        make_course("COMP 110"),
+        make_course("ARTH 101", gen_eds=["FC-AESTH"]),
+        make_course("ARTH 102", gen_eds=["FC-AESTH", "FC-POWER"]),
+        make_course("MUSC 101", gen_eds=["FC-AESTH"], prereq=CourseReq("MUSC 100")),
+    ]
+    gen_ed = Program(
+        "GE",
+        "Gen Ed",
+        ProgramKind.GEN_ED,
+        "2025-2026",
+        (
+            Requirement(
+                "aesth", "Aesthetic", RequirementKind.CHOOSE, CourseMatcher(attribute="FC-AESTH"), 1
+            ),
+            Requirement(
+                "power", "Power", RequirementKind.CHOOSE, CourseMatcher(attribute="FC-POWER"), 1
+            ),
+        ),
+    )
+    major = Program(
+        "P",
+        "P",
+        ProgramKind.MAJOR,
+        "2025-2026",
+        (
+            Requirement(
+                "core", "Core", RequirementKind.ALL, CourseMatcher(courses=frozenset({"COMP 110"}))
+            ),
+        ),
+    )
+    planner = DegreePlanner(Catalog(courses, []), {"P": major, "GE": gen_ed}, "GE")
+    plan = planner.generate(StudentProfile(("P",), 4, FALL_2027))
+    aesth = next(i for i in _items(plan) if i.requirement == "GE:aesth")
+    ids = [o.course_id for o in aesth.options]
+    assert ids[0] == "ARTH 102"  # covers Power too
+    assert aesth.options[0].also_counts == ("Power",)
+    assert "ARTH 101" in ids
+    assert "MUSC 101" not in ids  # its prerequisite isn't done or planned
+
+
+def test_swappable_electives_offer_same_size_alternatives() -> None:
+    courses = [
+        make_course("COMP 410"),
+        make_course("COMP 420"),
+        make_course("COMP 430", 4),
+        make_course("COMP 440"),
+    ]
+    elective = Requirement(
+        "el",
+        "Elective",
+        RequirementKind.CHOOSE,
+        CourseMatcher(subject="COMP", min_level=400),
+        count=1,
+    )
+    plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 4, FALL_2027))
+    picked = next(i for i in _items(plan) if i.course_id)
+    assert picked.flexible and picked.requirement == "P:el"
+    alternatives = {o.course_id for o in picked.options}
+    assert alternatives == {"COMP 410", "COMP 420", "COMP 440"} - {picked.course_id}
+
+
+def test_free_elective_ideas_fit_the_gap() -> None:
+    courses = [make_course("COMP 110"), make_course("COMP 101", 1), make_course("COMP 102")]
+    core = Requirement(
+        "core", "Core", RequirementKind.ALL, CourseMatcher(courses=frozenset({"COMP 110"}))
+    )
+    profile = StudentProfile(("P",), 4, FALL_2027, credits_earned=115)  # 115 + 3 -> 2 to go
+    plan = _one_program_planner(courses, core).generate(profile)
+    filler = next(i for i in _items(plan) if i.label.startswith("Free elective"))
+    assert filler.credits == 2
+    assert [o.course_id for o in filler.options] == ["COMP 101"]
+
+
+def test_cost_counts_only_the_cheapest_way_to_qualify() -> None:
+    # COMP 455 needs "COMP 210 or COMP 410"; with COMP 210 done it needs nothing more.
+    # COMP 447 still needs PHYS 118. Counting every ancestor made them look equal.
+    courses = [
+        make_course("COMP 210"),
+        make_course("COMP 410"),
+        make_course("PHYS 118"),
+        make_course("COMP 447", prereq=CourseReq("PHYS 118")),
+        make_course("COMP 455", prereq=AnyOf((CourseReq("COMP 210"), CourseReq("COMP 410")))),
+    ]
+    elective = Requirement(
+        "el",
+        "Elective",
+        RequirementKind.CHOOSE,
+        CourseMatcher(courses=frozenset({"COMP 447", "COMP 455"})),
+        count=1,
+    )
+    profile = StudentProfile(
+        ("P",), 3, FALL_2027, completed=(CompletedCourse("COMP 210", Grade.A),)
+    )
+    plan = _one_program_planner(courses, elective).generate(profile)
+    assert "COMP 455" in _planned(plan)
+    assert "PHYS 118" not in _planned(plan)

@@ -14,6 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course, Section, Weekday
 from heelplan.common import Grade, Term
 from heelplan.enrollment.history import EnrollmentChange
@@ -21,7 +22,13 @@ from heelplan.enrollment.insights import WaitlistInsight
 from heelplan.enrollment.models import EnrollmentSnapshot
 from heelplan.ingest.tar_heel_tracker import TrackerImport
 from heelplan.planning.impact import BlockedCourse, DelayResult
-from heelplan.planning.models import CompletedCourse, Plan, PlanIssue, StudentProfile
+from heelplan.planning.models import (
+    CompletedCourse,
+    CourseOption,
+    Plan,
+    PlanIssue,
+    StudentProfile,
+)
 from heelplan.prerequisites.expressions import describe, to_data
 from heelplan.requirements.models import Program
 from heelplan.scheduling.generator import Preferences, ScheduleSearchResult
@@ -213,6 +220,14 @@ class StudentProfileIn(BaseModel):
         )
 
 
+class CourseOptionOut(BaseModel):
+    course_id: str
+    title: str
+    credits: float
+    gen_eds: list[str]
+    also_counts: list[str] = Field(description="Other open requirements this course satisfies too")
+
+
 class PlannedItemOut(BaseModel):
     label: str
     credits: float
@@ -220,6 +235,12 @@ class PlannedItemOut(BaseModel):
     course_id: str | None
     reasons: list[str]
     flexible: bool
+    requirement: str | None = Field(
+        None, description="Placeholders: '<program id>:<requirement id>' it stands for"
+    )
+    options: list[CourseOptionOut] = Field(
+        default_factory=list, description="Placeholders: real courses that would fill it"
+    )
 
 
 class SemesterOut(BaseModel):
@@ -263,7 +284,17 @@ class PlanOut(BaseModel):
     suggested_max_credits: int | None = None
 
     @classmethod
-    def from_domain(cls, plan: Plan) -> PlanOut:
+    def from_domain(cls, plan: Plan, catalog: Catalog) -> PlanOut:
+        def option(o: CourseOption) -> CourseOptionOut:
+            c = catalog.require(o.course_id)
+            return CourseOptionOut(
+                course_id=c.course_id,
+                title=c.title,
+                credits=c.credits,
+                gen_eds=sorted(c.gen_eds),
+                also_counts=list(o.also_counts),
+            )
+
         return cls(
             disclaimer=plan.disclaimer,
             on_track=plan.on_track,
@@ -285,6 +316,8 @@ class PlanOut(BaseModel):
                             course_id=i.course_id,
                             reasons=list(i.reasons),
                             flexible=i.flexible,
+                            requirement=i.requirement,
+                            options=[option(o) for o in i.options],
                         )
                         for i in s.items
                     ],

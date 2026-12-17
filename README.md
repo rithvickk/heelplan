@@ -10,6 +10,13 @@ year, and the courses you've taken. HeelPlan builds a semester-by-semester plan 
 graduation, shows what slips if you delay a course, finds every conflict-free weekly
 schedule for next term, and helps you get into full classes.
 
+### ▶ [Try the live demo](https://rithvickk.github.io/heelplan/)
+
+The demo runs HeelPlan's real Python code in your browser with
+[Pyodide](https://pyodide.org) (WebAssembly). Startup takes about 10 seconds; after that,
+everything happens locally and nothing you enter leaves your device
+([why it works this way](docs/adr/0005-in-browser-demo-with-pyodide.md)).
+
 ![Generated four-year plan with a what-if delay analysis](docs/images/plan.png)
 
 > **Not an official degree audit.** Degree requirements and course data in `data/` are
@@ -45,6 +52,9 @@ schedule for next term, and helps you get into full classes.
   paths in a DAG, greedy list scheduling, backtracking with pruning, and a top-k heap.
 - **Typed API contract.** Pydantic schemas validate everything at the edge, and OpenAPI
   docs are generated at `/docs`.
+- **Serverless live demo.** The same FastAPI route functions run in the browser through
+  a small adapter, with a test that checks the adapter against the real API, and the
+  demo deploys to GitHub Pages on every push.
 - **Quality gates in CI.** Ruff lint and format, `mypy --strict`, and pytest on
   Python 3.12 and 3.14, plus a Docker build and smoke test on every pull request.
 - **Responsible data use.** No credentials, no scraping of authenticated systems, and
@@ -90,6 +100,9 @@ ruff check .                # lint
 ruff format .               # auto-format
 mypy                        # static type check (strict)
 ```
+
+To build the in-browser demo locally: `python scripts/build_site.py`, then
+`python -m http.server -d _site` and open <http://localhost:8000>.
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, mypy, and tests on Python 3.12 and 3.14,
 then builds the Docker image and smoke-tests `/health`, on every push and pull request.

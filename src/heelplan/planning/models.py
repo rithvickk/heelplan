@@ -85,6 +85,14 @@ class ItemKind(Enum):
 
 
 @dataclass(frozen=True)
+class CourseOption:
+    """A real course suggested for a placeholder."""
+
+    course_id: str
+    also_counts: tuple[str, ...] = ()  # other open requirements it would satisfy too
+
+
+@dataclass(frozen=True)
 class PlannedItem:
     label: str
     credits: float
@@ -92,6 +100,10 @@ class PlannedItem:
     course_id: str | None = None
     reasons: tuple[str, ...] = ()
     flexible: bool = False  # True = a suggestion the student can swap freely
+    # Placeholders only: the requirement it stands for ("<program id>:<requirement id>";
+    # None for a free elective) and real courses that would fill it, best first.
+    requirement: str | None = None
+    options: tuple[CourseOption, ...] = ()
 
 
 @dataclass

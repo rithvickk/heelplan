@@ -40,6 +40,11 @@
    "courses": [
     "CLAS 126"
    ],
+   "match": {
+    "exclude": [
+     "CLAS 126"
+    ]
+   },
    "id": "r3"
   }
  ]

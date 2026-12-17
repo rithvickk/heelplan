@@ -4,14 +4,18 @@ Policy (an assumption, recorded in docs/tech-debt.md):
 
 - Within one program, a course counts toward at most one requirement. Requirements
   are checked in file order, so list the specific ones (core courses) before the
-  broad ones (electives).
+  broad ones (electives). A requirement marked ``overlaps`` is the exception: it may
+  reuse a course another requirement already counted, and doesn't use courses up.
 - Across programs, a course may count toward several (e.g. MATH 231 for the CS
   major *and* the FC-QUANT gen ed).
+- A student may mark a requirement as already done ("self-reported"), e.g. a gen ed
+  met by transfer credit or an activity HeelPlan's catalog doesn't know. Those are
+  trusted as satisfied without checking any course.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 
 from heelplan.catalog.catalog import Catalog
@@ -25,6 +29,7 @@ class RequirementProgress:
     missing_courses: tuple[str, ...]  # only meaningful for ALL requirements
     remaining_count: int  # courses still needed (ALL / CHOOSE)
     remaining_credits: int  # credits still needed (CREDITS)
+    self_reported: bool = False  # the student said it's done; no course was checked
 
     @property
     def satisfied(self) -> bool:
@@ -45,16 +50,30 @@ class ProgramProgress:
         return sum(r.satisfied for r in self.requirements)
 
 
+def requirement_key(program_id: str, requirement_id: str) -> str:
+    """How a self-reported requirement is named: ``"<program id>:<requirement id>"``."""
+    return f"{program_id}:{requirement_id}"
+
+
 def evaluate_program(
-    program: Program, passed_course_ids: Iterable[str], catalog: Catalog
+    program: Program,
+    passed_course_ids: Iterable[str],
+    catalog: Catalog,
+    self_reported: Collection[str] = (),
 ) -> ProgramProgress:
     passed = sorted(set(passed_course_ids))
     used: set[str] = set()
     results: list[RequirementProgress] = []
 
     for requirement in program.requirements:
-        progress = _evaluate_requirement(requirement, passed, used, catalog)
-        used.update(progress.applied)
+        if requirement_key(program.id, requirement.id) in self_reported:
+            results.append(RequirementProgress(requirement, (), (), 0, 0, self_reported=True))
+            continue
+        if requirement.overlaps:
+            progress = _evaluate_requirement(requirement, passed, set(), catalog)
+        else:
+            progress = _evaluate_requirement(requirement, passed, used, catalog)
+            used.update(progress.applied)
         results.append(progress)
 
     return ProgramProgress(program=program, requirements=tuple(results))

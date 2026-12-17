@@ -143,6 +143,9 @@
   .req.done { background: var(--ok-bg); } .req.done .mark { color: var(--ok); }
   .req.todo .mark { color: var(--bad); }
   .req small { display: block; color: var(--muted); }
+  .req > div { flex: 1; }
+  .req .mini { flex: none; align-self: center; font: inherit; font-size: 12px; font-weight: 600; border: 1.5px solid var(--line); background: white; color: var(--navy); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .req .mini:hover { border-color: var(--navy); }
 
   .semesters { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
   .sem { background: white; border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); }
@@ -154,6 +157,32 @@
   .sem li small { display: block; color: var(--muted); font-size: 12px; }
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
+  /* start: import or manual */
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .choice { background: white; border-radius: var(--radius); padding: 26px; border: 2px solid transparent; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); display: flex; flex-direction: column; gap: 10px; }
+  .choice.picked { border-color: var(--blue); }
+  .choice .icon { font-size: 30px; }
+  .choice h3 { font-size: 20px; margin: 0; }
+  .choice p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .file-btn { position: relative; align-self: flex-start; }
+  .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .found { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+  .found div { background: var(--soft); border-radius: 16px; padding: 12px 14px; }
+  .found strong { display: block; font-size: 22px; color: var(--navy); }
+  .found span { font-size: 13px; color: var(--muted); }
+  .from-tracker { font-size: 14px; background: #e3f0fa; color: var(--navy); border-radius: 14px; padding: 10px 14px; margin-bottom: 22px; }
+
+  /* gen-ed checklist */
+  .ge-group { margin-bottom: 22px; }
+  .ge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .ge { display: flex; gap: 10px; align-items: flex-start; background: white; border-radius: 16px; padding: 12px 14px; border: 1.5px solid var(--line); cursor: pointer; font-size: 14px; }
+  .ge:hover { border-color: var(--blue); }
+  .ge input { margin-top: 3px; accent-color: var(--navy); width: 17px; height: 17px; flex: none; }
+  .ge.on { border-color: var(--navy); background: #f2f6fb; }
+  .ge.auto { border-color: transparent; background: var(--ok-bg); cursor: default; }
+  .ge small { display: block; color: var(--muted); font-size: 12px; }
+  .ge.auto small { color: var(--ok); }
+
   /* bottom nav */
   .nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
@@ -162,6 +191,7 @@
   .nav .count { font-size: 14px; color: var(--muted); }
   .nav-msg { color: var(--bad); font-size: 14px; font-weight: 600; }
 
+  @media (max-width: 1180px) { .steps li button:not(.current) .txt { display: none; } }
   @media (max-width: 760px) {
     .steps li button .txt { display: none; }
     .steps { gap: 0; justify-content: flex-end; }
@@ -194,33 +224,56 @@
       <p class="lede">Answer a few quick questions: no typing, just choices. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
       <button class="primary big" id="start-btn" type="button">Let's start →</button>
       <div class="how">
-        <div><strong>1 · You</strong>Your year, start term and course load.</div>
+        <div><strong>1 · Import or pick</strong>Drop in your Tar Heel Tracker PDF, or choose everything from menus.</div>
         <div><strong>2 · Your programs</strong>Every UNC major and minor from the catalog.</div>
-        <div><strong>3 · Your progress</strong>Tick what you've taken; see what's left.</div>
+        <div><strong>3 · Your progress</strong>Courses taken, gen eds done, and what's left.</div>
         <div><strong>4 · Your plan</strong>Semester by semester, plus next term's schedule.</div>
       </div>
       <p class="muted" style="margin-top:28px">Courses and requirements are imported from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a> and unverified. This is not an official degree audit.</p>
     </div>
   </section>
 
-  <!-- 1. About you -->
+  <!-- 1. Start: import a Tar Heel Tracker or enter by hand -->
+  <section class="step" id="step-start" data-name="start" data-label="Start">
+    <p class="eyebrow">Step 1 · Get started</p>
+    <h2 class="title">How would you like to start?</h2>
+    <p class="lede">Your Tar Heel Tracker already knows your programs, courses, grades and gen eds. Import it to skip most questions, or fill everything in yourself. You can change anything afterwards.</p>
+    <div class="choices">
+      <div class="choice" id="choice-import">
+        <span class="icon">📄</span>
+        <h3>Import my Tar Heel Tracker</h3>
+        <p>In ConnectCarolina, open Tar Heel Tracker and save the PDF summary, then choose it here. The PDF is read inside your browser, and HeelPlan never stores it.</p>
+        <span class="file-btn"><button class="primary" type="button" tabindex="-1">Choose PDF…</button><input type="file" id="tracker-file" accept="application/pdf,.pdf" aria-label="Tar Heel Tracker PDF"></span>
+      </div>
+      <div class="choice" id="choice-manual">
+        <span class="icon">☑️</span>
+        <h3>Enter it myself</h3>
+        <p>Pick your year, programs, completed courses and gen eds from menus and checklists. No typing needed.</p>
+        <button class="secondary" type="button" id="manual-btn" style="align-self:flex-start">Enter it myself →</button>
+      </div>
+    </div>
+    <div id="import-result" style="margin-top:22px"></div>
+  </section>
+
+  <!-- 2. About you -->
   <section class="step" id="step-about" data-name="about" data-label="About you">
-    <p class="eyebrow">Step 1 · About you</p>
+    <p class="eyebrow">Step 2 · About you</p>
     <h2 class="title">First, tell us where you are.</h2>
     <p class="lede">This sets where your plan starts and how heavy each semester can be.</p>
+    <p class="from-tracker" id="about-from-tracker" hidden></p>
     <div class="q"><span class="label">What year will you be next semester?</span><div class="pills" id="year"></div></div>
     <div class="q"><span class="label">Which semester should the plan start with?</span><div class="pills" id="term"></div></div>
     <div class="q"><span class="label">How many credits per semester, at most?</span><span class="hint">15 is a typical full load; the plan never goes above this.</span><div class="pills" id="max"></div></div>
-    <div class="q">
+    <div class="q" id="ap-q">
       <label class="label" for="ap">AP, IB or transfer credits that aren't specific courses</label>
-      <span class="hint">Credit that maps to a specific course (like MATH 231)? Add that course on step 3 instead.</span>
+      <span class="hint">Credit that maps to a specific course (like MATH 231)? Add that course on step 4 instead.</span>
       <select id="ap"></select>
     </div>
   </section>
 
   <!-- 2. Programs -->
   <section class="step" id="step-programs" data-name="programs" data-label="Programs">
-    <p class="eyebrow">Step 2 · Your programs</p>
+    <p class="eyebrow">Step 3 · Your programs</p>
     <h2 class="title">What are you studying?</h2>
     <p class="lede">Pick your major, plus any second major or minor. Gen eds (IDEAs in Action) are added for you.</p>
     <div class="grid2">
@@ -233,7 +286,7 @@
 
   <!-- 3. Completed courses -->
   <section class="step" id="step-taken" data-name="taken" data-label="Taken">
-    <p class="eyebrow">Step 3 · What you've done</p>
+    <p class="eyebrow">Step 4 · What you've done</p>
     <h2 class="title">Which courses have you already taken?</h2>
     <p class="lede">Tick everything you've completed (or are finishing this term). Then set your grade on each one below; some courses need a C or better to count.</p>
     <div id="taken-programs"></div>
@@ -247,20 +300,30 @@
     </div>
     <h3>Your completed courses &amp; grades</h3>
     <div id="taken-list" class="chips"></div>
+    <p class="muted" id="other-credit"></p>
+  </section>
+
+  <!-- 5. Gen eds -->
+  <section class="step" id="step-geneds" data-name="geneds" data-label="Gen eds">
+    <p class="eyebrow">Step 5 · IDEAs in Action</p>
+    <h2 class="title">Which gen eds have you finished?</h2>
+    <p class="lede">Green ones are already covered by courses you've told us about. Tick any others you've completed, for example through transfer credit, a study-abroad course, or an approved experience.</p>
+    <div id="geneds"><p class="muted">Loading the IDEAs curriculum…</p></div>
   </section>
 
   <!-- 4. What you still need -->
   <section class="step" id="step-needs" data-name="needs" data-label="Still need">
-    <p class="eyebrow">Step 4 · What's left</p>
+    <p class="eyebrow">Step 6 · What's left</p>
     <h2 class="title">Here's what you still need.</h2>
     <p class="lede" id="needs-lede">Checking your requirements…</p>
+    <p class="muted" style="margin-top:-18px">Finished something HeelPlan can't check, such as a rule written in words or an approved substitution? Press <strong>Mark done</strong> and the plan leaves it out.</p>
     <div class="summary" id="needs-summary"></div>
     <div id="progress"></div>
   </section>
 
   <!-- 5. The plan -->
   <section class="step" id="step-plan" data-name="plan" data-label="Your plan">
-    <p class="eyebrow">Step 5 · Your plan</p>
+    <p class="eyebrow">Step 7 · Your plan</p>
     <h2 class="title">Your semester-by-semester plan.</h2>
     <p class="disclaimer" id="disclaimer"></p>
     <div class="summary" id="summary"></div>
@@ -280,7 +343,7 @@
 
   <!-- 6. Next semester -->
   <section class="step" id="step-next" data-name="next" data-label="Next semester">
-    <p class="eyebrow">Step 6 · Next semester</p>
+    <p class="eyebrow">Step 8 · Next semester</p>
     <h2 class="title">Now let's build your schedule.</h2>
     <p class="lede">Pick courses and preferences; HeelPlan finds every conflict-free set of sections and ranks them. <strong>Sections and seat counts are simulated, and only a few sample courses have sections so far.</strong></p>
     <div class="card">
@@ -340,10 +403,12 @@ const postJson = (path, body) => api(path, {
 });
 
 const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"], ["C+", "C+"],
-  ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"]];
+  ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"], ["IP", "In progress"]];
 const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
-// completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded
-const state = { programs: [], chosen: [], completed: new Map(), open: new Set() };
+// completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
+// satisfied: requirements the student marked done ("<program id>:<requirement id>");
+// imported: what came out of a Tar Heel Tracker PDF, if one was imported.
+const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null };
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
@@ -353,6 +418,15 @@ function pills(container, name, choices, selected, type = "radio") {
   $(container).replaceChildren(...choices.map(([value, text]) => el("label", {},
     el("input", { type, name, value, checked: Array.isArray(selected) ? selected.includes(value) : value === selected }),
     el("span", { textContent: text }))));
+}
+// Select a pill by value, adding it first if it isn't offered (e.g. an imported term).
+function choosePill(container, name, value, text = value) {
+  let input = document.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+  if (!input) {
+    input = el("input", { type: "radio", name, value });
+    $(container).prepend(el("label", {}, input, el("span", { textContent: text })));
+  }
+  input.checked = true;
 }
 const picked = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value ?? "";
 const pickedAll = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
@@ -420,7 +494,8 @@ async function show(index) {
   $("nav-msg").textContent = "";
   renderStepper();
   window.scrollTo({ top: 0 });
-  if (STEPS[index] === "needs" || STEPS[index] === "plan") await ensurePlan();
+  if (STEPS[index] === "about") renderFromTracker();
+  if (["geneds", "needs", "plan"].includes(STEPS[index])) await ensurePlan();
   if (STEPS[index] === "next") renderScheduleCourses();
 }
 
@@ -438,7 +513,9 @@ function next() {
 
 /* --------------------------------------------------------------- programs */
 async function loadPrograms() {
-  state.programs = (await api("/programs")).filter(p => p.kind !== "gen_ed");
+  const all = await api("/programs");
+  state.programs = all.filter(p => p.kind !== "gen_ed");
+  state.genEd = all.find(p => p.kind === "gen_ed") ?? null;
   const fill = (select, kind, prompt) => select.replaceChildren(option("", prompt),
     ...state.programs.filter(p => p.kind === kind).map(p => option(p.id, p.name)));
   fill($("major-pick"), "major", "Choose a major…");
@@ -525,6 +602,7 @@ function completedCourses() {
   return [...state.completed.entries()].map(([course_id, info]) => ({ course_id, grade: info.grade }));
 }
 function creditsEarned() {
+  if (state.imported?.credits_earned != null) return state.imported.credits_earned;  // tracker total
   const ap = Number($("ap").value);
   if (!ap) return null;  // let the planner add up the listed courses itself
   return ap + [...state.completed.values()].reduce((sum, c) => sum + (c.grade === "F" ? 0 : c.credits || 0), 0);
@@ -541,6 +619,7 @@ function planRequest() {
     credits_earned: creditsEarned(),
     max_credits_per_semester: Number(picked("max")),
     completed_courses: completedCourses(),
+    satisfied_requirements: [...state.satisfied],
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -555,11 +634,12 @@ async function ensurePlan() {
   try {
     const plan = await postJson("/plans/generate", body);
     lastRequest = key;
+    renderGenEds(plan);
     renderNeeds(plan);
     renderPlan(plan);
   } catch (err) {
     lastPlan = null;
-    for (const id of ["needs-lede", "warnings"]) $(id).replaceChildren(el("span", { className: "error", textContent: err.message }));
+    for (const id of ["needs-lede", "warnings", "geneds"]) $(id).replaceChildren(el("span", { className: "error", textContent: err.message }));
   }
 }
 
@@ -583,9 +663,17 @@ function renderNeeds(plan) {
       else if (!r.satisfied && r.remaining_courses) notes.push(`${r.remaining_courses} more course${r.remaining_courses > 1 ? "s" : ""}`);
       else if (!r.satisfied && r.remaining_credits) notes.push(`${r.remaining_credits} more credits`);
       if (r.applied.length) notes.push(`Counted: ${r.applied.join(", ")}`);
+      if (r.self_reported) notes.push("You marked this as done");
+      // Anything HeelPlan can't check (or that you finished another way) can be marked done.
+      const key = `${p.program_id}:${r.id}`;
+      const toggle = !r.satisfied || r.self_reported
+        ? [el("button", { type: "button", className: "mini", textContent: r.self_reported ? "Undo" : "Mark done",
+            title: r.self_reported ? "Count this as not done yet" : "I've already completed this",
+            onclick: () => markDone(key, !r.self_reported) })]
+        : [];
       return el("div", { className: "req " + (r.satisfied ? "done" : "todo"), title: r.description },
         el("span", { className: "mark", textContent: r.satisfied ? "✓" : "○" }),
-        el("div", {}, r.name, ...notes.map(n => el("small", { textContent: n }))));
+        el("div", {}, r.name, ...notes.map(n => el("small", { textContent: n }))), ...toggle);
     };
     return el("div", { className: "card" },
       el("h3", { textContent: `${p.name}: ${p.satisfied_count} of ${p.total} done` }),
@@ -594,6 +682,14 @@ function renderNeeds(plan) {
   }));
 }
 
+async function markDone(key, done) {
+  if (done) state.satisfied.add(key); else state.satisfied.delete(key);
+  const y = window.scrollY;
+  await ensurePlan();
+  window.scrollTo({ top: y });
+}
+
+const shorten = (text, max = 90) => text.length > max ? text.slice(0, max - 1) + "…" : text;
 function renderPlan(plan) {
   lastPlan = plan;
   const planned = plan.semesters.flatMap(s => s.items.filter(i => i.course_id).map(i => i.course_id));
@@ -608,8 +704,8 @@ function renderPlan(plan) {
   );
   $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
   $("semesters").replaceChildren(...plan.semesters.map(s => {
-    const items = s.items.map(i => el("li", { className: i.kind, title: i.reasons.join("\n") },
-      `${i.label} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
+    const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
+      `${shorten(i.label)} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
       el("small", { textContent: i.reasons.join("; ") })));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
@@ -639,6 +735,133 @@ async function showDelay() {
   } catch (err) {
     out.replaceChildren(el("p", { className: "error", textContent: err.message }));
   }
+}
+
+/* ---------------------------------------------------------- tracker import */
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+
+// Pull the text out of a Tar Heel Tracker PDF, one visual line per line. The report's
+// body is two columns, so each page is read left column then right column; the header
+// (above the "official record" notice) is read full width because it straddles both.
+async function trackerText(file) {
+  const pdfjs = await import(PDFJS + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const toLines = (items) => {
+    const lines = [];
+    for (const item of [...items].sort((a, b) => b.y - a.y || a.x - b.x)) {
+      const line = lines.at(-1);
+      if (line && Math.abs(line.y - item.y) <= 2.5) line.items.push(item);
+      else lines.push({ y: item.y, items: [item] });
+    }
+    return lines.map(l => l.items.sort((a, b) => a.x - b.x).map(i => i.s).join(" "));
+  };
+  const text = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n);
+    const middle = page.getViewport({ scale: 1 }).width / 2;
+    const items = (await page.getTextContent()).items.filter(i => i.str.trim())
+      .map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5] }));
+    const cut = items.find(i => i.s.startsWith("The Tar Heel Tracker is the official record"))?.y ?? Infinity;
+    const body = items.filter(i => i.y < cut);
+    text.push(...toLines(items.filter(i => i.y >= cut)),
+      ...toLines(body.filter(i => i.x < middle)), ...toLines(body.filter(i => i.x >= middle)));
+  }
+  return text.join("\n");
+}
+
+async function importTracker(file) {
+  const out = $("import-result");
+  $("choice-import").classList.add("picked");
+  out.replaceChildren(el("p", { className: "muted", textContent: `Reading ${file.name}…` }));
+  try {
+    const text = await trackerText(file);
+    const data = await postJson("/tracker/import", { text });
+    if (!data.completed_courses.length && !data.programs.length) throw new Error(data.notes[0] || "Nothing found in that PDF.");
+    applyImport(data);
+    renderImportSummary(data);
+  } catch (err) {
+    $("choice-import").classList.remove("picked");
+    out.replaceChildren(el("p", { className: "error", textContent: `Couldn't read that PDF: ${err.message}` }),
+      el("p", { className: "muted", textContent: "You can still enter everything yourself." }));
+  }
+}
+
+function applyImport(data) {
+  state.imported = data;
+  if (data.programs.length) {
+    state.chosen = [...data.programs];
+    for (const id of data.programs) state.open.add(id);
+  }
+  state.completed = new Map(data.completed_courses.map(c => [c.course_id, { grade: c.grade, credits: c.credits, title: c.title }]));
+  state.satisfied = new Set(data.satisfied_requirements);
+  const YEARS = ["First-year", "Sophomore", "Junior", "Senior", "Fifth year"];
+  if (data.class_year) choosePill("year", "year", String(data.class_year), YEARS[data.class_year - 1]);
+  if (data.next_term) choosePill("term", "term", data.next_term);
+  renderPrograms();
+  renderCompleted();
+}
+
+function renderImportSummary(data) {
+  const byId = new Map(state.programs.map(p => [p.id, p.name]));
+  const stat = (value, label) => el("div", {}, el("strong", { textContent: String(value) }), el("span", { textContent: label }));
+  $("import-result").replaceChildren(el("div", { className: "card" },
+    el("h3", { textContent: "Here's what we found ✓" }),
+    el("div", { className: "found" },
+      stat(data.credits_earned ?? "?", "credits, including in progress"),
+      stat(data.completed_courses.length, `courses (${data.in_progress.length} in progress)`),
+      stat(data.satisfied_requirements.length, "gen-ed requirements done"),
+      stat(data.next_term ?? "?", "first semester to plan")),
+    el("p", {}, el("strong", { textContent: "Programs: " }),
+      data.programs.map(id => byId.get(id) ?? id).join(" · ") || "none matched; pick them on step 3"),
+    ...data.notes.map(n => el("p", { className: "warn", textContent: "⚠ " + n })),
+    el("p", { className: "muted", textContent: "Check each step as you go; everything stays editable. Press Next to continue." })));
+}
+
+function renderFromTracker() {
+  const data = state.imported;
+  $("about-from-tracker").hidden = !data;
+  $("ap-q").hidden = data?.credits_earned != null;
+  if (data) {
+    $("about-from-tracker").textContent = `Pre-filled from your Tar Heel Tracker: ${data.credits_earned ?? "?"} credits so far (AP, transfer and in-progress included). Adjust anything that's off.`;
+  }
+  $("other-credit").textContent = data?.other_credit.length
+    ? `Also on your Tracker (counted in your credit total, not matched to a catalog course): ${data.other_credit.join(", ")}.`
+    : "";
+}
+
+/* ---------------------------------------------------------------- gen eds */
+// One card per IDEAs requirement. Green = already met by a course; otherwise a checkbox
+// the student can tick to say it's done (sent to the planner as satisfied_requirements).
+function renderGenEds(plan) {
+  const genEd = state.genEd;
+  if (!genEd) { $("geneds").replaceChildren(el("p", { className: "muted", textContent: "Gen-ed data isn't available." })); return; }
+  const progress = new Map((plan?.progress.find(p => p.program_id === genEd.id)?.requirements ?? []).map(r => [r.id, r]));
+  const groups = new Map();
+  for (const req of genEd.requirements) {
+    const [group, ...rest] = req.name.split(": ");  // "Focus Capacity: Ways of Knowing"
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push({ req, name: rest.join(": ") || req.name });
+  }
+  const title = (g) => g === "Focus Capacity" ? "Focus Capacities" : g === "Additional" ? "Additional graduation requirement" : g;
+  $("geneds").replaceChildren(...[...groups].map(([group, items]) => el("div", { className: "ge-group" },
+    el("h3", { textContent: title(group) }),
+    el("div", { className: "ge-grid" }, ...items.map(({ req, name }) => {
+      const key = `${genEd.id}:${req.id}`;
+      const p = progress.get(req.id);
+      if (p?.satisfied && !p.self_reported) {
+        return el("label", { className: "ge auto" }, el("input", { type: "checkbox", checked: true, disabled: true }),
+          el("div", {}, name, el("small", { textContent: `Covered by ${p.applied.join(", ")}` })));
+      }
+      const box = el("input", { type: "checkbox", checked: state.satisfied.has(key), value: key });
+      const card = el("label", { className: "ge" + (box.checked ? " on" : "") }, box,
+        el("div", {}, name, el("small", { textContent: req.description })));
+      box.addEventListener("change", () => {
+        if (box.checked) state.satisfied.add(key); else state.satisfied.delete(key);
+        card.classList.toggle("on", box.checked);
+      });
+      return card;
+    })))));
 }
 
 /* ---------------------------------------------------------- next semester */
@@ -729,7 +952,9 @@ async function showInsight() {
 /* ------------------------------------------------------------------ wiring */
 fillStaticPickers();
 renderCompleted();
-$("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "about"; });
+$("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "start"; });
+$("manual-btn").addEventListener("click", next);
+$("tracker-file").addEventListener("change", e => { if (e.target.files[0]) importTracker(e.target.files[0]); e.target.value = ""; });
 $("next-btn").addEventListener("click", next);
 $("back-btn").addEventListener("click", () => { location.hash = STEPS[Math.max(0, current - 1)]; });
 $("major-pick").addEventListener("change", e => addProgram(e.target));

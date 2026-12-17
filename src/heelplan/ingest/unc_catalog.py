@@ -53,6 +53,13 @@ def _first_int(text: str) -> int | None:
 # ------------------------------------------------------------------------------ courses
 
 
+# IDEAs in Action codes: FC-* focus capacities, FY-* first-year foundations, HI-* high-impact
+# experiences, plus a few one-word codes (research, communication, language, fitness, ...).
+_GEN_ED_CODE = re.compile(
+    r"\b(?:F[CY]-[A-Z]+|HI-[A-Z]+|RESEARCH|COMMBEYOND|GLBL-LANG|INTERDISCI|LIFE-FIT|FAD)\b"
+)
+
+
 def parse_course_page(page: str) -> list[dict[str, Any]]:
     """Every course on one subject page (e.g. /courses/comp/)."""
     courses = []
@@ -81,7 +88,9 @@ def _parse_course_block(block: str) -> dict[str, Any] | None:
     subject, number = match.group(1).split(" ")
     description = re.search(r'<p class="courseblockextra">(.*?)</p>', block, re.S)
     gen_ed_text = _field(block, "idea_action").removeprefix("IDEAs in Action Gen Ed:")
-    gen_eds = sorted({g for g in re.findall(r"\b[A-Z]{2}-[A-Z]+\b", gen_ed_text)})
+    # "FY-LAUNCH (only designated sections)": not every section counts, so don't tag the course.
+    gen_ed_text = re.sub(r"\S+\s*\(only designated sections\)", "", gen_ed_text)
+    gen_eds = sorted(set(_GEN_ED_CODE.findall(gen_ed_text)))
     course: dict[str, Any] = {
         "subject": subject,
         "number": number,
@@ -358,6 +367,12 @@ def _build_requirements(rows: list[_Row], b: _Builder) -> None:
     b.flush_required()
 
 
+_LIST_LEVEL_RULE = re.compile(
+    r"\b([A-Z]{3,4}) courses (?:numbered )?(\d{3})"
+    r"(?:\s*(?:-|–|to|through)\s*(\d{3})|\s+or (?:higher|greater|above))?"
+)
+
+
 def _count_from(text: str, hours: int | None) -> int:
     first = text.split()[0].lower() if text.split() else ""
     if first in _WORDS:
@@ -378,22 +393,35 @@ def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
         r"chosen from|from the following|from:|from the list below|selected from|listed below", text
     ):
         options: list[str] = []
+        excluded: list[str] = []
+        level_rule: dict[str, Any] = {}
         j = i + 1
         while j < len(rows) and rows[j].kind in ("course", "or", "indent"):
-            options.extend(c for c in rows[j].codes if c not in options)
+            # A rule row inside the list: "COMP courses numbered 420 - 599 (excluding COMP 496)".
+            # Its courses after "exclud..." are exceptions, not options.
+            cut = rows[j].text.lower().find("exclud")
+            for code in rows[j].codes:
+                target = excluded if cut >= 0 and code in rows[j].text[cut:] else options
+                if code not in target:
+                    target.append(code)
+            if not level_rule and (m := _LIST_LEVEL_RULE.search(rows[j].text)):
+                level_rule = {"subject": m.group(1), "min_level": int(m.group(2))}
+                if m.group(3):
+                    level_rule["max_level"] = int(m.group(3))
             j += 1
-        options.extend(c for c in row.codes if c not in options)
-        if options:
+        options.extend(c for c in row.codes if c not in options and c not in excluded)
+        if options or level_rule:
             b.flush_required()
-            count = min(_count_from(text, row.hours), len(options))
-            b.add(
-                {
-                    "name": f"{b.section}: {text.rstrip(':')}"[:160],
-                    "kind": "choose",
-                    "count": count,
-                    "courses": options,
-                }
-            )
+            count = _count_from(text, row.hours)
+            requirement: dict[str, Any] = {
+                "name": f"{b.section}: {text.rstrip(':')}"[:160],
+                "kind": "choose",
+                "count": count if level_rule else min(count, len(options)),
+                "courses": options,
+            }
+            if level_rule or excluded:
+                requirement["match"] = {**level_rule, **({"exclude": excluded} if excluded else {})}
+            b.add(requirement)
             return j - 1
     rule = parse_rule(text)
     if rule:

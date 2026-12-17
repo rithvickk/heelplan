@@ -317,6 +317,7 @@
     <h2 class="title">Here's what you still need.</h2>
     <p class="lede" id="needs-lede">Checking your requirements…</p>
     <p class="muted" style="margin-top:-18px">Finished something HeelPlan can't check, such as a rule written in words or an approved substitution? Press <strong>Mark done</strong> and the plan leaves it out.</p>
+    <div class="from-tracker" id="needs-review" hidden></div>
     <div class="summary" id="needs-summary"></div>
     <div id="progress"></div>
   </section>
@@ -455,20 +456,37 @@ function fillStaticPickers() {
 /* ------------------------------------------------------------------ steps */
 const STEPS = [...document.querySelectorAll(".step")].map(s => s.dataset.name);
 let current = -1;
-let reached = 0;  // furthest step unlocked so far
+let reached = 0;  // furthest step (index into STEPS) unlocked so far
+
+// After a Tar Heel Tracker import these steps are already answered, so the walkthrough
+// jumps from Start to "Still need". They stay one click away for review.
+function skippedByImport() {
+  if (!state.imported) return new Set();
+  const skip = new Set(["about", "taken", "geneds"]);
+  if (state.chosen.length) skip.add("programs");  // no programs matched: still ask
+  return skip;
+}
+// The steps this student walks through, in order (welcome excluded).
+const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name));
+const reviewing = () => current > 0 && skippedByImport().has(STEPS[current]);
 
 function renderStepper() {
-  $("steps").replaceChildren(...STEPS.slice(1).map((name, i) => {
-    const n = i + 1;
+  const steps = flow();
+  const here = STEPS[current];
+  $("steps").replaceChildren(...steps.map((name, i) => {
+    const index = STEPS.indexOf(name);
+    // While reviewing a pre-filled step, the student's place in the walkthrough is "Still need".
+    const done = index < (reviewing() ? STEPS.indexOf("needs") : current);
     const button = el("button", {
-      type: "button", disabled: n > reached,
-      className: n === current ? "current" : n < current ? "done" : "",
+      type: "button", disabled: index > reached,
+      className: name === here ? "current" : done ? "done" : "",
       onclick: () => { location.hash = name; },
-    }, el("span", { className: "num", textContent: n < current ? "✓" : String(n) }),
+    }, el("span", { className: "num", textContent: done ? "✓" : String(i + 1) }),
        el("span", { className: "txt", textContent: $(`step-${name}`).dataset.label }));
     return el("li", {}, button);
   }));
-  $("bar").style.width = `${(current / (STEPS.length - 1)) * 100}%`;
+  const position = reviewing() ? steps.indexOf("needs") : Math.max(0, steps.indexOf(here));
+  $("bar").style.width = current === 0 ? "0%" : `${((position + 1) / steps.length) * 100}%`;
 }
 
 function validate(index) {
@@ -483,20 +501,34 @@ async function show(index) {
   for (const section of document.querySelectorAll(".step")) {
     section.classList.remove("active", "back");
   }
-  const section = $(`step-${STEPS[index]}`);
+  const name = STEPS[index];
+  const section = $(`step-${name}`);
   section.classList.add("active");
   if (index < previous) section.classList.add("back");
-  $("nav").hidden = index === 0;
-  $("back-btn").style.visibility = index <= 1 ? "hidden" : "visible";
-  $("next-btn").hidden = index === STEPS.length - 1;
-  $("next-btn").textContent = STEPS[index + 1] === "plan" ? "Build my plan →" : "Next →";
-  $("step-count").textContent = `Step ${index} of ${STEPS.length - 1}`;
+  refreshChrome();
+  window.scrollTo({ top: 0 });
+  if (name === "about" || name === "taken" || name === "needs") renderFromTracker();
+  if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
+  if (name === "next") renderScheduleCourses();
+}
+
+// Step numbers, nav buttons and the stepper, which depend on the current flow.
+function refreshChrome() {
+  const name = STEPS[current];
+  const steps = flow();
+  const position = steps.indexOf(name) + 1;
+  const eyebrow = $(`step-${name}`).querySelector(".eyebrow");
+  if (current > 0) eyebrow.textContent = eyebrow.textContent.replace(/^(Step \d+|Review)/, position ? `Step ${position}` : "Review");
+  const following = steps[steps.indexOf(name) + 1];
+  $("nav").hidden = current === 0;
+  $("back-btn").style.visibility = position === 1 ? "hidden" : "visible";
+  $("next-btn").hidden = position === steps.length;
+  $("next-btn").textContent = reviewing() ? "Done ✓"
+    : following === "plan" ? "Build my plan →"
+    : name === "start" && state.imported ? "See what I still need →" : "Next →";
+  $("step-count").textContent = reviewing() ? "Reviewing imported details" : `Step ${position} of ${steps.length}`;
   $("nav-msg").textContent = "";
   renderStepper();
-  window.scrollTo({ top: 0 });
-  if (STEPS[index] === "about") renderFromTracker();
-  if (["geneds", "needs", "plan"].includes(STEPS[index])) await ensurePlan();
-  if (STEPS[index] === "next") renderScheduleCourses();
 }
 
 function route() {
@@ -504,11 +536,22 @@ function route() {
   if (wanted > reached) { location.hash = STEPS[current < 0 ? 0 : current]; return; }
   if (wanted !== current) show(wanted);
 }
+function go(name) {
+  reached = Math.max(reached, STEPS.indexOf(name));
+  location.hash = name;
+}
 function next() {
   const problem = validate(current);
   if (problem) { $("nav-msg").textContent = problem; return; }
-  reached = Math.max(reached, current + 1);
-  location.hash = STEPS[current + 1];
+  if (reviewing()) { go("needs"); return; }  // done reviewing: back to the walkthrough
+  const steps = flow();
+  go(steps[steps.indexOf(STEPS[current]) + 1]);
+}
+function back() {
+  const steps = flow();
+  const i = steps.indexOf(STEPS[current]);
+  // Reviewing a pre-filled step: Back walks the full order so every step is reachable.
+  location.hash = i > 0 ? steps[i - 1] : STEPS[Math.max(1, current - 1)];
 }
 
 /* --------------------------------------------------------------- programs */
@@ -813,13 +856,24 @@ function renderImportSummary(data) {
       stat(data.satisfied_requirements.length, "gen-ed requirements done"),
       stat(data.next_term ?? "?", "first semester to plan")),
     el("p", {}, el("strong", { textContent: "Programs: " }),
-      data.programs.map(id => byId.get(id) ?? id).join(" · ") || "none matched; pick them on step 3"),
+      data.programs.map(id => byId.get(id) ?? id).join(" · ") || "none matched; you’ll pick them on the next screen"),
     ...data.notes.map(n => el("p", { className: "warn", textContent: "⚠ " + n })),
-    el("p", { className: "muted", textContent: "Check each step as you go; everything stays editable. Press Next to continue." })));
+    el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
+    el("button", { type: "button", className: "primary", textContent: "See what I still need →", onclick: next })));
+  refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
 }
 
 function renderFromTracker() {
   const data = state.imported;
+  const skipped = skippedByImport();
+  $("needs-review").hidden = !skipped.size;
+  $("needs-review").replaceChildren(...(skipped.size ? [
+    "Pre-filled from your Tar Heel Tracker. Review or change: ",
+    ...[...skipped].sort((a, b) => STEPS.indexOf(a) - STEPS.indexOf(b)).flatMap((name, i) => [
+      i ? " · " : "",
+      el("a", { href: `#${name}`, textContent: $(`step-${name}`).dataset.label })]),
+    ` (credit load is ${picked("max")} per semester)`,
+  ] : []));
   $("about-from-tracker").hidden = !data;
   $("ap-q").hidden = data?.credits_earned != null;
   if (data) {
@@ -953,10 +1007,16 @@ async function showInsight() {
 fillStaticPickers();
 renderCompleted();
 $("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "start"; });
-$("manual-btn").addEventListener("click", next);
+$("manual-btn").addEventListener("click", () => {
+  // Switching to manual keeps anything already imported, but walks every step.
+  state.imported = null;
+  $("import-result").replaceChildren();
+  $("choice-import").classList.remove("picked");
+  go("about");
+});
 $("tracker-file").addEventListener("change", e => { if (e.target.files[0]) importTracker(e.target.files[0]); e.target.value = ""; });
 $("next-btn").addEventListener("click", next);
-$("back-btn").addEventListener("click", () => { location.hash = STEPS[Math.max(0, current - 1)]; });
+$("back-btn").addEventListener("click", back);
 $("major-pick").addEventListener("change", e => addProgram(e.target));
 $("minor-pick").addEventListener("change", e => addProgram(e.target));
 $("add-subject").addEventListener("change", () => pickSubject().catch(err => alert(err.message)));

@@ -18,7 +18,18 @@ The demo runs HeelPlan's real Python code in your browser with
 everything happens locally and nothing you enter leaves your device
 ([why it works this way](docs/adr/0005-in-browser-demo-with-pyodide.md)).
 
-![Choosing a major, completed courses, and grades from menus](docs/images/form.png)
+![Welcome slide of the step-by-step planner](docs/images/welcome.png)
+
+The planner is a six-step walkthrough, one question per screen: **about you → programs →
+courses taken → what you still need → your plan → next semester's schedule**.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/about.png" alt="Step 1: year, start term and course load as tap-to-choose pills"></td>
+<td width="33%"><img src="docs/images/taken.png" alt="Step 3: tick completed courses grouped by requirement"></td>
+<td width="33%"><img src="docs/images/needs.png" alt="Step 4: every requirement still to complete, with the courses left"></td>
+</tr>
+</table>
 
 > **Not an official degree audit.** Courses and degree requirements are **imported
 > automatically from the public UNC catalog and unverified**; section times and
@@ -35,7 +46,7 @@ everything happens locally and nothing you enter leaves your device
 | 🎟️ | **Waitlist helper**: seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
 | ✅ | **Plan validator** for plans you build yourself | AND/OR prerequisite trees with minimum grades |
 | 📚 | **Every UNC program and course**: 198 majors, minors and concentrations, ~7,100 courses | Polite importer parses catalog.unc.edu into JSON ([ADR 0006](docs/adr/0006-import-unc-catalog.md)) |
-| ☑️ | **Pick, don't type**: program dropdowns, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs` |
+| ☑️ | **Pick, don't type**: a step-by-step walkthrough with tap-to-choose pills, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)
 

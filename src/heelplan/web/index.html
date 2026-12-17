@@ -5,156 +5,378 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HeelPlan: UNC course planner</title>
 <!--
-  Temporary, dependency-free UI so the backend is usable today.
+  Dependency-free UI: a step-by-step wizard, one question per screen.
   Phase 4 replaces this with a React + TypeScript app in frontend/.
   Security note: all server data is inserted with textContent, never innerHTML,
   so course titles or messages can't inject script (XSS).
+  Navigation uses the URL hash (#about, #programs, ...) so the browser's
+  Back button moves between steps.
 -->
 <style>
-  :root { --blue: #4b9cd3; --navy: #13294b; --bg: #f6f8fb; --line: #dde3ea; --warn: #8a5a00; --ok: #1d6b3a; --bad: #9b1c1c; }
+  :root {
+    --blue: #4b9cd3; --blue-dark: #2f7fb8; --navy: #13294b; --ink: #1d2533; --muted: #667085;
+    --bg: #fdf3ee; --bg2: #eaf4fb; --card: #ffffff; --line: #ece4de; --soft: #f4f7fb;
+    --ok: #1d7a45; --ok-bg: #e2f5e9; --bad: #b42318; --bad-bg: #fde7e5; --warn: #8a5a00; --warn-bg: #fff4d6;
+    --radius: 22px;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color: #1c2430; background: var(--bg); }
-  header { background: var(--navy); color: white; padding: 14px 24px; }
-  header h1 { margin: 0; font-size: 20px; }
-  header p { margin: 2px 0 0; opacity: .8; font-size: 13px; }
-  main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; gap: 20px; }
-  section.card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-  h2 { margin: 0 0 12px; font-size: 17px; color: var(--navy); }
-  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
-  input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
-  textarea { min-height: 110px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
-  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-  .checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 4px 0; }
-  .checks input { width: auto; }
-  button { margin-top: 14px; background: var(--blue); color: white; border: 0; border-radius: 6px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
-  button:hover { background: #3a86bb; }
-  .disclaimer { font-size: 13px; background: #fff7e0; border: 1px solid #f0d890; border-radius: 6px; padding: 8px 12px; }
-  .summary { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0; }
-  .pill { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #e9eef5; }
-  .pill.ok { background: #dff3e6; color: var(--ok); } .pill.bad { background: #fbe3e3; color: var(--bad); }
-  .semesters { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-  .sem { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .sem h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; }
-  .sem ul { margin: 0; padding-left: 0; list-style: none; }
-  .sem li { padding: 4px 0; border-top: 1px dashed var(--line); font-size: 13px; }
-  .sem li.placeholder { color: #5b6675; font-style: italic; }
-  .sem li small { display: block; color: #6b7685; font-style: normal; }
-  .warn { color: var(--warn); font-size: 13px; }
-  .req { font-size: 13px; margin: 2px 0; }
-  .req.done::before { content: "✓ "; color: var(--ok); } .req.todo::before { content: "○ "; color: var(--bad); }
-  .error { color: var(--bad); font-weight: 600; }
-  .muted { color: #6b7685; font-size: 13px; }
-  h3 { font-size: 15px; color: var(--navy); margin: 18px 0 6px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; background: #e9eef5; border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 13px; }
-  .chip select { width: auto; padding: 1px 4px; font-size: 12px; }
-  .chip button { margin: 0; background: transparent; color: #44505f; padding: 0 8px; font-size: 16px; line-height: 1; }
-  .chip button:hover { background: #d5dde8; }
-  details.program { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; color: var(--ink);
+    font: 16px/1.55 Inter, "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 100% 0%, var(--bg2), transparent 60%), var(--bg);
+    background-attachment: fixed;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  a { color: var(--blue-dark); }
+
+  /* ---- top bar + progress ---- */
+  .topbar {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px;
+    padding: 14px 28px; background: rgba(253, 243, 238, .82); backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--navy); text-decoration: none; }
+  .brand .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--blue); color: white; display: grid; place-items: center; font-size: 17px; }
+  .steps { display: flex; gap: 6px; flex: 1; justify-content: center; list-style: none; margin: 0; padding: 0; }
+  .steps li button {
+    border: 0; background: transparent; font: inherit; font-size: 13px; color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 7px;
+  }
+  .steps li button .num { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #efe7e2; font-size: 12px; font-weight: 600; }
+  .steps li button:disabled { cursor: default; opacity: .55; }
+  .steps li button.done .num { background: var(--blue); color: white; }
+  .steps li button.current { background: white; color: var(--navy); font-weight: 600; box-shadow: 0 1px 4px rgba(19, 41, 75, .08); }
+  .steps li button.current .num { background: var(--navy); color: white; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--blue); transition: width .4s ease; }
+
+  /* ---- slides ---- */
+  main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 24px 120px; }
+  .step { display: none; }
+  .step.active { display: block; animation: slide-next .45s cubic-bezier(.2, .8, .2, 1); }
+  .step.active.back { animation-name: slide-back; }
+  @keyframes slide-next { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+  @keyframes slide-back { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .step.active { animation: none; } }
+
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 600; color: var(--blue-dark); margin: 0 0 8px; }
+  h1, h2 { font-weight: 600; letter-spacing: -.02em; color: var(--navy); }
+  h2.title { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+  h3 { font-size: 16px; color: var(--navy); margin: 0 0 10px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); margin-bottom: 18px; }
+  .q { margin-bottom: 26px; }
+  .q > .label { display: block; font-weight: 600; margin-bottom: 10px; color: var(--navy); }
+  .q > .hint { display: block; font-size: 14px; color: var(--muted); margin: -6px 0 10px; }
+
+  /* welcome */
+  .hero { min-height: 62vh; display: grid; align-content: center; justify-items: start; }
+  .hero h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.02; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero .lede { font-size: 20px; }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; width: 100%; margin-top: 40px; }
+  .how div { background: rgba(255, 255, 255, .7); border-radius: 18px; padding: 16px 18px; font-size: 14px; color: var(--muted); }
+  .how strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
+
+  /* pill choices (radio buttons styled as pills) */
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills label { position: relative; }
+  .pills input { position: absolute; opacity: 0; pointer-events: none; }
+  .pills span {
+    display: inline-block; padding: 10px 18px; border-radius: 999px; background: white; cursor: pointer;
+    border: 1.5px solid var(--line); font-weight: 500; transition: all .15s ease; user-select: none;
+  }
+  .pills span:hover { border-color: var(--blue); }
+  .pills input:checked + span { background: var(--navy); border-color: var(--navy); color: white; }
+  .pills input:focus-visible + span { outline: 3px solid rgba(75, 156, 211, .45); outline-offset: 2px; }
+
+  select {
+    width: 100%; max-width: 460px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 14px;
+    font: inherit; background: white; color: var(--ink);
+  }
+  select:focus { outline: 3px solid rgba(75, 156, 211, .35); border-color: var(--blue); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+  button.primary, button.ghost, button.secondary {
+    font: inherit; font-weight: 600; border-radius: 999px; padding: 12px 24px; cursor: pointer; border: 0;
+    transition: transform .1s ease, background .15s ease;
+  }
+  button.primary { background: var(--blue); color: white; box-shadow: 0 6px 16px rgba(75, 156, 211, .35); }
+  button.primary:hover { background: var(--blue-dark); }
+  button.primary:active, button.secondary:active { transform: scale(.98); }
+  button.secondary { background: var(--navy); color: white; }
+  button.ghost { background: transparent; color: var(--navy); }
+  button.ghost:hover { background: rgba(19, 41, 75, .06); }
+  button.big { font-size: 18px; padding: 16px 32px; }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 14px; }
+  .chip.program { background: #e3f0fa; color: var(--navy); font-weight: 600; }
+  .chip select { width: auto; padding: 2px 6px; font-size: 13px; border-radius: 8px; border-width: 1px; }
+  .chip button { background: transparent; border: 0; color: #44505f; padding: 0 8px; font-size: 18px; line-height: 1; cursor: pointer; border-radius: 999px; }
+  .chip button:hover { background: rgba(0, 0, 0, .07); }
+
+  /* completed-course checklists */
+  details.program { background: white; border-radius: 18px; padding: 14px 18px; margin: 12px 0; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
   details.program summary { cursor: pointer; font-weight: 600; color: var(--navy); }
-  .req-group { margin: 8px 0 4px; }
-  .req-group > strong { font-size: 13px; display: block; margin-bottom: 2px; }
-  .course-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 12px; }
-  .course-checks label { display: flex; gap: 6px; align-items: baseline; font-weight: 400; font-size: 13px; margin: 2px 0; }
-  .course-checks input, .days input { width: auto; }
-  .days { display: flex; gap: 14px; flex-wrap: wrap; }
-  .days label { display: flex; gap: 5px; align-items: center; font-weight: 400; margin: 4px 0; }
+  .req-group { margin: 14px 0 4px; }
+  .req-group > strong { font-size: 13px; display: block; margin-bottom: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .course-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px 14px; }
+  .course-checks label { display: flex; gap: 8px; align-items: baseline; font-size: 14px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+  .course-checks label:hover { background: var(--soft); }
+  .course-checks input { accent-color: var(--navy); }
+
+  /* summaries, requirements, plan */
+  .summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 16px; }
+  .pill { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: white; color: var(--navy); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .disclaimer { font-size: 14px; background: var(--warn-bg); border-radius: 14px; padding: 10px 14px; color: #5c4400; }
+  .warn { color: var(--warn); font-size: 14px; margin: 4px 0; }
+  .error { color: var(--bad); font-weight: 600; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .meter { height: 10px; border-radius: 999px; background: #eef1f5; overflow: hidden; margin: 8px 0 14px; }
+  .meter > div { height: 100%; background: linear-gradient(90deg, var(--blue), var(--navy)); border-radius: 999px; transition: width .6s ease; }
+  .reqs { display: grid; gap: 6px; }
+  .req { display: flex; gap: 10px; align-items: baseline; font-size: 14px; padding: 8px 12px; border-radius: 12px; background: var(--soft); }
+  .req .mark { font-weight: 700; flex: none; }
+  .req.done { background: var(--ok-bg); } .req.done .mark { color: var(--ok); }
+  .req.todo .mark { color: var(--bad); }
+  .req small { display: block; color: var(--muted); }
+  .req > div { flex: 1; }
+  .req .mini { flex: none; align-self: center; font: inherit; font-size: 12px; font-weight: 600; border: 1.5px solid var(--line); background: white; color: var(--navy); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .req .mini:hover { border-color: var(--navy); }
+
+  .semesters { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .sem { background: white; border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); }
+  .sem h3 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .sem h3 span:last-child { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .sem ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .sem li { padding: 8px 10px; border-radius: 12px; background: #eef6fc; font-size: 14px; border-left: 4px solid var(--blue); }
+  .sem li.placeholder { background: #faf6f2; border-left-color: #e0c9b8; color: #5b6675; }
+  .sem li small { display: block; color: var(--muted); font-size: 12px; }
+  .days { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* start: import or manual */
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .choice { background: white; border-radius: var(--radius); padding: 26px; border: 2px solid transparent; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); display: flex; flex-direction: column; gap: 10px; }
+  .choice.picked { border-color: var(--blue); }
+  .choice .icon { font-size: 30px; }
+  .choice h3 { font-size: 20px; margin: 0; }
+  .choice p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .file-btn { position: relative; align-self: flex-start; }
+  .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .found { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+  .found div { background: var(--soft); border-radius: 16px; padding: 12px 14px; }
+  .found strong { display: block; font-size: 22px; color: var(--navy); }
+  .found span { font-size: 13px; color: var(--muted); }
+  .from-tracker { font-size: 14px; background: #e3f0fa; color: var(--navy); border-radius: 14px; padding: 10px 14px; margin-bottom: 22px; }
+
+  /* gen-ed checklist */
+  .ge-group { margin-bottom: 22px; }
+  .ge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .ge { display: flex; gap: 10px; align-items: flex-start; background: white; border-radius: 16px; padding: 12px 14px; border: 1.5px solid var(--line); cursor: pointer; font-size: 14px; }
+  .ge:hover { border-color: var(--blue); }
+  .ge input { margin-top: 3px; accent-color: var(--navy); width: 17px; height: 17px; flex: none; }
+  .ge.on { border-color: var(--navy); background: #f2f6fb; }
+  .ge.auto { border-color: transparent; background: var(--ok-bg); cursor: default; }
+  .ge small { display: block; color: var(--muted); font-size: 12px; }
+  .ge.auto small { color: var(--ok); }
+
+  /* bottom nav */
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 28px; background: rgba(255, 255, 255, .85); backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+  }
+  .nav .count { font-size: 14px; color: var(--muted); }
+  .nav-msg { color: var(--bad); font-size: 14px; font-weight: 600; }
+
+  @media (max-width: 1180px) { .steps li button:not(.current) .txt { display: none; } }
+  @media (max-width: 760px) {
+    .steps li button .txt { display: none; }
+    .steps { gap: 0; justify-content: flex-end; }
+    .steps li button { padding: 4px 3px; }
+    .topbar { padding: 12px 16px; gap: 12px; }
+    main { padding: 20px 16px 120px; }
+    .nav { padding: 12px 16px; }
+  }
+  @media print {
+    .topbar, .nav, .no-print { display: none !important; }
+    body { background: white; }
+    .step { display: none !important; } #step-plan { display: block !important; animation: none; }
+    .sem { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>HeelPlan</h1>
-  <p>Plan your path to graduation at UNC. Courses and requirements are imported from the UNC catalog and unverified; not an official degree audit.</p>
+<header class="topbar">
+  <a class="brand" href="#welcome"><span class="logo">✓</span>HeelPlan</a>
+  <ol class="steps" id="steps"></ol>
+  <div class="bar" id="bar"></div>
 </header>
-<main>
-  <section class="card">
-    <h2>1. Tell us about you</h2>
-    <div class="row">
-      <div><label for="major-pick">Add a major</label><select id="major-pick"><option value="">Loading programs…</option></select></div>
-      <div><label for="minor-pick">Add a minor (optional)</label><select id="minor-pick"></select></div>
-    </div>
-    <div id="chosen-programs" class="chips"></div>
-    <p class="muted">Programs and courses come from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a>. Gen eds (IDEAs in Action) are included automatically.</p>
-    <div class="row">
-      <div>
-        <label for="year">Class year next semester</label>
-        <select id="year">
-          <option value="1">First-year</option><option value="2">Sophomore</option>
-          <option value="3">Junior</option><option value="4">Senior</option>
-          <option value="5">Fifth year</option>
-        </select>
-      </div>
-      <div><label for="term">First semester to plan</label><select id="term"></select></div>
-      <div><label for="ap">AP / transfer credits (not listed below)</label><select id="ap"></select></div>
-      <div><label for="max">Max credits per semester</label><select id="max"></select></div>
-    </div>
 
-    <h3>Courses you've already taken</h3>
-    <p class="muted">Tick what you've completed, then set your grade for each one below. Placed out of a course (e.g. into MATH 231)? Add it and choose <em>AP / transfer / placement</em>.</p>
-    <div id="taken-programs"></div>
-    <div class="row">
-      <div><label for="add-subject">Another course: subject</label><select id="add-subject"><option value="">Loading…</option></select></div>
-      <div><label for="add-course">Course</label><select id="add-course" disabled><option value="">Pick a subject first</option></select></div>
+<main>
+  <!-- 0. Welcome -->
+  <section class="step" id="step-welcome" data-name="welcome">
+    <div class="hero">
+      <p class="eyebrow">UNC-Chapel Hill course planner</p>
+      <h1>Your path to graduation,<br><em>one step at a time.</em></h1>
+      <p class="lede">Answer a few quick questions: no typing, just choices. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
+      <button class="primary big" id="start-btn" type="button">Let's start →</button>
+      <div class="how">
+        <div><strong>1 · Import or pick</strong>Drop in your Tar Heel Tracker PDF, or choose everything from menus.</div>
+        <div><strong>2 · Your programs</strong>Every UNC major and minor from the catalog.</div>
+        <div><strong>3 · Your progress</strong>Courses taken, gen eds done, and what's left.</div>
+        <div><strong>4 · Your plan</strong>Semester by semester, plus next term's schedule.</div>
+      </div>
+      <p class="muted" style="margin-top:28px">Courses and requirements are imported from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a> and unverified. This is not an official degree audit.</p>
     </div>
-    <div id="taken-list" class="chips"></div>
-    <button id="plan-btn">Build my plan</button>
   </section>
 
-  <section class="card" id="plan-card" hidden>
-    <h2>2. Your plan</h2>
+  <!-- 1. Start: import a Tar Heel Tracker or enter by hand -->
+  <section class="step" id="step-start" data-name="start" data-label="Start">
+    <p class="eyebrow">Step 1 · Get started</p>
+    <h2 class="title">How would you like to start?</h2>
+    <p class="lede">Your Tar Heel Tracker already knows your programs, courses, grades and gen eds. Import it to skip most questions, or fill everything in yourself. You can change anything afterwards.</p>
+    <div class="choices">
+      <div class="choice" id="choice-import">
+        <span class="icon">📄</span>
+        <h3>Import my Tar Heel Tracker</h3>
+        <p>In ConnectCarolina, open Tar Heel Tracker and save the PDF summary, then choose it here. The PDF is read inside your browser, and HeelPlan never stores it.</p>
+        <span class="file-btn"><button class="primary" type="button" tabindex="-1">Choose PDF…</button><input type="file" id="tracker-file" accept="application/pdf,.pdf" aria-label="Tar Heel Tracker PDF"></span>
+      </div>
+      <div class="choice" id="choice-manual">
+        <span class="icon">☑️</span>
+        <h3>Enter it myself</h3>
+        <p>Pick your year, programs, completed courses and gen eds from menus and checklists. No typing needed.</p>
+        <button class="secondary" type="button" id="manual-btn" style="align-self:flex-start">Enter it myself →</button>
+      </div>
+    </div>
+    <div id="import-result" style="margin-top:22px"></div>
+  </section>
+
+  <!-- 2. About you -->
+  <section class="step" id="step-about" data-name="about" data-label="About you">
+    <p class="eyebrow">Step 2 · About you</p>
+    <h2 class="title">First, tell us where you are.</h2>
+    <p class="lede">This sets where your plan starts and how heavy each semester can be.</p>
+    <p class="from-tracker" id="about-from-tracker" hidden></p>
+    <div class="q"><span class="label">What year will you be next semester?</span><div class="pills" id="year"></div></div>
+    <div class="q"><span class="label">Which semester should the plan start with?</span><div class="pills" id="term"></div></div>
+    <div class="q"><span class="label">How many credits per semester, at most?</span><span class="hint">15 is a typical full load; the plan never goes above this.</span><div class="pills" id="max"></div></div>
+    <div class="q" id="ap-q">
+      <label class="label" for="ap">AP, IB or transfer credits that aren't specific courses</label>
+      <span class="hint">Credit that maps to a specific course (like MATH 231)? Add that course on step 4 instead.</span>
+      <select id="ap"></select>
+    </div>
+  </section>
+
+  <!-- 2. Programs -->
+  <section class="step" id="step-programs" data-name="programs" data-label="Programs">
+    <p class="eyebrow">Step 3 · Your programs</p>
+    <h2 class="title">What are you studying?</h2>
+    <p class="lede">Pick your major, plus any second major or minor. Gen eds (IDEAs in Action) are added for you.</p>
+    <div class="grid2">
+      <div class="q"><label class="label" for="major-pick">Add a major</label><select id="major-pick"><option value="">Loading programs…</option></select></div>
+      <div class="q"><label class="label" for="minor-pick">Add a minor (optional)</label><select id="minor-pick"></select></div>
+    </div>
+    <span class="label" style="font-weight:600;color:var(--navy)">Your programs</span>
+    <div id="chosen-programs" class="chips"></div>
+  </section>
+
+  <!-- 3. Completed courses -->
+  <section class="step" id="step-taken" data-name="taken" data-label="Taken">
+    <p class="eyebrow">Step 4 · What you've done</p>
+    <h2 class="title">Which courses have you already taken?</h2>
+    <p class="lede">Tick everything you've completed (or are finishing this term). Then set your grade on each one below; some courses need a C or better to count.</p>
+    <div id="taken-programs"></div>
+    <div class="card">
+      <h3>Something not listed above?</h3>
+      <p class="muted" style="margin-top:-4px">Gen eds, electives, or a course you placed out of. For placement or AP credit, choose <em>AP / transfer / placement</em> as the grade.</p>
+      <div class="grid2">
+        <div><label class="muted" for="add-subject">Subject</label><select id="add-subject"><option value="">Loading…</option></select></div>
+        <div><label class="muted" for="add-course">Course</label><select id="add-course" disabled><option value="">Pick a subject first</option></select></div>
+      </div>
+    </div>
+    <h3>Your completed courses &amp; grades</h3>
+    <div id="taken-list" class="chips"></div>
+    <p class="muted" id="other-credit"></p>
+  </section>
+
+  <!-- 5. Gen eds -->
+  <section class="step" id="step-geneds" data-name="geneds" data-label="Gen eds">
+    <p class="eyebrow">Step 5 · IDEAs in Action</p>
+    <h2 class="title">Which gen eds have you finished?</h2>
+    <p class="lede">Green ones are already covered by courses you've told us about. Tick any others you've completed, for example through transfer credit, a study-abroad course, or an approved experience.</p>
+    <div id="geneds"><p class="muted">Loading the IDEAs curriculum…</p></div>
+  </section>
+
+  <!-- 4. What you still need -->
+  <section class="step" id="step-needs" data-name="needs" data-label="Still need">
+    <p class="eyebrow">Step 6 · What's left</p>
+    <h2 class="title">Here's what you still need.</h2>
+    <p class="lede" id="needs-lede">Checking your requirements…</p>
+    <p class="muted" style="margin-top:-18px">Finished something HeelPlan can't check, such as a rule written in words or an approved substitution? Press <strong>Mark done</strong> and the plan leaves it out.</p>
+    <div class="from-tracker" id="needs-review" hidden></div>
+    <div class="summary" id="needs-summary"></div>
+    <div id="progress"></div>
+  </section>
+
+  <!-- 5. The plan -->
+  <section class="step" id="step-plan" data-name="plan" data-label="Your plan">
+    <p class="eyebrow">Step 7 · Your plan</p>
+    <h2 class="title">Your semester-by-semester plan.</h2>
     <p class="disclaimer" id="disclaimer"></p>
     <div class="summary" id="summary"></div>
     <div id="warnings"></div>
     <div class="semesters" id="semesters"></div>
-    <h2 style="margin-top:18px">Requirement progress (before this plan)</h2>
-    <div id="progress" class="row"></div>
-    <h2 style="margin-top:18px">What if I delay a course?</h2>
-    <p class="muted">Push one course back a semester and see everything that slips with it.</p>
-    <div class="row">
-      <div><label for="delay-course">Course</label><select id="delay-course"></select></div>
+    <div class="card no-print" style="margin-top:24px">
+      <h3>What if I delay a course?</h3>
+      <p class="muted" style="margin-top:-4px">Push one course back a semester and see everything that slips with it.</p>
+      <div class="grid2" style="align-items:end">
+        <div><label class="muted" for="delay-course">Course</label><select id="delay-course"></select></div>
+        <div><button class="secondary" id="delay-btn" type="button">Show the impact</button></div>
+      </div>
+      <div id="delay-result" style="margin-top:12px"></div>
     </div>
-    <button id="delay-btn">Show the impact</button>
-    <div id="delay-result"></div>
+    <button class="ghost no-print" type="button" id="print-btn">Print or save as PDF</button>
   </section>
 
-  <section class="card">
-    <h2>3. Waitlist helper</h2>
-    <p class="muted">Pick a section to see its availability, how its waitlist has moved, and your options for getting in. <strong>Enrollment numbers are simulated.</strong></p>
-    <div class="row">
-      <div><label for="section">Section</label><select id="section"></select></div>
-      <div><label for="schedule">Your other sections (to check for time conflicts)</label><select id="schedule" multiple size="4"></select></div>
-    </div>
-    <button id="insight-btn">Check this section</button>
-    <div id="insight"></div>
-  </section>
-  <section class="card">
-    <h2>4. Schedule builder</h2>
-    <p class="muted">Pick the courses you want next term. HeelPlan finds every combination of sections with no time conflicts and ranks them by your preferences. <strong>Sections are simulated; only a few sample courses have sections so far.</strong></p>
-    <div class="row">
-      <div><label for="sched-term">Term</label><select id="sched-term"></select></div>
-      <div>
-        <label for="sched-start">No classes before</label>
-        <select id="sched-start">
-          <option value="">No preference</option><option value="08:00">8:00 AM</option>
-          <option value="09:00">9:00 AM</option><option value="10:00" selected>10:00 AM</option>
-          <option value="11:00">11:00 AM</option><option value="12:00">12:00 PM</option>
-        </select>
+  <!-- 6. Next semester -->
+  <section class="step" id="step-next" data-name="next" data-label="Next semester">
+    <p class="eyebrow">Step 8 · Next semester</p>
+    <h2 class="title">Now let's build your schedule.</h2>
+    <p class="lede">Pick courses and preferences; HeelPlan finds every conflict-free set of sections and ranks them. <strong>Sections and seat counts are simulated, and only a few sample courses have sections so far.</strong></p>
+    <div class="card">
+      <h3>Schedule builder</h3>
+      <div class="grid2">
+        <div class="q"><label class="label" for="sched-term">Term</label><select id="sched-term"></select></div>
+        <div class="q"><span class="label">No classes before</span><div class="pills" id="sched-start"></div></div>
       </div>
-      <div>
-        <label>Days to keep free</label>
-        <div class="days" id="sched-free">
-          <label><input type="checkbox" value="M">Mon</label><label><input type="checkbox" value="T">Tue</label>
-          <label><input type="checkbox" value="W">Wed</label><label><input type="checkbox" value="R">Thu</label>
-          <label><input type="checkbox" value="F" checked>Fri</label>
-        </div>
-      </div>
+      <div class="q"><span class="label">Days to keep free</span><div class="pills days" id="sched-free"></div></div>
+      <div class="q"><span class="label">Courses</span><span class="hint" id="sched-hint"></span><div class="course-checks" id="sched-courses"></div></div>
+      <button class="primary" id="sched-btn" type="button">Find schedules</button>
+      <div id="sched-result" style="margin-top:16px"></div>
     </div>
-    <label>Courses</label>
-    <div class="course-checks" id="sched-courses"></div>
-    <button id="sched-btn">Find schedules</button>
-    <div id="sched-result"></div>
+    <div class="card">
+      <h3>Waitlist helper</h3>
+      <p class="muted" style="margin-top:-4px">Pick a section to see its seats, how its waitlist has moved, and your options for getting in.</p>
+      <div class="grid2">
+        <div><label class="muted" for="section">Section</label><select id="section"></select></div>
+        <div><label class="muted" for="schedule">Your other sections (checked for time conflicts; Ctrl-click for several)</label><select id="schedule" multiple size="4"></select></div>
+      </div>
+      <button class="secondary" id="insight-btn" type="button" style="margin-top:14px">Check this section</button>
+      <div id="insight" style="margin-top:12px"></div>
+    </div>
   </section>
 </main>
+
+<nav class="nav" id="nav" hidden>
+  <button class="ghost" id="back-btn" type="button">← Back</button>
+  <span class="nav-msg" id="nav-msg"></span>
+  <span class="count" id="step-count"></span>
+  <button class="primary" id="next-btn" type="button">Next →</button>
+</nav>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -177,16 +399,39 @@ async function api(path, options) {
   }
   return body;
 }
+const postJson = (path, body) => api(path, {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+});
 
 const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"], ["C+", "C+"],
-  ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"]];
+  ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"], ["IP", "In progress"]];
 const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
-// completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded
-const state = { programs: [], chosen: [], completed: new Map(), open: new Set() };
+// completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
+// satisfied: requirements the student marked done ("<program id>:<requirement id>");
+// imported: what came out of a Tar Heel Tracker PDF, if one was imported.
+const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null };
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
 }
+// A row of radio buttons styled as pills: one tap instead of a dropdown.
+function pills(container, name, choices, selected, type = "radio") {
+  $(container).replaceChildren(...choices.map(([value, text]) => el("label", {},
+    el("input", { type, name, value, checked: Array.isArray(selected) ? selected.includes(value) : value === selected }),
+    el("span", { textContent: text }))));
+}
+// Select a pill by value, adding it first if it isn't offered (e.g. an imported term).
+function choosePill(container, name, value, text = value) {
+  let input = document.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+  if (!input) {
+    input = el("input", { type: "radio", name, value });
+    $(container).prepend(el("label", {}, input, el("span", { textContent: text })));
+  }
+  input.checked = true;
+}
+const picked = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value ?? "";
+const pickedAll = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
 function upcomingTerms(count) {
   const now = new Date();
   let season = now.getMonth() >= 7 ? "Spring" : "Fall";
@@ -199,13 +444,121 @@ function upcomingTerms(count) {
   return terms;
 }
 function fillStaticPickers() {
-  $("term").replaceChildren(...upcomingTerms(6).map((t, i) => option(t, t, i === 0)));
+  pills("year", "year", [["1", "First-year"], ["2", "Sophomore"], ["3", "Junior"], ["4", "Senior"], ["5", "Fifth year"]], "1");
+  const terms = upcomingTerms(4);
+  pills("term", "term", terms.map(t => [t, t]), terms[0]);
+  pills("max", "max", [12, 13, 14, 15, 16, 17, 18].map(n => [String(n), `${n} credits`]), "15");
   $("ap").replaceChildren(...Array.from({ length: 61 }, (_, n) => option(String(n), n === 0 ? "None" : `${n} credits`)));
-  $("max").replaceChildren(...[12, 13, 14, 15, 16, 17, 18].map(n => option(String(n), `${n} credits`, n === 15)));
+  pills("sched-start", "start", [["", "Any time"], ["08:00", "8 AM"], ["09:00", "9 AM"], ["10:00", "10 AM"], ["11:00", "11 AM"], ["12:00", "Noon"]], "10:00");
+  pills("sched-free", "free", [["M", "Mon"], ["T", "Tue"], ["W", "Wed"], ["R", "Thu"], ["F", "Fri"]], ["F"], "checkbox");
 }
 
+/* ------------------------------------------------------------------ steps */
+const STEPS = [...document.querySelectorAll(".step")].map(s => s.dataset.name);
+let current = -1;
+let reached = 0;  // furthest step (index into STEPS) unlocked so far
+
+// After a Tar Heel Tracker import these steps are already answered, so the walkthrough
+// jumps from Start to "Still need". They stay one click away for review.
+function skippedByImport() {
+  if (!state.imported) return new Set();
+  const skip = new Set(["about", "taken", "geneds"]);
+  if (state.chosen.length) skip.add("programs");  // no programs matched: still ask
+  return skip;
+}
+// The steps this student walks through, in order (welcome excluded).
+const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name));
+const reviewing = () => current > 0 && skippedByImport().has(STEPS[current]);
+
+function renderStepper() {
+  const steps = flow();
+  const here = STEPS[current];
+  $("steps").replaceChildren(...steps.map((name, i) => {
+    const index = STEPS.indexOf(name);
+    // While reviewing a pre-filled step, the student's place in the walkthrough is "Still need".
+    const done = index < (reviewing() ? STEPS.indexOf("needs") : current);
+    const button = el("button", {
+      type: "button", disabled: index > reached,
+      className: name === here ? "current" : done ? "done" : "",
+      onclick: () => { location.hash = name; },
+    }, el("span", { className: "num", textContent: done ? "✓" : String(i + 1) }),
+       el("span", { className: "txt", textContent: $(`step-${name}`).dataset.label }));
+    return el("li", {}, button);
+  }));
+  const position = reviewing() ? steps.indexOf("needs") : Math.max(0, steps.indexOf(here));
+  $("bar").style.width = current === 0 ? "0%" : `${((position + 1) / steps.length) * 100}%`;
+}
+
+function validate(index) {
+  if (STEPS[index] === "programs" && !state.chosen.length) return "Add at least one major or minor.";
+  return "";
+}
+
+async function show(index) {
+  const previous = current;
+  current = index;
+  reached = Math.max(reached, index);
+  for (const section of document.querySelectorAll(".step")) {
+    section.classList.remove("active", "back");
+  }
+  const name = STEPS[index];
+  const section = $(`step-${name}`);
+  section.classList.add("active");
+  if (index < previous) section.classList.add("back");
+  refreshChrome();
+  window.scrollTo({ top: 0 });
+  if (name === "about" || name === "taken" || name === "needs") renderFromTracker();
+  if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
+  if (name === "next") renderScheduleCourses();
+}
+
+// Step numbers, nav buttons and the stepper, which depend on the current flow.
+function refreshChrome() {
+  const name = STEPS[current];
+  const steps = flow();
+  const position = steps.indexOf(name) + 1;
+  const eyebrow = $(`step-${name}`).querySelector(".eyebrow");
+  if (current > 0) eyebrow.textContent = eyebrow.textContent.replace(/^(Step \d+|Review)/, position ? `Step ${position}` : "Review");
+  const following = steps[steps.indexOf(name) + 1];
+  $("nav").hidden = current === 0;
+  $("back-btn").style.visibility = position === 1 ? "hidden" : "visible";
+  $("next-btn").hidden = position === steps.length;
+  $("next-btn").textContent = reviewing() ? "Done ✓"
+    : following === "plan" ? "Build my plan →"
+    : name === "start" && state.imported ? "See what I still need →" : "Next →";
+  $("step-count").textContent = reviewing() ? "Reviewing imported details" : `Step ${position} of ${steps.length}`;
+  $("nav-msg").textContent = "";
+  renderStepper();
+}
+
+function route() {
+  const wanted = Math.max(0, STEPS.indexOf(location.hash.slice(1)));
+  if (wanted > reached) { location.hash = STEPS[current < 0 ? 0 : current]; return; }
+  if (wanted !== current) show(wanted);
+}
+function go(name) {
+  reached = Math.max(reached, STEPS.indexOf(name));
+  location.hash = name;
+}
+function next() {
+  const problem = validate(current);
+  if (problem) { $("nav-msg").textContent = problem; return; }
+  if (reviewing()) { go("needs"); return; }  // done reviewing: back to the walkthrough
+  const steps = flow();
+  go(steps[steps.indexOf(STEPS[current]) + 1]);
+}
+function back() {
+  const steps = flow();
+  const i = steps.indexOf(STEPS[current]);
+  // Reviewing a pre-filled step: Back walks the full order so every step is reachable.
+  location.hash = i > 0 ? steps[i - 1] : STEPS[Math.max(1, current - 1)];
+}
+
+/* --------------------------------------------------------------- programs */
 async function loadPrograms() {
-  state.programs = (await api("/programs")).filter(p => p.kind !== "gen_ed");
+  const all = await api("/programs");
+  state.programs = all.filter(p => p.kind !== "gen_ed");
+  state.genEd = all.find(p => p.kind === "gen_ed") ?? null;
   const fill = (select, kind, prompt) => select.replaceChildren(option("", prompt),
     ...state.programs.filter(p => p.kind === kind).map(p => option(p.id, p.name)));
   fill($("major-pick"), "major", "Choose a major…");
@@ -222,15 +575,16 @@ function addProgram(select) {
     state.open.add(select.value);
   }
   select.value = "";
+  $("nav-msg").textContent = "";
   renderPrograms();
 }
 function renderPrograms() {
   const byId = new Map(state.programs.map(p => [p.id, p]));
-  $("chosen-programs").replaceChildren(...state.chosen.map(id => el("span", { className: "chip" },
+  $("chosen-programs").replaceChildren(...(state.chosen.length ? state.chosen.map(id => el("span", { className: "chip program" },
     byId.get(id)?.name ?? id,
     el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => {
       state.chosen = state.chosen.filter(x => x !== id); renderPrograms();
-    } }))));
+    } }))) : [el("span", { className: "muted", textContent: "Nothing yet: choose a major above." })]));
   $("taken-programs").replaceChildren(...state.chosen.map(id => {
     const p = byId.get(id);
     const groups = p.requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
@@ -248,6 +602,8 @@ function renderPrograms() {
     return details;
   }));
 }
+
+/* ------------------------------------------------------- completed courses */
 function toggleCourse(course, on) {
   if (on) state.completed.set(course.course_id, { grade: "B", credits: course.credits, title: course.title });
   else state.completed.delete(course.course_id);
@@ -262,7 +618,7 @@ function renderCompleted() {
     return el("span", { className: "chip", title: info.title }, id, grade,
       el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => toggleCourse({ course_id: id }, false) }));
   });
-  $("taken-list").replaceChildren(...(chips.length ? chips : [el("span", { className: "muted", textContent: "No courses selected yet." })]));
+  $("taken-list").replaceChildren(...(chips.length ? chips : [el("span", { className: "muted", textContent: "None yet. Starting fresh is fine too!" })]));
 }
 async function loadSubjects() {
   const subjects = await api("/courses/subjects");
@@ -289,41 +645,98 @@ function completedCourses() {
   return [...state.completed.entries()].map(([course_id, info]) => ({ course_id, grade: info.grade }));
 }
 function creditsEarned() {
+  if (state.imported?.credits_earned != null) return state.imported.credits_earned;  // tracker total
   const ap = Number($("ap").value);
   if (!ap) return null;  // let the planner add up the listed courses itself
   return ap + [...state.completed.values()].reduce((sum, c) => sum + (c.grade === "F" ? 0 : c.credits || 0), 0);
 }
 
-async function buildPlan() {
-  const card = $("plan-card");
-  card.hidden = false;
-  $("semesters").replaceChildren(); $("progress").replaceChildren(); $("summary").replaceChildren();
+/* ------------------------------------------------------------------- plan */
+let lastPlan = null;
+let lastRequest = "";
+function planRequest() {
+  return {
+    programs: state.chosen,
+    class_year: Number(picked("year")),
+    next_term: picked("term"),
+    credits_earned: creditsEarned(),
+    max_credits_per_semester: Number(picked("max")),
+    completed_courses: completedCourses(),
+    satisfied_requirements: [...state.satisfied],
+  };
+}
+// Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
+async function ensurePlan() {
+  const body = planRequest();
+  const key = JSON.stringify(body);
+  if (lastPlan && key === lastRequest) return;
+  $("needs-lede").textContent = "Checking your requirements…";
+  $("progress").replaceChildren(); $("needs-summary").replaceChildren();
+  $("semesters").replaceChildren(); $("summary").replaceChildren();
   $("warnings").replaceChildren(el("p", { className: "muted", textContent: "Planning…" }));
   try {
-    if (!state.chosen.length) throw new Error("Add at least one major or minor first.");
-    const plan = await api("/plans/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        programs: state.chosen,
-        class_year: Number($("year").value),
-        next_term: $("term").value,
-        credits_earned: creditsEarned(),
-        max_credits_per_semester: Number($("max").value),
-        completed_courses: completedCourses(),
-      }),
-    });
+    const plan = await postJson("/plans/generate", body);
+    lastRequest = key;
+    renderGenEds(plan);
+    renderNeeds(plan);
     renderPlan(plan);
   } catch (err) {
-    $("warnings").replaceChildren(el("p", { className: "error", textContent: err.message }));
+    lastPlan = null;
+    for (const id of ["needs-lede", "warnings", "geneds"]) $(id).replaceChildren(el("span", { className: "error", textContent: err.message }));
   }
 }
 
-let lastPlan = null;
+function renderNeeds(plan) {
+  const done = plan.progress.reduce((n, p) => n + p.satisfied_count, 0);
+  const total = plan.progress.reduce((n, p) => n + p.total, 0);
+  $("needs-lede").textContent = total - done
+    ? `You've met ${done} of ${total} requirements. ${total - done} to go: the next step turns these into a plan.`
+    : "You've met every requirement HeelPlan tracks. The next step checks your remaining credits.";
+  $("needs-summary").replaceChildren(
+    el("span", { className: "pill", textContent: `${plan.credits_earned} of 120 credits earned` }),
+    el("span", { className: "pill", textContent: `Expected graduation: ${plan.expected_graduation}` }),
+  );
+  $("progress").replaceChildren(...plan.progress.map(p => {
+    const pct = p.total ? Math.round((p.satisfied_count / p.total) * 100) : 100;
+    const todo = p.requirements.filter(r => !r.satisfied);
+    const met = p.requirements.filter(r => r.satisfied);
+    const row = (r) => {
+      const notes = [];
+      if (!r.satisfied && r.missing_courses.length) notes.push(`Still needed: ${r.missing_courses.join(", ")}`);
+      else if (!r.satisfied && r.remaining_courses) notes.push(`${r.remaining_courses} more course${r.remaining_courses > 1 ? "s" : ""}`);
+      else if (!r.satisfied && r.remaining_credits) notes.push(`${r.remaining_credits} more credits`);
+      if (r.applied.length) notes.push(`Counted: ${r.applied.join(", ")}`);
+      if (r.self_reported) notes.push("You marked this as done");
+      // Anything HeelPlan can't check (or that you finished another way) can be marked done.
+      const key = `${p.program_id}:${r.id}`;
+      const toggle = !r.satisfied || r.self_reported
+        ? [el("button", { type: "button", className: "mini", textContent: r.self_reported ? "Undo" : "Mark done",
+            title: r.self_reported ? "Count this as not done yet" : "I've already completed this",
+            onclick: () => markDone(key, !r.self_reported) })]
+        : [];
+      return el("div", { className: "req " + (r.satisfied ? "done" : "todo"), title: r.description },
+        el("span", { className: "mark", textContent: r.satisfied ? "✓" : "○" }),
+        el("div", {}, r.name, ...notes.map(n => el("small", { textContent: n }))), ...toggle);
+    };
+    return el("div", { className: "card" },
+      el("h3", { textContent: `${p.name}: ${p.satisfied_count} of ${p.total} done` }),
+      el("div", { className: "meter" }, el("div", { style: `width:${pct}%` })),
+      el("div", { className: "reqs" }, ...todo.map(row), ...met.map(row)));
+  }));
+}
+
+async function markDone(key, done) {
+  if (done) state.satisfied.add(key); else state.satisfied.delete(key);
+  const y = window.scrollY;
+  await ensurePlan();
+  window.scrollTo({ top: y });
+}
+
+const shorten = (text, max = 90) => text.length > max ? text.slice(0, max - 1) + "…" : text;
 function renderPlan(plan) {
   lastPlan = plan;
   const planned = plan.semesters.flatMap(s => s.items.filter(i => i.course_id).map(i => i.course_id));
-  $("delay-course").replaceChildren(...planned.map(c => el("option", { value: c, textContent: c })));
+  $("delay-course").replaceChildren(...planned.map(c => option(c, c)));
   $("delay-result").replaceChildren();
   $("disclaimer").textContent = plan.disclaimer;
   $("summary").replaceChildren(
@@ -334,37 +747,27 @@ function renderPlan(plan) {
   );
   $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
   $("semesters").replaceChildren(...plan.semesters.map(s => {
-    const items = s.items.map(i => el("li", { className: i.kind, title: i.reasons.join("\n") },
-      `${i.label} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
+    const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
+      `${shorten(i.label)} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
       el("small", { textContent: i.reasons.join("; ") })));
     return el("div", { className: "sem" },
-      el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} cr` })),
+      el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
       el("ul", {}, ...items));
   }));
-  $("progress").replaceChildren(...plan.progress.map(p => el("div", {},
-    el("strong", { textContent: `${p.name}: ${p.satisfied_count}/${p.total}` }),
-    ...p.requirements.map(r => el("div", {
-      className: "req " + (r.satisfied ? "done" : "todo"),
-      textContent: r.name + (r.applied.length ? ` (${r.applied.join(", ")})` : ""),
-    })))));
 }
 
 async function showDelay() {
   const out = $("delay-result");
   if (!lastPlan) return;
   try {
-    const data = await api("/plans/delay", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        course_id: $("delay-course").value,
-        completed_courses: completedCourses(),
-        max_credits_per_semester: Number($("max").value),
-        semesters: lastPlan.semesters.map(s => ({
-          term: s.term,
-          courses: s.items.filter(i => i.course_id).map(i => i.course_id),
-        })),
-      }),
+    const data = await postJson("/plans/delay", {
+      course_id: $("delay-course").value,
+      completed_courses: completedCourses(),
+      max_credits_per_semester: Number(picked("max")),
+      semesters: lastPlan.semesters.map(s => ({
+        term: s.term,
+        courses: s.items.filter(i => i.course_id).map(i => i.course_id),
+      })),
     });
     const nodes = [el("div", { className: "summary" },
       el("span", { className: "pill " + (data.graduation_delayed ? "bad" : "ok"),
@@ -376,6 +779,148 @@ async function showDelay() {
     out.replaceChildren(el("p", { className: "error", textContent: err.message }));
   }
 }
+
+/* ---------------------------------------------------------- tracker import */
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+
+// Pull the text out of a Tar Heel Tracker PDF, one visual line per line. The report's
+// body is two columns, so each page is read left column then right column; the header
+// (above the "official record" notice) is read full width because it straddles both.
+async function trackerText(file) {
+  const pdfjs = await import(PDFJS + "pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const toLines = (items) => {
+    const lines = [];
+    for (const item of [...items].sort((a, b) => b.y - a.y || a.x - b.x)) {
+      const line = lines.at(-1);
+      if (line && Math.abs(line.y - item.y) <= 2.5) line.items.push(item);
+      else lines.push({ y: item.y, items: [item] });
+    }
+    return lines.map(l => l.items.sort((a, b) => a.x - b.x).map(i => i.s).join(" "));
+  };
+  const text = [];
+  for (let n = 1; n <= doc.numPages; n++) {
+    const page = await doc.getPage(n);
+    const middle = page.getViewport({ scale: 1 }).width / 2;
+    const items = (await page.getTextContent()).items.filter(i => i.str.trim())
+      .map(i => ({ s: i.str, x: i.transform[4], y: i.transform[5] }));
+    const cut = items.find(i => i.s.startsWith("The Tar Heel Tracker is the official record"))?.y ?? Infinity;
+    const body = items.filter(i => i.y < cut);
+    text.push(...toLines(items.filter(i => i.y >= cut)),
+      ...toLines(body.filter(i => i.x < middle)), ...toLines(body.filter(i => i.x >= middle)));
+  }
+  return text.join("\n");
+}
+
+async function importTracker(file) {
+  const out = $("import-result");
+  $("choice-import").classList.add("picked");
+  out.replaceChildren(el("p", { className: "muted", textContent: `Reading ${file.name}…` }));
+  try {
+    const text = await trackerText(file);
+    const data = await postJson("/tracker/import", { text });
+    if (!data.completed_courses.length && !data.programs.length) throw new Error(data.notes[0] || "Nothing found in that PDF.");
+    applyImport(data);
+    renderImportSummary(data);
+  } catch (err) {
+    $("choice-import").classList.remove("picked");
+    out.replaceChildren(el("p", { className: "error", textContent: `Couldn't read that PDF: ${err.message}` }),
+      el("p", { className: "muted", textContent: "You can still enter everything yourself." }));
+  }
+}
+
+function applyImport(data) {
+  state.imported = data;
+  if (data.programs.length) {
+    state.chosen = [...data.programs];
+    for (const id of data.programs) state.open.add(id);
+  }
+  state.completed = new Map(data.completed_courses.map(c => [c.course_id, { grade: c.grade, credits: c.credits, title: c.title }]));
+  state.satisfied = new Set(data.satisfied_requirements);
+  const YEARS = ["First-year", "Sophomore", "Junior", "Senior", "Fifth year"];
+  if (data.class_year) choosePill("year", "year", String(data.class_year), YEARS[data.class_year - 1]);
+  if (data.next_term) choosePill("term", "term", data.next_term);
+  renderPrograms();
+  renderCompleted();
+}
+
+function renderImportSummary(data) {
+  const byId = new Map(state.programs.map(p => [p.id, p.name]));
+  const stat = (value, label) => el("div", {}, el("strong", { textContent: String(value) }), el("span", { textContent: label }));
+  $("import-result").replaceChildren(el("div", { className: "card" },
+    el("h3", { textContent: "Here's what we found ✓" }),
+    el("div", { className: "found" },
+      stat(data.credits_earned ?? "?", "credits, including in progress"),
+      stat(data.completed_courses.length, `courses (${data.in_progress.length} in progress)`),
+      stat(data.satisfied_requirements.length, "gen-ed requirements done"),
+      stat(data.next_term ?? "?", "first semester to plan")),
+    el("p", {}, el("strong", { textContent: "Programs: " }),
+      data.programs.map(id => byId.get(id) ?? id).join(" · ") || "none matched; you’ll pick them on the next screen"),
+    ...data.notes.map(n => el("p", { className: "warn", textContent: "⚠ " + n })),
+    el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
+    el("button", { type: "button", className: "primary", textContent: "See what I still need →", onclick: next })));
+  refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
+}
+
+function renderFromTracker() {
+  const data = state.imported;
+  const skipped = skippedByImport();
+  $("needs-review").hidden = !skipped.size;
+  $("needs-review").replaceChildren(...(skipped.size ? [
+    "Pre-filled from your Tar Heel Tracker. Review or change: ",
+    ...[...skipped].sort((a, b) => STEPS.indexOf(a) - STEPS.indexOf(b)).flatMap((name, i) => [
+      i ? " · " : "",
+      el("a", { href: `#${name}`, textContent: $(`step-${name}`).dataset.label })]),
+    ` (credit load is ${picked("max")} per semester)`,
+  ] : []));
+  $("about-from-tracker").hidden = !data;
+  $("ap-q").hidden = data?.credits_earned != null;
+  if (data) {
+    $("about-from-tracker").textContent = `Pre-filled from your Tar Heel Tracker: ${data.credits_earned ?? "?"} credits so far (AP, transfer and in-progress included). Adjust anything that's off.`;
+  }
+  $("other-credit").textContent = data?.other_credit.length
+    ? `Also on your Tracker (counted in your credit total, not matched to a catalog course): ${data.other_credit.join(", ")}.`
+    : "";
+}
+
+/* ---------------------------------------------------------------- gen eds */
+// One card per IDEAs requirement. Green = already met by a course; otherwise a checkbox
+// the student can tick to say it's done (sent to the planner as satisfied_requirements).
+function renderGenEds(plan) {
+  const genEd = state.genEd;
+  if (!genEd) { $("geneds").replaceChildren(el("p", { className: "muted", textContent: "Gen-ed data isn't available." })); return; }
+  const progress = new Map((plan?.progress.find(p => p.program_id === genEd.id)?.requirements ?? []).map(r => [r.id, r]));
+  const groups = new Map();
+  for (const req of genEd.requirements) {
+    const [group, ...rest] = req.name.split(": ");  // "Focus Capacity: Ways of Knowing"
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push({ req, name: rest.join(": ") || req.name });
+  }
+  const title = (g) => g === "Focus Capacity" ? "Focus Capacities" : g === "Additional" ? "Additional graduation requirement" : g;
+  $("geneds").replaceChildren(...[...groups].map(([group, items]) => el("div", { className: "ge-group" },
+    el("h3", { textContent: title(group) }),
+    el("div", { className: "ge-grid" }, ...items.map(({ req, name }) => {
+      const key = `${genEd.id}:${req.id}`;
+      const p = progress.get(req.id);
+      if (p?.satisfied && !p.self_reported) {
+        return el("label", { className: "ge auto" }, el("input", { type: "checkbox", checked: true, disabled: true }),
+          el("div", {}, name, el("small", { textContent: `Covered by ${p.applied.join(", ")}` })));
+      }
+      const box = el("input", { type: "checkbox", checked: state.satisfied.has(key), value: key });
+      const card = el("label", { className: "ge" + (box.checked ? " on" : "") }, box,
+        el("div", {}, name, el("small", { textContent: req.description })));
+      box.addEventListener("change", () => {
+        if (box.checked) state.satisfied.add(key); else state.satisfied.delete(key);
+        card.classList.toggle("on", box.checked);
+      });
+      return card;
+    })))));
+}
+
+/* ---------------------------------------------------------- next semester */
+let sectionRows = [];
+const SCHED_DEFAULTS = ["COMP 210", "COMP 211", "MATH 232"];
 async function loadSections() {
   const rows = await api("/enrollment/sections");
   sectionRows = rows;
@@ -388,10 +933,49 @@ async function loadSections() {
     const status = r.snapshot ? r.snapshot.status.replace("_", " ") : "no data";
     return [s.section_id, `${s.course_id}-${s.section_number} · ${times} · ${status}`];
   });
-  $("section").replaceChildren(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
-  $("schedule").replaceChildren(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
+  $("section").replaceChildren(...options.map(([v, t]) => option(v, t)));
+  $("schedule").replaceChildren(...options.map(([v, t]) => option(v, t)));
 }
-
+// Pre-tick the courses your plan puts first, when they have sections this term.
+function renderScheduleCourses() {
+  const term = $("sched-term").value;
+  const ids = [...new Set(sectionRows.filter(r => r.section.term === term).map(r => r.section.course_id))].sort();
+  const firstTerm = lastPlan?.semesters[0]?.items.map(i => i.course_id).filter(Boolean) ?? [];
+  const fromPlan = firstTerm.filter(id => ids.includes(id));
+  const defaults = new Set(fromPlan.length ? fromPlan : SCHED_DEFAULTS);
+  $("sched-hint").textContent = fromPlan.length
+    ? `Pre-ticked from your plan's first semester: ${fromPlan.join(", ")}.`
+    : "Only sample courses have sections so far; a few are pre-ticked to try.";
+  $("sched-courses").replaceChildren(...ids.map(id => el("label", {},
+    el("input", { type: "checkbox", value: id, checked: defaults.has(id) }), id)));
+}
+async function buildSchedules() {
+  const out = $("sched-result");
+  if (!document.querySelector("#sched-courses input:checked")) {
+    out.replaceChildren(el("p", { className: "error", textContent: "Tick at least one course." }));
+    return;
+  }
+  out.replaceChildren(el("p", { className: "muted", textContent: "Searching…" }));
+  try {
+    const data = await postJson("/schedules/generate", {
+      term: $("sched-term").value,
+      courses: [...document.querySelectorAll("#sched-courses input:checked")].map(i => i.value),
+      preferences: { earliest_start: picked("start") || null, free_days: pickedAll("free").join("") },
+    });
+    const nodes = [el("p", { className: "muted", textContent:
+      `${data.combinations_found} conflict-free combination(s)${data.truncated ? " (search stopped early)" : ""}. Lower penalty is better.` })];
+    for (const c of data.missing_courses) nodes.push(el("p", { className: "warn", textContent: `⚠ ${c} has no sections this term.` }));
+    if (!data.schedules.length) nodes.push(el("p", { className: "error", textContent: "No combination fits without a time conflict." }));
+    nodes.push(el("div", { className: "semesters" }, ...data.schedules.map((sch, n) => el("div", { className: "sem" },
+      el("h3", {}, el("span", { textContent: `Option ${n + 1}` }), el("span", { textContent: `penalty ${sch.penalty}` })),
+      el("ul", {}, ...sch.sections.map(s => el("li", { textContent:
+        `${s.course_id}-${s.section_number} · ${s.meetings.map(m => `${m.days} ${m.start}-${m.end}`).join(", ")}` }))),
+      ...sch.notes.map(note => el("p", { className: "warn", textContent: note }))))));
+    out.replaceChildren(...nodes);
+  } catch (err) {
+    out.replaceChildren(el("p", { className: "error", textContent: err.message }));
+  }
+}
 async function showInsight() {
   const out = $("insight");
   out.replaceChildren(el("p", { className: "muted", textContent: "Loading…" }));
@@ -419,63 +1003,36 @@ async function showInsight() {
   }
 }
 
+/* ------------------------------------------------------------------ wiring */
 fillStaticPickers();
 renderCompleted();
+$("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "start"; });
+$("manual-btn").addEventListener("click", () => {
+  // Switching to manual keeps anything already imported, but walks every step.
+  state.imported = null;
+  $("import-result").replaceChildren();
+  $("choice-import").classList.remove("picked");
+  go("about");
+});
+$("tracker-file").addEventListener("change", e => { if (e.target.files[0]) importTracker(e.target.files[0]); e.target.value = ""; });
+$("next-btn").addEventListener("click", next);
+$("back-btn").addEventListener("click", back);
 $("major-pick").addEventListener("change", e => addProgram(e.target));
 $("minor-pick").addEventListener("change", e => addProgram(e.target));
 $("add-subject").addEventListener("change", () => pickSubject().catch(err => alert(err.message)));
 $("add-course").addEventListener("change", pickCourse);
 $("sched-term").addEventListener("change", renderScheduleCourses);
-loadSubjects().catch(e => $("add-subject").replaceChildren(option("", e.message)));
-$("plan-btn").addEventListener("click", buildPlan);
-$("insight-btn").addEventListener("click", showInsight);
 $("delay-btn").addEventListener("click", showDelay);
+$("sched-btn").addEventListener("click", buildSchedules);
+$("insight-btn").addEventListener("click", showInsight);
+$("print-btn").addEventListener("click", () => window.print());
+window.addEventListener("hashchange", route);
+loadSubjects().catch(e => $("add-subject").replaceChildren(option("", e.message)));
 loadPrograms().catch(e => $("chosen-programs").replaceChildren(el("p", { className: "error", textContent: e.message })));
 loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "error", textContent: e.message })));
-
-let sectionRows = [];
-const SCHED_DEFAULTS = new Set(["COMP 210", "COMP 211", "MATH 232"]);
-function renderScheduleCourses() {
-  const term = $("sched-term").value;
-  const ids = [...new Set(sectionRows.filter(r => r.section.term === term).map(r => r.section.course_id))].sort();
-  $("sched-courses").replaceChildren(...ids.map(id => el("label", {},
-    el("input", { type: "checkbox", value: id, checked: SCHED_DEFAULTS.has(id) }), id)));
-}
-async function buildSchedules() {
-  const out = $("sched-result");
-  if (!document.querySelector("#sched-courses input:checked")) {
-    out.replaceChildren(el("p", { className: "error", textContent: "Tick at least one course." }));
-    return;
-  }
-  out.replaceChildren(el("p", { className: "muted", textContent: "Searching…" }));
-  try {
-    const data = await api("/schedules/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        term: $("sched-term").value,
-        courses: [...document.querySelectorAll("#sched-courses input:checked")].map(i => i.value),
-        preferences: {
-          earliest_start: $("sched-start").value || null,
-          free_days: [...document.querySelectorAll("#sched-free input:checked")].map(i => i.value).join(""),
-        },
-      }),
-    });
-    const nodes = [el("p", { className: "muted", textContent:
-      `${data.combinations_found} conflict-free combination(s)${data.truncated ? " (search stopped early)" : ""}. Lower penalty is better.` })];
-    for (const c of data.missing_courses) nodes.push(el("p", { className: "warn", textContent: `⚠ ${c} has no sections this term.` }));
-    if (!data.schedules.length) nodes.push(el("p", { className: "error", textContent: "No combination fits without a time conflict." }));
-    nodes.push(el("div", { className: "semesters" }, ...data.schedules.map((sch, n) => el("div", { className: "sem" },
-      el("h3", {}, el("span", { textContent: `Option ${n + 1}` }), el("span", { textContent: `penalty ${sch.penalty}` })),
-      el("ul", {}, ...sch.sections.map(s => el("li", { textContent:
-        `${s.course_id}-${s.section_number} · ${s.meetings.map(m => `${m.days} ${m.start}-${m.end}`).join(", ")}` }))),
-      ...sch.notes.map(note => el("p", { className: "warn", textContent: note }))))));
-    out.replaceChildren(...nodes);
-  } catch (err) {
-    out.replaceChildren(el("p", { className: "error", textContent: err.message }));
-  }
-}
-$("sched-btn").addEventListener("click", buildSchedules);
+// Answers live in memory only, so a reload always starts at the welcome slide.
+if (location.hash && location.hash !== "#welcome") history.replaceState(null, "", location.pathname + location.search);
+show(0);
 </script>
 </body>
 </html>

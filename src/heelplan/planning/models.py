@@ -49,6 +49,8 @@ class StudentProfile:
     credits_earned: int | None = None
     max_credits_per_semester: int = 15
     extra_semesters_allowed: int = 2
+    # Requirements the student says are already met, as "<program id>:<requirement id>"
+    satisfied_requirements: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         if not self.program_ids:

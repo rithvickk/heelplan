@@ -18,6 +18,7 @@ and zero users don't need distributed-systems problems
 │ catalog/   enrollment/    common.py                          │  no frameworks, no I/O
 ├──────────────────────────────────────────────────────────────┤
 │ ingest/  (JSON + UNC catalog parser → PostgreSQL in Phase 2) │  data in/out
+│ ingest/tar_heel_tracker  (degree-audit text → profile, 0007) │
 │ enrollment/sources  (simulated today → authorized API later) │  external integrations
 └──────────────────────────────────────────────────────────────┘
 ```

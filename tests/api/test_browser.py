@@ -73,3 +73,53 @@ def test_browser_enrollment_endpoints(browser: BrowserApp) -> None:
     assert status == 200
     assert json.loads(text)["actions"]
     assert browser.handle("GET", "/enrollment/sections/NOPE/insight")[0] == 404
+
+
+TRACKER_TEXT = (
+    "Computer Science (BS) Second Major 2026 Fall\n"
+    "∆ Satisfied: Aesthetic and Interpretive Analysis\n"
+    "COMP 110 INTRO PROGRAMMING 3.00 2026 Fall A\n"
+    "COMP 210 ANALYSIS OF DATA 3.00 2027 Spr\n"
+)
+
+
+def test_tracker_import_matches(client: TestClient, browser: BrowserApp) -> None:
+    body = {"text": TRACKER_TEXT}
+    api = client.post("/tracker/import", json=body)
+    status, text = browser.handle("POST", "/tracker/import", json.dumps(body))
+    assert api.status_code == status == 200
+    assert api.json() == json.loads(text)
+    data = api.json()
+    assert data["programs"] == ["COMPUTER-SCIENCE-MAJOR-BS"]
+    assert data["satisfied_requirements"] == ["UNC-GENED-IDEAS-2025:fc-aesth"]
+    assert data["next_term"] == "Fall 2027"
+
+
+def test_plan_honours_self_reported_requirements(client: TestClient) -> None:
+    key = "UNC-GENED-IDEAS-2025:fc-aesth"
+    plan = client.post("/plans/generate", json={**PLAN, "satisfied_requirements": [key]}).json()
+    gen_ed = next(p for p in plan["progress"] if p["program_id"] == "UNC-GENED-IDEAS-2025")
+    aesth = next(r for r in gen_ed["requirements"] if r["id"] == "fc-aesth")
+    assert aesth["satisfied"] and aesth["self_reported"]
+    labels = [i["label"] for s in plan["semesters"] for i in s["items"]]
+    assert not any("FC-AESTH" in label for label in labels)
+
+
+def test_in_progress_grade_is_accepted(client: TestClient) -> None:
+    completed = [{"course_id": "COMP 110", "grade": "IP"}]
+    response = client.post("/plans/generate", json={**PLAN, "completed_courses": completed})
+    assert response.status_code == 200
+
+
+def test_electives_prefer_the_programs_home_department(client: TestClient) -> None:
+    # CS B.A. electives are a list of 40 that also allows a few PHYS/LING/INLS courses.
+    body = {**PLAN, "programs": ["COMPUTER-SCIENCE-MAJOR-BA"]}
+    plan = client.post("/plans/generate", json=body).json()
+    electives = [
+        i["course_id"]
+        for s in plan["semesters"]
+        for i in s["items"]
+        if i["course_id"] and any("elective" in r for r in i["reasons"])
+    ]
+    assert electives
+    assert all(c.startswith("COMP") for c in electives), electives

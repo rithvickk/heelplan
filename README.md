@@ -5,9 +5,10 @@
 ![mypy strict](https://img.shields.io/badge/types-mypy%20strict-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**A course-planning assistant for UNC Chapel Hill students.** Pick your majors and minors
-from every program in the [UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/),
-tick the courses you've taken, and choose your grades: no typing needed. HeelPlan builds a semester-by-semester plan to
+**A course-planning assistant for UNC Chapel Hill students.** Import your Tar Heel Tracker
+PDF, or pick your majors and minors from every program in the
+[UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/), tick the courses and
+IDEAs gen eds you've finished, and choose your grades: no typing needed. HeelPlan builds a semester-by-semester plan to
 graduation, shows what slips if you delay a course, finds every conflict-free weekly
 schedule for next term, and helps you get into full classes.
 
@@ -18,7 +19,26 @@ The demo runs HeelPlan's real Python code in your browser with
 everything happens locally and nothing you enter leaves your device
 ([why it works this way](docs/adr/0005-in-browser-demo-with-pyodide.md)).
 
-![Choosing a major, completed courses, and grades from menus](docs/images/form.png)
+![Welcome slide of the step-by-step planner](docs/images/welcome.png)
+
+The planner is an eight-step walkthrough, one question per screen: **import your Tar Heel
+Tracker or start fresh → about you → programs → courses taken → gen eds → what you still
+need → your plan → next semester's schedule**. Import a Tracker and it's four: the
+pre-filled steps are skipped, one click away if you want to review them.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/start.png" alt="Step 1: import a Tar Heel Tracker PDF or enter everything by hand"></td>
+<td width="50%"><img src="docs/images/about.png" alt="Step 2: year, start term and course load as tap-to-choose pills"></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/taken.png" alt="Step 4: tick completed courses grouped by requirement"></td>
+<td width="50%"><img src="docs/images/geneds.png" alt="Step 5: IDEAs in Action checklist; green ones are already covered by courses"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/needs.png" alt="Step 6: every requirement still to complete, with the courses left and a Mark done button"></td>
+</tr>
+</table>
 
 > **Not an official degree audit.** Courses and degree requirements are **imported
 > automatically from the public UNC catalog and unverified**; section times and
@@ -35,7 +55,9 @@ everything happens locally and nothing you enter leaves your device
 | 🎟️ | **Waitlist helper**: seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
 | ✅ | **Plan validator** for plans you build yourself | AND/OR prerequisite trees with minimum grades |
 | 📚 | **Every UNC program and course**: 198 majors, minors and concentrations, ~7,100 courses | Polite importer parses catalog.unc.edu into JSON ([ADR 0006](docs/adr/0006-import-unc-catalog.md)) |
-| ☑️ | **Pick, don't type**: program dropdowns, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs` |
+| 📄 | **Import your Tar Heel Tracker**: programs, courses, grades, in-progress courses, gen eds and credits from the PDF | pdf.js extracts the text in the browser (the PDF is never uploaded); a pure-Python parser maps it onto the catalog ([ADR 0007](docs/adr/0007-tar-heel-tracker-import.md)) |
+| 🎓 | **Full IDEAs in Action gen eds**: first-year foundations, focus capacities, reflection and integration, FAD | Catalog gen-ed codes, a checklist for anything finished another way, and "Mark done" for rules HeelPlan can't check |
+| ☑️ | **Pick, don't type**: a step-by-step walkthrough with tap-to-choose pills, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)
 

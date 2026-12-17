@@ -146,7 +146,10 @@ class DegreePlanner:
             )
 
         # 1. Evaluate
-        progress = tuple(evaluate_program(p, passed, self._catalog) for p in programs)
+        progress = tuple(
+            evaluate_program(p, passed, self._catalog, profile.satisfied_requirements)
+            for p in programs
+        )
 
         # 2. Select
         selection = _Selection()
@@ -258,6 +261,7 @@ class DegreePlanner:
     ) -> None:
         program = program_progress.program
         used = {c for rp in program_progress.requirements for c in rp.applied}
+        home = _home_subject(program)
         placeholders = (
             selection.gen_ed_placeholders
             if program.kind is ProgramKind.GEN_ED
@@ -292,7 +296,7 @@ class DegreePlanner:
             already_planned = [
                 course
                 for course_id in selection.reasons
-                if course_id not in used
+                if (req.overlaps or course_id not in used)
                 and (course := self._catalog.get(course_id)) is not None
                 and req.matcher.matches(course)
             ]
@@ -311,6 +315,7 @@ class DegreePlanner:
                     ),
                     key=lambda c: (
                         _unlikely_suggestion(c),
+                        c.subject != home,
                         # From an explicit list, prefer the introductory option; for open
                         # rules ("any COMP 420+"), prefer the fewest extra prerequisites.
                         0 if req.matcher.is_rule_based else c.level,
@@ -334,10 +339,12 @@ class DegreePlanner:
                     if req.kind is RequirementKind.CHOOSE
                     else math.ceil(need_credits / PLACEHOLDER_CREDITS)
                 )
+                description = req.matcher.describe()
+                label = req.name if description in req.name else f"{req.name}: {description}"
                 for _ in range(slots):
                     placeholders.append(
                         PlannedItem(
-                            label=f"{req.name}: {req.matcher.describe()}",
+                            label=label,
                             credits=PLACEHOLDER_CREDITS,
                             kind=ItemKind.PLACEHOLDER,
                             reasons=(reason,),
@@ -565,6 +572,19 @@ _UNLIKELY_TITLE = re.compile(
     r"special topics|tutorial|study abroad|first-year seminar",
     re.I,
 )
+
+
+def _home_subject(program: Program) -> str | None:
+    """The program's home department (COMP for CS), from the courses it requires outright.
+
+    Elective lists often mix in approved courses from other departments (the CS B.A.
+    list has more INLS than COMP courses), so suggestions prefer the home department.
+    """
+    required = [r for r in program.requirements if r.kind is RequirementKind.ALL] or list(
+        program.requirements
+    )
+    subjects = Counter(c.split()[0] for r in required for c in r.matcher.courses)
+    return subjects.most_common(1)[0][0] if subjects else None
 
 
 def _unlikely_suggestion(course: Course) -> bool:

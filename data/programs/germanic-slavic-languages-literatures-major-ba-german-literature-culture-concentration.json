@@ -35,7 +35,9 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "One “Histories” course: GERM 401-492 (taught in English)"
+    "subject": "GERM",
+    "min_level": 401,
+    "max_level": 492
    },
    "id": "r3"
   },
@@ -44,7 +46,9 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "One “Theories” course: GERM 550-589 (taught in English)"
+    "subject": "GERM",
+    "min_level": 550,
+    "max_level": 589
    },
    "id": "r4"
   },

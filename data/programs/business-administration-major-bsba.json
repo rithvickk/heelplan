@@ -47,9 +47,10 @@
   {
    "name": "Business Electives: 19.5 credit hours of business electives",
    "kind": "credits",
-   "credits": 19,
+   "credits": 19.5,
    "match": {
-    "text": "19.5 credit hours of business electives"
+    "subject": "BUSI",
+    "min_level": 300
    },
    "id": "r4"
   },
@@ -58,7 +59,9 @@
    "kind": "credits",
    "credits": 15,
    "match": {
-    "text": "Students must complete at least 15 hours in coursework taken outside the Kenan–Flagler Business School. General Education courses (IDEAs in Action) are specifically excluded from counting toward these"
+    "not_subjects": [
+     "BUSI"
+    ]
    },
    "id": "r5"
   }

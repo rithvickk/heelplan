@@ -47,7 +47,19 @@
    "kind": "credits",
    "credits": 14,
    "match": {
-    "text": "Four biology electives (each of three or more credits) numbered above 200 (not including BIOL 213 , BIOL 222 , BIOL 253 , BIOL 291 , BIOL 292 , BIOL 293 , BIOL 294 , BIOL 295 , BIOL 296 , BIOL 353, a "
+    "subject": "BIOL",
+    "min_level": 201,
+    "exclude": [
+     "BIOL 213",
+     "BIOL 222",
+     "BIOL 253",
+     "BIOL 291",
+     "BIOL 292",
+     "BIOL 293",
+     "BIOL 294",
+     "BIOL 295",
+     "BIOL 296"
+    ]
    },
    "id": "r4"
   },

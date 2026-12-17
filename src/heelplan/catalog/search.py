@@ -38,7 +38,7 @@ def filter_by_gen_ed(courses: Iterable[Course], attribute: str) -> list[Course]:
 
 
 def filter_by_credits(
-    courses: Iterable[Course], min_credits: int | None = None, max_credits: int | None = None
+    courses: Iterable[Course], min_credits: float | None = None, max_credits: float | None = None
 ) -> list[Course]:
     if min_credits is not None and max_credits is not None and min_credits > max_credits:
         raise ValueError("min_credits cannot exceed max_credits")
@@ -67,8 +67,8 @@ def search_courses(
     query: str | None = None,
     subject: str | None = None,
     gen_ed: str | None = None,
-    min_credits: int | None = None,
-    max_credits: int | None = None,
+    min_credits: float | None = None,
+    max_credits: float | None = None,
     min_level: int | None = None,
     max_level: int | None = None,
 ) -> list[Course]:

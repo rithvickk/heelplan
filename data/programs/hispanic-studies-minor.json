@@ -26,7 +26,15 @@
    "kind": "credits",
    "credits": 12,
    "match": {
-    "text": "Four courses numbered above SPAN 330 , excluding SPAN 401 , SPAN 402 , SPAN 404 , SPAN 405 , and SPAN 601"
+    "subject": "SPAN",
+    "min_level": 331,
+    "exclude": [
+     "SPAN 401",
+     "SPAN 402",
+     "SPAN 404",
+     "SPAN 405",
+     "SPAN 601"
+    ]
    },
    "id": "r2"
   }

@@ -50,7 +50,8 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "Select three EMES specialization courses numbered 300 and higher"
+    "subject": "EMES",
+    "min_level": 300
    },
    "id": "r4"
   },

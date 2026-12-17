@@ -28,7 +28,8 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "Nine (9) additional credits must be earned in EXSS courses (at least one course, 3 hours, must be at the 200 level or above)."
+    "subject": "EXSS",
+    "min_level": 200
    },
    "id": "r2"
   },

@@ -24,7 +24,7 @@ class Course:
     subject: str
     number: str
     title: str
-    credits: int
+    credits: float  # UNC has half credits: most business courses are 1.5
     description: str = ""
     gen_eds: frozenset[str] = frozenset()
     prerequisites: PrereqExpr | None = None

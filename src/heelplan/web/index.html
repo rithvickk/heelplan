@@ -264,6 +264,7 @@
     <div class="q"><span class="label">What year will you be next semester?</span><div class="pills" id="year"></div></div>
     <div class="q"><span class="label">Which semester should the plan start with?</span><div class="pills" id="term"></div></div>
     <div class="q"><span class="label">How many credits per semester, at most?</span><span class="hint">15 is a typical full load; the plan never goes above this.</span><div class="pills" id="max"></div></div>
+    <div class="q"><span class="label">When do you want to graduate?</span><span class="hint">Pick an earlier term to finish early; the plan adds courses per semester (up to your limit) to make it.</span><div class="pills" id="grad"></div></div>
     <div class="q" id="ap-q">
       <label class="label" for="ap">AP, IB or transfer credits that aren't specific courses</label>
       <span class="hint">Credit that maps to a specific course (like MATH 231)? Add that course on step 4 instead.</span>
@@ -409,7 +410,8 @@ const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
 // completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
 // satisfied: requirements the student marked done ("<program id>:<requirement id>");
 // imported: what came out of a Tar Heel Tracker PDF, if one was imported.
-const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null };
+const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null,
+  target: null };  // target: chosen graduation term, or null for "on schedule"
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
@@ -443,11 +445,40 @@ function upcomingTerms(count) {
   }
   return terms;
 }
+// "Fall 2027" moved n fall/spring terms later (or earlier, for negative n).
+function shiftTerm(term, n) {
+  let [season, year] = term.split(" ");
+  year = Number(year);
+  for (let i = 0; i < Math.abs(n); i++) {
+    if (n > 0) { if (season === "Fall") { season = "Spring"; year += 1; } else season = "Fall"; }
+    else if (season === "Spring") { season = "Fall"; year -= 1; } else season = "Spring";
+  }
+  return `${season} ${year}`;
+}
+// Index (from the first planned term) of a four-year graduation; mirrors the planner.
+function onScheduleIndex() {
+  const year = Number(picked("year")) || 1;
+  return Math.max(1, (4 - year) * 2 + (picked("term").startsWith("Fall") ? 2 : 1)) - 1;
+}
+// Graduation-term pills: the on-schedule term, three earlier and two later.
+function renderGrad(container) {
+  const start = picked("term");
+  if (!start || !$(container)) return;
+  const usual = onScheduleIndex();
+  const terms = [];
+  for (let i = Math.max(0, usual - 3); i <= usual + 2; i++) terms.push(shiftTerm(start, i));
+  const onSchedule = shiftTerm(start, usual);
+  if (!terms.includes(state.target)) state.target = null;
+  pills(container, `grad-${container}`, terms.map(t => [t, t === onSchedule ? `${t} · on schedule` : t]), state.target ?? onSchedule);
+  $(container).onchange = (e) => { state.target = e.target.value === onSchedule ? null : e.target.value; };
+}
 function fillStaticPickers() {
   pills("year", "year", [["1", "First-year"], ["2", "Sophomore"], ["3", "Junior"], ["4", "Senior"], ["5", "Fifth year"]], "1");
   const terms = upcomingTerms(4);
   pills("term", "term", terms.map(t => [t, t]), terms[0]);
   pills("max", "max", [12, 13, 14, 15, 16, 17, 18].map(n => [String(n), `${n} credits`]), "15");
+  renderGrad("grad");
+  for (const id of ["year", "term"]) $(id).addEventListener("change", () => renderGrad("grad"));
   $("ap").replaceChildren(...Array.from({ length: 61 }, (_, n) => option(String(n), n === 0 ? "None" : `${n} credits`)));
   pills("sched-start", "start", [["", "Any time"], ["08:00", "8 AM"], ["09:00", "9 AM"], ["10:00", "10 AM"], ["11:00", "11 AM"], ["12:00", "Noon"]], "10:00");
   pills("sched-free", "free", [["M", "Mon"], ["T", "Tue"], ["W", "Wed"], ["R", "Thu"], ["F", "Fri"]], ["F"], "checkbox");
@@ -508,6 +539,7 @@ async function show(index) {
   refreshChrome();
   window.scrollTo({ top: 0 });
   if (name === "about" || name === "taken" || name === "needs") renderFromTracker();
+  if (name === "about") renderGrad("grad");  // the import card may have changed the goal
   if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
   if (name === "next") renderScheduleCourses();
 }
@@ -663,6 +695,7 @@ function planRequest() {
     max_credits_per_semester: Number(picked("max")),
     completed_courses: completedCourses(),
     satisfied_requirements: [...state.satisfied],
+    target_graduation: state.target,
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -694,7 +727,7 @@ function renderNeeds(plan) {
     : "You've met every requirement HeelPlan tracks. The next step checks your remaining credits.";
   $("needs-summary").replaceChildren(
     el("span", { className: "pill", textContent: `${plan.credits_earned} of 120 credits earned` }),
-    el("span", { className: "pill", textContent: `Expected graduation: ${plan.expected_graduation}` }),
+    el("span", { className: "pill", textContent: `Graduation goal: ${plan.expected_graduation}` }),
   );
   $("progress").replaceChildren(...plan.progress.map(p => {
     const pct = p.total ? Math.round((p.satisfied_count / p.total) * 100) : 100;
@@ -743,12 +776,17 @@ function renderPlan(plan) {
     el("span", { className: "pill " + (plan.on_track ? "ok" : "bad"), textContent: plan.on_track ? "On track" : "Needs attention" }),
     el("span", { className: "pill", textContent: `Earned: ${plan.credits_earned} cr` }),
     el("span", { className: "pill", textContent: `Projected: ${plan.projected_total_credits} / 120 cr` }),
-    el("span", { className: "pill", textContent: `Graduates: ${plan.projected_graduation ?? "now!"} (expected ${plan.expected_graduation})` }),
+    el("span", { className: "pill", textContent: `Graduates: ${plan.projected_graduation ?? "now!"} (goal ${plan.expected_graduation})` }),
   );
-  $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
+  const fix = plan.suggested_max_credits
+    ? [el("button", { type: "button", className: "primary", id: "load-fix",
+        textContent: `Use ${plan.suggested_max_credits} credits per semester`,
+        onclick: () => { choosePill("max", "max", String(plan.suggested_max_credits)); ensurePlan(); } })]
+    : [];
+  $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })), ...fix);
   $("semesters").replaceChildren(...plan.semesters.map(s => {
     const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
-      `${shorten(i.label)} · ${i.credits} cr${i.flexible ? " (swappable)" : ""}`,
+      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}${i.flexible && i.credits ? " (swappable)" : ""}`,
       el("small", { textContent: i.reasons.join("; ") })));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
@@ -843,6 +881,7 @@ function applyImport(data) {
   if (data.next_term) choosePill("term", "term", data.next_term);
   renderPrograms();
   renderCompleted();
+  renderGrad("grad");
 }
 
 function renderImportSummary(data) {
@@ -858,8 +897,11 @@ function renderImportSummary(data) {
     el("p", {}, el("strong", { textContent: "Programs: " }),
       data.programs.map(id => byId.get(id) ?? id).join(" · ") || "none matched; you’ll pick them on the next screen"),
     ...data.notes.map(n => el("p", { className: "warn", textContent: "⚠ " + n })),
+    el("div", { className: "q" }, el("span", { className: "label", textContent: "When do you want to graduate?" }),
+      el("div", { className: "pills", id: "grad-import" })),
     el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
     el("button", { type: "button", className: "primary", textContent: "See what I still need →", onclick: next })));
+  renderGrad("grad-import");
   refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
 }
 
@@ -872,7 +914,7 @@ function renderFromTracker() {
     ...[...skipped].sort((a, b) => STEPS.indexOf(a) - STEPS.indexOf(b)).flatMap((name, i) => [
       i ? " · " : "",
       el("a", { href: `#${name}`, textContent: $(`step-${name}`).dataset.label })]),
-    ` (credit load is ${picked("max")} per semester)`,
+    ` (credit load is ${picked("max")} per semester; goal: graduate ${state.target ?? "on schedule"})`,
   ] : []));
   $("about-from-tracker").hidden = !data;
   $("ap-q").hidden = data?.credits_earned != null;

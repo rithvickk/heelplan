@@ -34,7 +34,7 @@ class CourseOut(BaseModel):
     subject: str
     number: str
     title: str
-    credits: int
+    credits: float
     description: str
     gen_eds: list[str]
     prerequisites: str | None
@@ -102,7 +102,7 @@ class SectionOut(BaseModel):
 class CourseRefOut(BaseModel):
     course_id: str
     title: str
-    credits: int
+    credits: float
 
 
 class RequirementOut(BaseModel):
@@ -111,7 +111,7 @@ class RequirementOut(BaseModel):
     kind: str
     description: str
     count: int
-    credits: int
+    credits: float
     notes: str
     courses: list[CourseRefOut] = Field(description="Explicitly listed courses, for pickers")
 
@@ -182,7 +182,7 @@ class StudentProfileIn(BaseModel):
     class_year: int = Field(ge=1, le=6, description="1 = first-year ... 4 = senior")
     next_term: str = Field(examples=["Fall 2027"], description="First semester to plan")
     completed_courses: list[CompletedCourseIn] = Field(default_factory=list, max_length=200)
-    credits_earned: int | None = Field(
+    credits_earned: float | None = Field(
         None, ge=0, le=300, description="Total credits incl. AP/transfer"
     )
     max_credits_per_semester: int = Field(15, ge=3, le=24)
@@ -191,6 +191,11 @@ class StudentProfileIn(BaseModel):
         max_length=200,
         examples=[["UNC-GENED-IDEAS-2025:fc-aesth"]],
         description="Requirements already met, as '<program id>:<requirement id>'",
+    )
+    target_graduation: str | None = Field(
+        None,
+        examples=["Spring 2030"],
+        description="Desired graduation term; default is a standard four-year timeline",
     )
 
     def to_domain(self) -> StudentProfile:
@@ -202,12 +207,15 @@ class StudentProfileIn(BaseModel):
             credits_earned=self.credits_earned,
             max_credits_per_semester=self.max_credits_per_semester,
             satisfied_requirements=frozenset(self.satisfied_requirements),
+            target_graduation=Term.parse(self.target_graduation)
+            if self.target_graduation
+            else None,
         )
 
 
 class PlannedItemOut(BaseModel):
     label: str
-    credits: int
+    credits: float
     kind: str
     course_id: str | None
     reasons: list[str]
@@ -216,7 +224,7 @@ class PlannedItemOut(BaseModel):
 
 class SemesterOut(BaseModel):
     term: str
-    credits: int
+    credits: float
     items: list[PlannedItemOut]
 
 
@@ -228,7 +236,7 @@ class RequirementProgressOut(BaseModel):
     applied: list[str]
     missing_courses: list[str]
     remaining_courses: int
-    remaining_credits: int
+    remaining_credits: float
     self_reported: bool = False
 
 
@@ -245,13 +253,14 @@ class ProgramProgressOut(BaseModel):
 class PlanOut(BaseModel):
     disclaimer: str
     on_track: bool
-    credits_earned: int
-    projected_total_credits: int
+    credits_earned: float
+    projected_total_credits: float
     expected_graduation: str
     projected_graduation: str | None
     semesters: list[SemesterOut]
     progress: list[ProgramProgressOut]
     warnings: list[str]
+    suggested_max_credits: int | None = None
 
     @classmethod
     def from_domain(cls, plan: Plan) -> PlanOut:
@@ -308,6 +317,7 @@ class PlanOut(BaseModel):
                 for pp in plan.progress
             ],
             warnings=list(plan.warnings),
+            suggested_max_credits=plan.suggested_max_credits,
         )
 
 
@@ -604,7 +614,7 @@ class TrackerTextIn(BaseModel):
 class ImportedCourseOut(BaseModel):
     course_id: str
     grade: str
-    credits: int
+    credits: float
     title: str
 
 
@@ -612,7 +622,7 @@ class TrackerImportOut(BaseModel):
     programs: list[str]
     completed_courses: list[ImportedCourseOut]
     satisfied_requirements: list[str]
-    credits_earned: int | None
+    credits_earned: float | None
     next_term: str | None
     class_year: int | None
     in_progress: list[str]

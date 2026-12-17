@@ -1,15 +1,27 @@
+from dataclasses import replace
+
 import pytest
 
 from heelplan.catalog.catalog import Catalog
+from heelplan.catalog.models import Course
 from heelplan.common import Season, Term
 from heelplan.planning.models import CompletedCourse, ItemKind, Plan, StudentProfile
 from heelplan.planning.planner import (
     GRADUATION_CREDITS,
     DegreePlanner,
     UnknownProgramError,
+    semesters_between,
     semesters_until_graduation,
 )
-from heelplan.requirements.models import Program
+from heelplan.prerequisites.expressions import CourseReq
+from heelplan.requirements.models import (
+    CourseMatcher,
+    Program,
+    ProgramKind,
+    Requirement,
+    RequirementKind,
+)
+from tests.conftest import make_course
 
 FALL_2027 = Term(Season.FALL, 2027)
 
@@ -197,3 +209,77 @@ def test_front_loading_falls_back_when_it_would_crowd_out_courses(
     monkeypatch.setattr("heelplan.planning.planner.FRONT_LOAD_LEVELS", (0,))
     assert _labels(improved) == _labels(planner.generate(profile))
     assert any(i.course_id == "COMP 211" for s in improved.semesters for i in s.items)
+
+
+# ------------------------------------------------------------- graduation target & choices
+
+
+def test_target_graduation_sets_the_goal(planner: DegreePlanner) -> None:
+    plan = planner.generate(
+        StudentProfile(("MINI",), 1, FALL_2027, target_graduation=Term(Season.FALL, 2031))
+    )
+    assert plan.expected_graduation == Term(Season.FALL, 2031)
+    assert semesters_between(FALL_2027, Term(Season.SPRING, 2028)) == 2
+
+
+def test_late_plan_suggests_the_lightest_load_that_fits(planner: DegreePlanner) -> None:
+    # 7 semesters to reach 120 credits: 15 a semester is too few, 18 is enough.
+    profile = StudentProfile(("MINI",), 1, FALL_2027, target_graduation=Term(Season.SPRING, 2031))
+    early = replace(profile, target_graduation=Term(Season.FALL, 2030))
+    plan = planner.generate(early)
+    assert not plan.on_track
+    assert plan.suggested_max_credits == 18
+    assert any("18 credits per semester" in w for w in plan.warnings)
+    assert planner.generate(profile).suggested_max_credits is None
+
+
+@pytest.mark.parametrize(
+    "target", [Term(Season.SPRING, 2027), Term(Season.SUMMER, 2029)], ids=["past", "summer"]
+)
+def test_bad_graduation_targets_rejected(target: Term) -> None:
+    with pytest.raises(ValueError):
+        StudentProfile(("MINI",), 1, FALL_2027, target_graduation=target)
+
+
+def _one_program_planner(courses: list[Course], *requirements: Requirement) -> DegreePlanner:
+    program = Program("P", "P", ProgramKind.MAJOR, "2025-2026", requirements)
+    return DegreePlanner(Catalog(courses, []), {"P": program})
+
+
+def _planned(plan: Plan) -> set[str]:
+    return {i.course_id for s in plan.semesters for i in s.items if i.course_id}
+
+
+def test_credit_electives_prefer_full_size_courses() -> None:
+    courses = [
+        make_course("BUSI 301", 0),
+        make_course("BUSI 302", 1),
+        make_course("BUSI 303", 3),
+        make_course("BUSI 304", 3),
+    ]
+    electives = Requirement(
+        "el", "Electives", RequirementKind.CREDITS, CourseMatcher(subject="BUSI"), credits=6
+    )
+    plan = _one_program_planner(courses, electives).generate(StudentProfile(("P",), 4, FALL_2027))
+    assert _planned(plan) == {"BUSI 303", "BUSI 304"}
+
+
+def test_prerequisites_already_planned_cost_nothing() -> None:
+    courses = [
+        make_course("MATH 101"),
+        make_course("PHYS 101"),
+        make_course("COMP 400", prereq=CourseReq("PHYS 101")),
+        make_course("COMP 401", prereq=CourseReq("MATH 101")),
+    ]
+    required = Requirement(
+        "core", "Core", RequirementKind.ALL, CourseMatcher(courses=frozenset({"MATH 101"}))
+    )
+    elective = Requirement(
+        "el", "Elective", RequirementKind.CHOOSE, CourseMatcher(subject="COMP"), count=1
+    )
+    plan = _one_program_planner(courses, required, elective).generate(
+        StudentProfile(("P",), 3, FALL_2027)
+    )
+    # COMP 401 only needs MATH 101, which is in the plan anyway; COMP 400 would add PHYS 101.
+    assert "COMP 401" in _planned(plan)
+    assert "PHYS 101" not in _planned(plan)

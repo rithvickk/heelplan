@@ -35,7 +35,9 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "Select three additional PLAN courses numbered 100 through 699."
+    "subject": "PLAN",
+    "min_level": 100,
+    "max_level": 699
    },
    "id": "r3"
   }

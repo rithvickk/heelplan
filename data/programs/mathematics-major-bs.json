@@ -56,7 +56,12 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "At least three additional MATH courses numbered above 520, excluding MATH 528L and MATH 529L"
+    "subject": "MATH",
+    "min_level": 521,
+    "exclude": [
+     "MATH 528L",
+     "MATH 529L"
+    ]
    },
    "id": "r4"
   },
@@ -97,15 +102,6 @@
     "text": "At least three additional courses in the Division of Natural Sciences and Mathematics"
    },
    "id": "r8"
-  },
-  {
-   "name": "Additional Requirements: Remaining General Education requirements and enough free electives to accumulate 120 academic hours",
-   "kind": "credits",
-   "credits": 61,
-   "match": {
-    "text": "Remaining General Education requirements and enough free electives to accumulate 120 academic hours"
-   },
-   "id": "r9"
   }
  ]
 }

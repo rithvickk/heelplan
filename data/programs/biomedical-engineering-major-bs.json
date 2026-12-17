@@ -124,15 +124,6 @@
     "PHYS 119"
    ],
    "id": "r10"
-  },
-  {
-   "name": "Additional Requirements: Remaining General Education courses and electives to reach 124 hours",
-   "kind": "credits",
-   "credits": 28,
-   "match": {
-    "text": "Remaining General Education courses and electives to reach 124 hours"
-   },
-   "id": "r11"
   }
  ]
 }

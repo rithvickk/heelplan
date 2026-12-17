@@ -28,7 +28,7 @@ class RequirementProgress:
     applied: tuple[str, ...]
     missing_courses: tuple[str, ...]  # only meaningful for ALL requirements
     remaining_count: int  # courses still needed (ALL / CHOOSE)
-    remaining_credits: int  # credits still needed (CREDITS)
+    remaining_credits: float  # credits still needed (CREDITS)
     self_reported: bool = False  # the student said it's done; no course was checked
 
     @property
@@ -102,7 +102,8 @@ def _evaluate_requirement(
         return RequirementProgress(requirement, applied, (), remaining, 0)
 
     # CREDITS
-    earned, chosen = 0, []
+    earned: float = 0
+    chosen = []
     for course in candidates:
         if earned >= requirement.credits:
             break

@@ -16,7 +16,8 @@
    "kind": "credits",
    "credits": 6,
    "match": {
-    "text": "At least two Korean language courses beyond KOR 204 ."
+    "subject": "KOR",
+    "min_level": 205
    },
    "id": "r1"
   },

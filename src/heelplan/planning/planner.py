@@ -31,7 +31,7 @@ import math
 import re
 from collections import Counter
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course
@@ -43,11 +43,12 @@ from heelplan.planning.models import (
     PlannedItem,
     PlannedSemester,
     StudentProfile,
+    format_credits,
 )
 from heelplan.prerequisites.expressions import courses_to_satisfy, describe, is_satisfied, unmet
 from heelplan.prerequisites.graph import CycleError, DependencyGraph
 from heelplan.requirements.evaluator import ProgramProgress, evaluate_program
-from heelplan.requirements.models import Program, ProgramKind, RequirementKind
+from heelplan.requirements.models import Program, ProgramKind, Requirement, RequirementKind
 
 GRADUATION_CREDITS = 120
 PLACEHOLDER_CREDITS = 3
@@ -58,10 +59,21 @@ _ASSUMED_GRADE = Grade.A
 _PROGRAM_ORDER = {ProgramKind.MAJOR: 0, ProgramKind.MINOR: 1, ProgramKind.GEN_ED: 2}
 # Gen-ed slots reserved per semester, most aggressive first. 0 = the plain greedy plan.
 FRONT_LOAD_LEVELS = (2, 1, 0)
+# Highest per-semester load HeelPlan will suggest when a plan runs late (UNC's usual cap)
+MAX_SUGGESTED_CREDITS = 18
 
 
 class UnknownProgramError(KeyError):
     pass
+
+
+def semesters_between(first: Term, last: Term) -> int:
+    """Fall/spring semesters from ``first`` to ``last``, both included."""
+    count, term = 1, first
+    while term < last:
+        term = term.next_regular()
+        count += 1
+    return count
 
 
 def semesters_until_graduation(class_year: int, next_term: Term) -> int:
@@ -131,10 +143,35 @@ class DegreePlanner:
         self._programs = dict(programs)
         self._default_gen_ed_id = default_gen_ed_id
         self._graph = DependencyGraph.from_courses(catalog.courses())
+        self._slot_credits: dict[Requirement, float] = {}
 
     # ------------------------------------------------------------------ public API
 
     def generate(self, profile: StudentProfile) -> Plan:
+        plan = self._generate(profile)
+        late = plan.projected_graduation is not None and (
+            plan.projected_graduation > plan.expected_graduation
+        )
+        if not late:
+            return plan
+        # Would a heavier load finish on time? Suggest the lightest one that does.
+        for credits in range(profile.max_credits_per_semester + 1, MAX_SUGGESTED_CREDITS + 1):
+            heavier = self._generate(replace(profile, max_credits_per_semester=credits))
+            if heavier.on_track:
+                tip = (
+                    f"Taking up to {credits} credits per semester would let you graduate "
+                    f"by {plan.expected_graduation}."
+                )
+                return replace(plan, warnings=(*plan.warnings, tip), suggested_max_credits=credits)
+        tip = (
+            f"Even {max(MAX_SUGGESTED_CREDITS, profile.max_credits_per_semester)} credits "
+            f"per semester can't finish by "
+            f"{plan.expected_graduation}. Pick a later graduation term, or plan summer courses "
+            "with your advisor."
+        )
+        return replace(plan, warnings=(*plan.warnings, tip))
+
+    def _generate(self, profile: StudentProfile) -> Plan:
         warnings: list[str] = []
         programs = self._resolve_programs(profile.program_ids)
         grades = best_grades(profile.completed)
@@ -160,7 +197,10 @@ class DegreePlanner:
         self._add_prerequisites(selection, grades, passed, warnings)
 
         # 4 + 5. Schedule and fill, trying to front-load gen eds (see module docstring)
-        expected = semesters_until_graduation(profile.class_year, profile.next_term)
+        if profile.target_graduation is not None:
+            expected = semesters_between(profile.next_term, profile.target_graduation)
+        else:
+            expected = semesters_until_graduation(profile.class_year, profile.next_term)
         limit = expected + profile.extra_semesters_allowed
         earned = self._credits_earned(profile, passed, warnings)
         attempts = [
@@ -184,9 +224,8 @@ class DegreePlanner:
         )
         if projected_graduation is not None and projected_graduation > expected_graduation:
             warnings.append(
-                f"This plan finishes in {projected_graduation}, after your expected "
-                f"graduation in {expected_graduation}. Consider summer courses or a "
-                "higher credit limit."
+                f"This plan finishes in {projected_graduation}, after your graduation "
+                f"goal of {expected_graduation}."
             )
 
         return Plan(
@@ -207,7 +246,7 @@ class DegreePlanner:
         profile: StudentProfile,
         selection: _Selection,
         grades: Mapping[str, Grade],
-        earned: int,
+        earned: float,
         expected: int,
         limit: int,
         gen_eds_per_semester: int,
@@ -303,12 +342,15 @@ class DegreePlanner:
             # ... then suggest catalog courses, cheapest first. For attribute rules
             # (gen eds) we don't presume to pick a course for the student.
             suggestions = []
-            if req.matcher.attribute is None:
+            # Prerequisites already in the plan cost nothing extra.
+            have = passed | set(selection.reasons)
+            if req.matcher.attribute is None and not req.matcher.not_subjects:
                 suggestions = sorted(
                     (
                         c
                         for c in self._catalog.courses()
                         if req.matcher.matches(c)
+                        and c.credits > 0
                         and c.course_id not in passed
                         and c.course_id not in used
                         and c.course_id not in selection.reasons
@@ -316,10 +358,13 @@ class DegreePlanner:
                     key=lambda c: (
                         _unlikely_suggestion(c),
                         c.subject != home,
+                        # "19.5 credit hours of electives": full-size courses, not a pile
+                        # of 1-credit workshops.
+                        -c.credits if req.kind is RequirementKind.CREDITS else 0,
                         # From an explicit list, prefer the introductory option; for open
                         # rules ("any COMP 420+"), prefer the fewest extra prerequisites.
                         0 if req.matcher.is_rule_based else c.level,
-                        self._cost(c.course_id, passed),
+                        self._cost(c.course_id, have),
                         c.level,
                         c.course_id,
                     ),
@@ -341,16 +386,31 @@ class DegreePlanner:
                 )
                 description = req.matcher.describe()
                 label = req.name if description in req.name else f"{req.name}: {description}"
+                if req.overlaps:
+                    # Meant to be met by a course you take anyway (a research-intensive
+                    # major course, say), so it's a reminder, not an extra course.
+                    label += " (choose a course that also counts toward something else)"
                 for _ in range(slots):
                     placeholders.append(
                         PlannedItem(
                             label=label,
-                            credits=PLACEHOLDER_CREDITS,
+                            credits=self._placeholder_credits(req),
                             kind=ItemKind.PLACEHOLDER,
                             reasons=(reason,),
                             flexible=True,
                         )
                     )
+
+    def _placeholder_credits(self, req: Requirement) -> float:
+        """Credits to hold for an unnamed course: 0 for a requirement that double-counts,
+        otherwise what matching courses usually carry (1 for Lifetime Fitness), at most 3."""
+        if req.overlaps:
+            return 0
+        if req not in self._slot_credits:
+            sizes = Counter(c.credits for c in self._catalog.courses() if req.matcher.matches(c))
+            typical = sizes.most_common(1)[0][0] if sizes else PLACEHOLDER_CREDITS
+            self._slot_credits[req] = min(PLACEHOLDER_CREDITS, typical) or PLACEHOLDER_CREDITS
+        return self._slot_credits[req]
 
     def _add_prerequisites(
         self,
@@ -496,7 +556,7 @@ class DegreePlanner:
 
     def _credits_earned(
         self, profile: StudentProfile, passed: set[str], warnings: list[str]
-    ) -> int:
+    ) -> float:
         from_courses = sum(
             course.credits for cid in passed if (course := self._catalog.get(cid)) is not None
         )
@@ -504,8 +564,8 @@ class DegreePlanner:
             return from_courses
         if profile.credits_earned < from_courses:
             warnings.append(
-                f"You reported {profile.credits_earned} credits, but your listed courses add "
-                f"up to {from_courses}; using {from_courses}."
+                f"You reported {format_credits(profile.credits_earned)} credits, but your "
+                f"listed courses add up to {format_credits(from_courses)}; using that."
             )
             return from_courses
         return profile.credits_earned
@@ -538,7 +598,7 @@ class DegreePlanner:
     def _add_free_electives(
         self,
         semesters: list[PlannedSemester],
-        earned: int,
+        earned: float,
         profile: StudentProfile,
         limit: int,
         warnings: list[str],
@@ -556,7 +616,7 @@ class DegreePlanner:
             item = PlannedItem(
                 label="Free elective"
                 if credits == PLACEHOLDER_CREDITS
-                else f"Free elective ({credits} cr)",
+                else f"Free elective ({format_credits(credits)} cr)",
                 credits=credits,
                 kind=ItemKind.PLACEHOLDER,
                 reasons=(f"Reach {GRADUATION_CREDITS} total credits to graduate",),
@@ -604,7 +664,7 @@ def best_grades(completed: Iterable[CompletedCourse]) -> dict[str, Grade]:
     return best
 
 
-def _still_needed(kind: RequirementKind, need_count: int, need_credits: int) -> bool:
+def _still_needed(kind: RequirementKind, need_count: int, need_credits: float) -> bool:
     return need_count > 0 if kind is RequirementKind.CHOOSE else need_credits > 0
 
 

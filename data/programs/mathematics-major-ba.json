@@ -35,7 +35,8 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "At least three more MATH courses numbered above 500."
+    "subject": "MATH",
+    "min_level": 501
    },
    "id": "r3"
   },

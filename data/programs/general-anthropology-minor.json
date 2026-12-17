@@ -1,0 +1,23 @@
+{
+ "id": "GENERAL-ANTHROPOLOGY-MINOR",
+ "name": "Anthropology (General) Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/general-anthropology-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Five three-hour anthropology (ANTH) courses taken in the department.",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five three-hour anthropology (ANTH) courses taken in the department."
+   },
+   "id": "r1"
+  }
+ ]
+}

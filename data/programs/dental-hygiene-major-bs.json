@@ -1,0 +1,80 @@
+{
+ "id": "DENTAL-HYGIENE-MAJOR-BS",
+ "name": "Dental Hygiene Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/dental-hygiene-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Requirements: one of ENGL 105, ENGL 105I",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENGL 105",
+    "ENGL 105I"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Requirements: one of BIOC 107, CHEM 101, CHEM 101L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOC 107",
+    "CHEM 101",
+    "CHEM 101L"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Requirements: one of BIOC 108, CHEM 102, CHEM 102L",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOC 108",
+    "CHEM 102",
+    "CHEM 102L"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 252",
+    "BIOL 252L",
+    "EXSS 256"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Requirements: Select one of the following COMM courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMM 100",
+    "COMM 113",
+    "MNGT 120",
+    "MCRO 251",
+    "PSYC 101"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Requirements: Select one of the following SOCI courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SOCI 101",
+    "SOCI 111"
+   ],
+   "id": "r6"
+  }
+ ]
+}

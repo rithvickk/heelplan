@@ -1,0 +1,32 @@
+{
+ "id": "AFRICAN-AMERICAN-DIASPORA-STUDIES-MINOR",
+ "name": "African American and Diaspora Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/african-american-diaspora-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "AAAD 130"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four additional AAAD courses at or above the 100 level whose last two digits are from 30 to 99.",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "AAAD",
+    "min_level": 100
+   },
+   "id": "r2"
+  }
+ ]
+}

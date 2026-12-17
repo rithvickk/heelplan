@@ -5,8 +5,9 @@
 ![mypy strict](https://img.shields.io/badge/types-mypy%20strict-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**A course-planning assistant for UNC Chapel Hill students.** Tell it your major, class
-year, and the courses you've taken. HeelPlan builds a semester-by-semester plan to
+**A course-planning assistant for UNC Chapel Hill students.** Pick your majors and minors
+from every program in the [UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/),
+tick the courses you've taken, and choose your grades: no typing needed. HeelPlan builds a semester-by-semester plan to
 graduation, shows what slips if you delay a course, finds every conflict-free weekly
 schedule for next term, and helps you get into full classes.
 
@@ -17,10 +18,11 @@ The demo runs HeelPlan's real Python code in your browser with
 everything happens locally and nothing you enter leaves your device
 ([why it works this way](docs/adr/0005-in-browser-demo-with-pyodide.md)).
 
-![Generated four-year plan with a what-if delay analysis](docs/images/plan.png)
+![Choosing a major, completed courses, and grades from menus](docs/images/form.png)
 
-> **Not an official degree audit.** Degree requirements and course data in `data/` are
-> **unverified drafts**, and section times and enrollment numbers are **simulated**.
+> **Not an official degree audit.** Courses and degree requirements are **imported
+> automatically from the public UNC catalog and unverified**; section times and
+> enrollment numbers are **simulated**.
 > Always confirm with your advisor and UNC's official tools.
 
 ## Features
@@ -32,7 +34,10 @@ everything happens locally and nothing you enter leaves your device
 | 🧩 | **Schedule builder**: every conflict-free combination of sections, ranked | Backtracking search, most-constrained course first, penalty scoring with explanations |
 | 🎟️ | **Waitlist helper**: seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
 | ✅ | **Plan validator** for plans you build yourself | AND/OR prerequisite trees with minimum grades |
-| 📚 | **Degree requirements as data**: CS B.S., CS B.A., BSBA, IDEAs in Action gen eds | One JSON file per program per catalog year |
+| 📚 | **Every UNC program and course**: 198 majors, minors and concentrations, ~7,100 courses | Polite importer parses catalog.unc.edu into JSON ([ADR 0006](docs/adr/0006-import-unc-catalog.md)) |
+| ☑️ | **Pick, don't type**: program dropdowns, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs` |
+
+![Generated plan with a what-if delay analysis](docs/images/plan.png)
 
 <table>
 <tr>
@@ -44,7 +49,7 @@ everything happens locally and nothing you enter leaves your device
 ## Engineering highlights
 
 - **Framework-free domain core.** Planning, prerequisites, and scheduling are plain Python
-  with no FastAPI or database imports, so all 167 tests run in about two seconds
+  with no FastAPI or database imports, so all ~200 tests run in a few seconds
   ([architecture](docs/architecture.md), [ADR 0001](docs/adr/0001-modular-monolith-framework-free-domain.md)).
 - **Prerequisites are expression trees** (`AllOf` / `AnyOf` / `CourseReq` with minimum grades),
   and the dependency graph is derived from them ([ADR 0002](docs/adr/0002-prerequisites-as-expression-trees.md)).
@@ -118,7 +123,7 @@ src/heelplan/
   planning/          planner.py (generation), validation.py, impact.py (what-if delays)
   scheduling/        conflict detection; generator.py (backtracking schedule builder)
   enrollment/        snapshots, sources (simulated), history, watchlist, monitor, insights
-  ingest/            JSON loaders (later: DB import, catalog scrapers with permission)
+  ingest/            JSON loaders; unc_catalog.py parses catalog.unc.edu pages
   api/               FastAPI: schemas, routes, container (wiring), main (factory)
   web/index.html     dependency-free web UI (React planned in Phase 4)
 data/                courses.json, programs/*.json, sections/*.json
@@ -128,9 +133,17 @@ docs/                architecture, ADRs, backlog, tech debt, data sources, learn
 
 Read [docs/architecture.md](docs/architecture.md) first, then [docs/learning-path.md](docs/learning-path.md).
 
-## Adding a degree program
+## Refreshing catalog data
 
-1. Copy `data/programs/comp_ba_2025.json` and edit it. Requirements are `all`, `choose` (+`count`) or `credits` (+`credits`), matching explicit `courses` and/or a `match` rule (`subject`, `min_level`, `max_level`, `attribute`).
+```powershell
+python scripts/fetch_unc_catalog.py    # polite, cached download of public catalog pages
+python scripts/import_unc_catalog.py   # parse + rewrite data/courses.json and data/programs/
+pytest tests/data                      # integrity checks on the result
+```
+
+## Adding a degree program by hand
+
+1. Copy any file in `data/programs/` and edit it. Requirements are `all`, `choose` (+`count`) or `credits` (+`credits`), matching explicit `courses` and/or a `match` rule (`subject`, `min_level`, `max_level`, `attribute`).
 2. Add any missing courses to `data/courses.json`.
 3. Run `pytest tests/data`. The integrity tests catch unknown course IDs and prerequisite cycles.
 

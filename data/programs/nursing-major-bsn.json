@@ -1,0 +1,39 @@
+{
+ "id": "NURSING-MAJOR-BSN",
+ "name": "Nursing Major, B.S.N.",
+ "kind": "major",
+ "degree": "BSN",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/nursing-major-bsn/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "NURS 301",
+    "NURS 302",
+    "NURS 310",
+    "NURS 311",
+    "NURS 330",
+    "NURS 351",
+    "NURS 352",
+    "NURS 384",
+    "NURS 401",
+    "NURS 402",
+    "NURS 410",
+    "NURS 411",
+    "NURS 430",
+    "NURS 481",
+    "NURS 482",
+    "NURS 483",
+    "NURS 484",
+    "NURS 697"
+   ],
+   "id": "r1"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "AEROSPACE-STUDIES-MINOR",
+ "name": "Aerospace Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/aerospace-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Students may select courses for the minor from the following list",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "AERO 101",
+    "AERO 102",
+    "AERO 196",
+    "AERO 201",
+    "AERO 202",
+    "AERO 301",
+    "AERO 302",
+    "AERO 393",
+    "AERO 401",
+    "AERO 402",
+    "PWAD 213"
+   ],
+   "id": "r1"
+  }
+ ]
+}

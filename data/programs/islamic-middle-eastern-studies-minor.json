@@ -1,0 +1,46 @@
+{
+ "id": "ISLAMIC-MIDDLE-EASTERN-STUDIES-MINOR",
+ "name": "Islamic and Middle Eastern Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/islamic-middle-eastern-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Three of the five courses in the minor (including the required courses listed above) must be selected from one of two subject categories—either Islamic studies or Middle Eastern studies—as indicated by the two lists of approved courses below.",
+  "The other two courses must come from the other category."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of RELI 180, HIST 138",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RELI 180",
+    "HIST 138"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following three courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "HIST 139",
+    "HIST 276",
+    "RELI 181"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three elective courses (see course lists below)",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three elective courses (see course lists below)"
+   },
+   "id": "r3"
+  }
+ ]
+}

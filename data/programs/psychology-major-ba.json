@@ -1,0 +1,104 @@
+{
+ "id": "PSYCHOLOGY-MAJOR-BA",
+ "name": "Psychology Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/psychology-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "PSYC 101"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PSYC 210",
+    "PSYC 270"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One course below 400 from four of the five following psychology program areas",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "NSCI 221",
+    "NSCI 222",
+    "NSCI 225",
+    "PSYC 220",
+    "PSYC 242",
+    "PSYC 245",
+    "PSYC 230",
+    "PSYC 250",
+    "PSYC 260"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Two additional PSYC and/or NSCI courses numbered between 395 and 699; may not include PSYC 493 or NSCI 493",
+   "kind": "choose",
+   "count": 2,
+   "match": {
+    "subject": "PSYC",
+    "min_level": 395,
+    "max_level": 699,
+    "exclude": [
+     "PSYC 493",
+     "NSCI 493"
+    ]
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: One additional PSYC and/or NSCI course above 101; may not include PSYC 190 or NSCI 190 .",
+   "kind": "choose",
+   "count": 1,
+   "match": {
+    "subject": "PSYC",
+    "min_level": 102,
+    "exclude": [
+     "PSYC 190",
+     "NSCI 190"
+    ]
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: One non-Psychology and Neuroscience Department course which comes from the Allied Science list (see below)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One non-Psychology and Neuroscience Department course which comes from the Allied Science list (see below)"
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: One additional non-Psychology and Neuroscience Department quantitative reasoning course (FC-QUANT) not used to fulfill the FC-QUANT Gen",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One additional non-Psychology and Neuroscience Department quantitative reasoning course (FC-QUANT) not used to fulfill the FC-QUANT Gen Ed requirement or any other requirement in the psychology major."
+   },
+   "id": "r8"
+  }
+ ]
+}

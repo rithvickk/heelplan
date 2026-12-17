@@ -1,0 +1,46 @@
+{
+ "id": "CLASSICS-MAJOR-BA-CLASSICAL-ARCHAEOLOGY",
+ "name": "Classics Major, B.A.–Classical Archaeology",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/classics-major-ba-classical-archaeology/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CLAR 244",
+    "CLAR 375",
+    "CLAR 491",
+    "CLAR 492",
+    "CLAR 247",
+    "CLAS 391"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four additional courses in Classical Archaeology (CLAR), including two numbered between CLAR 400 and CLAR 699",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four additional courses in Classical Archaeology (CLAR), including two numbered between CLAR 400 and CLAR 699"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three courses in one of the following configurations",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "CLAS 126"
+   ],
+   "id": "r3"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "BUSINESS-ADMINISTRATION-MAJOR-BSBA",
+ "name": "Business Administration Major, B.S.B.A.",
+ "kind": "major",
+ "degree": "BSBA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/business-administration-major-bsba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Business Courses",
+   "kind": "all",
+   "courses": [
+    "BUSI 401"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Business Courses: one of BUSI 402, ECON 410",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BUSI 402",
+    "ECON 410"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Business Courses",
+   "kind": "all",
+   "courses": [
+    "BUSI 403",
+    "BUSI 404",
+    "BUSI 405",
+    "BUSI 406",
+    "BUSI 407",
+    "BUSI 408",
+    "BUSI 410",
+    "BUSI 411",
+    "BUSI 412"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Business Electives: 19.5 credit hours of business electives",
+   "kind": "credits",
+   "credits": 19,
+   "match": {
+    "text": "19.5 credit hours of business electives"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Courses Outside the Kenan-Flagler Business School: Students must complete at least 15 hours in coursework taken outside the Kenan–Flagler Business School. Gener",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Students must complete at least 15 hours in coursework taken outside the Kenan–Flagler Business School. General Education courses (IDEAs in Action) are specifically excluded from counting toward these"
+   },
+   "id": "r5"
+  }
+ ]
+}

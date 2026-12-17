@@ -1,0 +1,26 @@
+{
+ "id": "NEURODIAGNOSTICS-SLEEP-SCIENCES-MINOR",
+ "name": "Neurodiagnostics and Sleep Science Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/neurodiagnostics-sleep-sciences-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "NDSS 401",
+    "NDSS 410",
+    "NDSS 420",
+    "NDSS 430",
+    "NDSS 530"
+   ],
+   "id": "r1"
+  }
+ ]
+}

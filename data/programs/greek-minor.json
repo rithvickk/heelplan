@@ -1,0 +1,42 @@
+{
+ "id": "GREEK-MINOR",
+ "name": "Greek Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/greek-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of GREK 204, GREK 205",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GREK 204",
+    "GREK 205"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two (2) additional courses numbered GREK 221 or higher",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two (2) additional courses numbered GREK 221 or higher"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One (1) additional course chosen from any CLAR or CLAS course or any GREK or LATN course not being used to fulfill the global/foreign languag",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "One (1) additional course chosen from any CLAR or CLAS course or any GREK or LATN course not being used to fulfill the global/foreign language General Education requirement"
+   },
+   "id": "r3"
+  }
+ ]
+}

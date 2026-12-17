@@ -1,0 +1,43 @@
+{
+ "id": "URBAN-STUDIES-PLANNING-MINOR",
+ "name": "Urban Studies and Planning Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/urban-studies-planning-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of PLAN 246, PLAN 256",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLAN 246",
+    "PLAN 256"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: one of PLAN 247, PLAN 257",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLAN 247",
+    "PLAN 257"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select three additional PLAN courses numbered 100 through 699.",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three additional PLAN courses numbered 100 through 699."
+   },
+   "id": "r3"
+  }
+ ]
+}

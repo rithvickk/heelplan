@@ -1,0 +1,48 @@
+{
+ "id": "HYDROLOGY-MINOR",
+ "name": "Hydrology Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/hydrology-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EMES 324",
+    "EMES 324L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three additional courses emphasizing surface or groundwater processes, aquatic ecology or biogeochemistry, or water resources, chosen from th",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "EMES 79",
+    "EMES 89",
+    "EMES 105",
+    "EMES 201",
+    "EMES 325",
+    "ENEC 325",
+    "ENVR 413",
+    "ENVR 546",
+    "ENEC 417",
+    "EMES 431",
+    "EMES 433",
+    "ENEC 435",
+    "EMES 483",
+    "EMES 508",
+    "ENVR 453",
+    "GEOG 440",
+    "GEOG 441"
+   ],
+   "id": "r2"
+  }
+ ]
+}

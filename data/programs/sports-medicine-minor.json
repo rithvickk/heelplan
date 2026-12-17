@@ -1,0 +1,47 @@
+{
+ "id": "SPORTS-MEDICINE-MINOR",
+ "name": "Sports Medicine Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/sports-medicine-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Select one of the following options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 155",
+    "EXSS 256",
+    "EXSS 175",
+    "EXSS 276",
+    "EXSS 265",
+    "EXSS 366",
+    "EXSS 393"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EXSS 275L",
+    "EXSS 288",
+    "EXSS 360",
+    "EXSS 409",
+    "EXSS 450",
+    "EXSS 573",
+    "EXSS 580",
+    "EXSS 581",
+    "EXSS 583",
+    "EXSS 584"
+   ],
+   "id": "r2"
+  }
+ ]
+}

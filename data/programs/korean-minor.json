@@ -1,0 +1,56 @@
+{
+ "id": "KOREAN-MINOR",
+ "name": "Korean Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/korean-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Three courses are language courses beyond KOR 203 (the first semester of Intermediate Korean), chosen from",
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "KOR 204",
+    "KOR 305",
+    "KOR 306",
+    "KOR 407",
+    "KOR 408",
+    "KOR 409",
+    "KOR 490",
+    "KOR 203"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: The fourth course must be chosen from among the following courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ASIA 72",
+    "KOR 150",
+    "KOR 151",
+    "KOR 152",
+    "CMPL 232",
+    "WGST 237",
+    "KOR 327",
+    "KOR 346",
+    "CMPL 246",
+    "KOR 407",
+    "KOR 408",
+    "KOR 409",
+    "ASIA 427",
+    "CMPL 527",
+    "PWAD 427",
+    "KOR 447",
+    "CMPL 547",
+    "KOR 490"
+   ],
+   "id": "r2"
+  }
+ ]
+}

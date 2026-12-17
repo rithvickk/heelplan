@@ -4,7 +4,7 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 
 ## MVP (must work for beta)
 - [ ] **Verify CS B.S. requirements** for one catalog year against the official catalog; flip status to `verified`
-- [ ] Expand `courses.json` to every course referenced by verified programs (with real prerequisites)
+- [x] ~~Expand `courses.json`~~: every course is imported from the catalog (#7)
 - [ ] Phase 2: PostgreSQL schema + SQLAlchemy + Alembic; JSON → DB import script
 - [ ] Phase 3: user accounts (registration, login, password hashing via a library), saved plans
 - [ ] Phase 3: watchlists tied to authenticated users (remove `user_id` from request bodies)
@@ -39,3 +39,4 @@ Order matters: finish MVP items before improvements. Move items to "Done" with t
 - [x] Planner: front-load gen eds instead of leaving them for the end (#4)
 - [x] v0.2.0: README, screenshots, license, release (#5)
 - [x] Live demo on GitHub Pages, running in the browser with Pyodide (#6)
+- [x] Import every program and course from the UNC catalog; selection-based UI (#7)

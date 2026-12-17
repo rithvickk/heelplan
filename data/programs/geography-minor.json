@@ -1,0 +1,38 @@
+{
+ "id": "GEOGRAPHY-MINOR",
+ "name": "Geography Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geography-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Any two core courses",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "GEOG 110",
+    "GEOG 111",
+    "GEOG 120",
+    "GEOG 121",
+    "GEOG 130",
+    "GEOG 370",
+    "GEOG 697"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three GEOG elective courses",
+   "kind": "choose",
+   "count": 3,
+   "match": {
+    "subject": "GEOG"
+   },
+   "id": "r2"
+  }
+ ]
+}

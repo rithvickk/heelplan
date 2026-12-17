@@ -1,0 +1,80 @@
+{
+ "id": "ENGLISH-COMPARATIVE-MAJOR-BA",
+ "name": "English and Comparative Literature Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/english-comparative-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "At least six (6) courses (out of 10) must be at or above the 200 level."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Survey I (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENGL 120",
+    "ENGL 116",
+    "CMPL 120",
+    "CMPL 121",
+    "CMPL 122",
+    "CMPL 123",
+    "CMPL 124"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Survey II (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENGL 151",
+    "ENGL 152",
+    "ENGL 117",
+    "ENGL 121",
+    "ENGL 122",
+    "ENGL 124",
+    "ENGL 129",
+    "CMPL 130",
+    "CMPL 131",
+    "CMPL 132",
+    "CMPL 133",
+    "CMPL 134",
+    "CMPL 142"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Depth Course (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENGL 223",
+    "ENGL 225",
+    "ENGL 230",
+    "ENGL 235",
+    "ENGL 241",
+    "ENGL 243",
+    "ENGL 250",
+    "ENGL 272",
+    "CMPL 220",
+    "CMPL 223",
+    "CMPL 225",
+    "CMPL 477"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Concentration (seven courses), see requirements below",
+   "kind": "credits",
+   "credits": 21,
+   "match": {
+    "text": "Concentration (seven courses), see requirements below"
+   },
+   "id": "r4"
+  }
+ ]
+}

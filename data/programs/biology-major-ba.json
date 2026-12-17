@@ -1,0 +1,93 @@
+{
+ "id": "BIOLOGY-MAJOR-BA",
+ "name": "Biology Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/biology-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Students must fulfill all General Education requirements, including Supplemental General Education, and enough electives to complete 120 hours required for graduation."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Fundamentals Core Courses",
+   "kind": "all",
+   "courses": [
+    "BIOL 103",
+    "BIOL 104",
+    "BIOL 105L"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Intermediate Level Core Courses: Two of the following five Core Course options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "BIOL 220",
+    "BIOL 240",
+    "BIOL 250",
+    "BIOL 260"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Intermediate Level Core Courses: Three biology electives (each of three or more credits) numbered above 200 (not including BIOL 213 , BIOL 222 , BIOL 253 , BIOL",
+   "kind": "credits",
+   "credits": 10,
+   "match": {
+    "text": "Three biology electives (each of three or more credits) numbered above 200 (not including BIOL 213 , BIOL 222 , BIOL 253 , BIOL 291 , BIOL 292 , BIOL 293 , BIOL 294 , BIOL 295 , BIOL 296 , BIOL 353, a"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: One of",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 222",
+    "COMP 110",
+    "COMP 116",
+    "MATH 130",
+    "MATH 152",
+    "MATH 231",
+    "STOR 120",
+    "STOR 151",
+    "STOR 155",
+    "STOR 215"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: Four additional allied science electives chosen from the course list below (some courses are more than 3 credits)",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Four additional allied science electives chosen from the course list below (some courses are more than 3 credits)"
+   },
+   "id": "r7"
+  }
+ ]
+}

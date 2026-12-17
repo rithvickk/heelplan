@@ -1,0 +1,39 @@
+{
+ "id": "REAL-ESTATE-MINOR",
+ "name": "Real Estate Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/real-estate-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Prerequisite Courses: Calculus: The calculus mathematics requirement can be fulfilled by taking one of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 152",
+    "MATH 231",
+    "MATH 232",
+    "STOR 113"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Prerequisite Courses: Statistics: The statistics requirement can be fulfilled by taking one of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DATA 110",
+    "STOR 120",
+    "STOR 155",
+    "BUSI 100",
+    "ECON 101"
+   ],
+   "id": "r2"
+  }
+ ]
+}

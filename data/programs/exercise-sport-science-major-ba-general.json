@@ -1,0 +1,39 @@
+{
+ "id": "EXERCISE-SPORT-SCIENCE-MAJOR-BA-GENERAL",
+ "name": "Exercise and Sport Science Major, B.A.–General",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/exercise-sport-science-major-ba-general/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EXSS 155",
+    "EXSS 256",
+    "EXSS 180",
+    "EXSS 181",
+    "EXSS 273",
+    "EXSS 288",
+    "EXSS 376",
+    "EXSS 380",
+    "EXSS 385"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r2"
+  }
+ ]
+}

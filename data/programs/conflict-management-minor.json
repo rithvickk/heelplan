@@ -1,0 +1,176 @@
+{
+ "id": "CONFLICT-MANAGEMENT-MINOR",
+ "name": "Conflict Management Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/conflict-management-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "PWAD 250"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Practical-based courses (select three)",
+   "kind": "all",
+   "courses": [
+    "ANTH 147",
+    "BUSI 401",
+    "BUSI 405",
+    "BUSI 470",
+    "BUSI 545",
+    "BUSI 555",
+    "COMM 113",
+    "COMM 120",
+    "COMM 223",
+    "COMM 312",
+    "COMM 327",
+    "COMM 375",
+    "COMM 422",
+    "COMM 473",
+    "COMM 475",
+    "COMM 523"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Practical-based courses (select three): one of DRAM 140, PLCY 305",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "DRAM 140",
+    "PLCY 305"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Practical-based courses (select three)",
+   "kind": "all",
+   "courses": [
+    "EDUC 309",
+    "EDUC 357",
+    "EDUC 403",
+    "EDUC 410",
+    "EXSS 430",
+    "SOCI 131",
+    "WGST 302",
+    "PHIL 105",
+    "PHIL 160",
+    "PHIL 163",
+    "PHIL 164",
+    "PWAD 272",
+    "PLCY 355",
+    "PWAD 450",
+    "PWAD 287",
+    "POLI 424",
+    "POLI 440",
+    "PWAD 457",
+    "PWAD 458",
+    "PWAD 480"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Practical-based courses (select three): one of SOCI 273, SOCI 274",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SOCI 273",
+    "SOCI 274"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Practical-based courses (select three)",
+   "kind": "all",
+   "courses": [
+    "SOCI 411",
+    "SOCI 420",
+    "WGST 340"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Practical-based courses (select three): Select one course from either human behavior and brain function OR domestic- and internationally-related course list",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Select one course from either human behavior and brain function OR domestic- and internationally-related course list"
+   },
+   "id": "r7"
+  },
+  {
+   "name": "Human Behavior and Brain Function",
+   "kind": "all",
+   "courses": [
+    "ANTH 325",
+    "COMM 318",
+    "COMM 499",
+    "COMM 521",
+    "EDUC 375",
+    "NSCI 175",
+    "POLI 215",
+    "PSYC 230",
+    "PSYC 260",
+    "PSYC 430",
+    "PSYC 501",
+    "PSYC 565",
+    "PSYC 566",
+    "PSYC 569",
+    "PSYC 570"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Domestic- and Internationally Related Courses",
+   "kind": "all",
+   "courses": [
+    "AMST 278",
+    "PWAD 280",
+    "ANTH 464",
+    "PWAD 331",
+    "HIST 335",
+    "PWAD 425",
+    "COMM 372",
+    "GLBL 401",
+    "GLBL 415",
+    "GLBL 450",
+    "GLBL 491H",
+    "PWAD 207",
+    "PWAD 277",
+    "PWAD 254",
+    "HIST 312",
+    "EURO 347",
+    "HIST 382",
+    "HIST 510",
+    "ASIA 538",
+    "PWAD 565",
+    "PHIL 274",
+    "PLCY 220",
+    "PLCY 430",
+    "PWAD 150",
+    "POLI 235",
+    "SOCI 260",
+    "POLI 432",
+    "PWAD 444",
+    "POLI 452",
+    "PWAD 469",
+    "HIST 266",
+    "COMM 355",
+    "PWAD 364",
+    "PWAD 483",
+    "PWAD 675",
+    "RELI 233"
+   ],
+   "id": "r9"
+  }
+ ]
+}

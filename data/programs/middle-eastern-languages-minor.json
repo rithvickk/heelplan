@@ -1,0 +1,33 @@
+{
+ "id": "MIDDLE-EASTERN-LANGUAGES-MINOR",
+ "name": "Middle Eastern Languages Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/middle-eastern-languages-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "The minor consists of five courses taken in any two of the Middle Eastern languages listed below."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Three courses above 203 in one Middle Eastern language.",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three courses above 203 in one Middle Eastern language."
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Two courses at any level in a second Middle Eastern language.",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two courses at any level in a second Middle Eastern language."
+   },
+   "id": "r2"
+  }
+ ]
+}

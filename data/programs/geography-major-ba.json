@@ -1,0 +1,48 @@
+{
+ "id": "GEOGRAPHY-MAJOR-BA",
+ "name": "Geography and Environment Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geography-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of GEOG 110, GEOG 111",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 110",
+    "GEOG 111"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "GEOG 120",
+    "GEOG 121",
+    "GEOG 130",
+    "GEOG 370",
+    "GEOG 391",
+    "GEOG 392",
+    "GEOG 697"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Four GEOG elective courses, at least two of which must be at the 400-level or above.",
+   "kind": "choose",
+   "count": 4,
+   "match": {
+    "subject": "GEOG"
+   },
+   "id": "r3"
+  }
+ ]
+}

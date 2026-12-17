@@ -15,7 +15,9 @@ Container = Annotated[AppContainer, Depends(get_container)]
 
 @router.get("", response_model=list[ProgramOut])
 def list_programs(container: Container) -> list[ProgramOut]:
-    return [ProgramOut.from_domain(p) for p in container.programs.values()]
+    courses = {c.course_id: c for c in container.catalog.courses()}
+    programs = sorted(container.programs.values(), key=lambda p: p.name)
+    return [ProgramOut.from_domain(p, courses) for p in programs]
 
 
 @router.get("/{program_id}", response_model=ProgramOut)
@@ -23,4 +25,5 @@ def get_program(program_id: str, container: Container) -> ProgramOut:
     program = container.programs.get(program_id)
     if program is None:
         raise HTTPException(status_code=404, detail=f"Program {program_id} not found")
-    return ProgramOut.from_domain(program)
+    courses = {c.course_id: c for c in container.catalog.courses()}
+    return ProgramOut.from_domain(program, courses)

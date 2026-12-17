@@ -1,0 +1,114 @@
+{
+ "id": "EARTH-MARINE-SCIENCES-MAJOR-BS",
+ "name": "Earth and Marine Sciences Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/earth-marine-sciences-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EMES 200",
+    "EMES 201",
+    "EMES 203"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select four fundamentals courses (at least one with a lab)",
+   "kind": "credits",
+   "credits": 13,
+   "match": {
+    "text": "Select four fundamentals courses (at least one with a lab)"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EMES 301",
+    "EMES 302",
+    "EMES 303",
+    "EMES 304",
+    "EMES 306",
+    "EMES 405",
+    "EMES 406",
+    "EMES 417",
+    "EMES 435"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Select three EMES specialization courses numbered 300 and higher",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select three EMES specialization courses numbered 300 and higher"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Six credits of a capstone experience",
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "EMES 395",
+    "EMES 485",
+    "EMES 486",
+    "EMES 691H",
+    "EMES 692H"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements: one of PHYS 114, PHYS 118",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 114",
+    "PHYS 118"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: Select two of the following options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 102L",
+    "COMP 110",
+    "COMP 116",
+    "MATH 232",
+    "MATH 210",
+    "STOR 120",
+    "STOR 151",
+    "STOR 155",
+    "PHYS 115",
+    "PHYS 119"
+   ],
+   "id": "r8"
+  }
+ ]
+}

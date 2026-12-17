@@ -1,0 +1,45 @@
+{
+ "id": "COMPUTER-SCIENCE-MINOR",
+ "name": "Computer Science Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/computer-science-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Gateway Course",
+   "kind": "all",
+   "courses": [
+    "COMP 110"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMP 210",
+    "COMP 211",
+    "COMP 301"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Two courses from the following options",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "COMP 311",
+    "COMP 495",
+    "COMP 496",
+    "COMP 691H",
+    "COMP 692H"
+   ],
+   "id": "r3"
+  }
+ ]
+}

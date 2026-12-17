@@ -1,0 +1,140 @@
+{
+ "id": "NEUROSCIENCE-MAJOR-BS",
+ "name": "Neuroscience Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/neuroscience-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "NSCI 175"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one statistics course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PSYC 210",
+    "STOR 120",
+    "STOR 155"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Select one research methods course (Neuroscience research method courses NSCI 27* should be prioritized over PSYC 270 )",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "NSCI 270",
+    "NSCI 271",
+    "NSCI 272",
+    "NSCI 273",
+    "NSCI 274",
+    "NSCI 275",
+    "NSCI 277",
+    "NSCI 278",
+    "NSCI 279",
+    "PSYC 270"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Select two courses",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "NSCI 221",
+    "NSCI 222",
+    "NSCI 225"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Knowledge Electives (select at least six credit hours from list below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Knowledge Electives (select at least six credit hours from list below)"
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements: Mathematics, Methods, Statistics Electives (select at least six credit hours from list below)",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Mathematics, Methods, Statistics Electives (select at least six credit hours from list below)"
+   },
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements (complete with a grade of C or better)",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 103",
+    "BIOL 220",
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "CHEM 241",
+    "CHEM 241L",
+    "CHEM 261",
+    "CHEM 262",
+    "CHEM 262L"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements (complete with a grade of C or better): one of COMP 110, COMP 116",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 110",
+    "COMP 116"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements (complete with a grade of C or better)",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements (complete with a grade of C or better): Select one course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 114",
+    "PHYS 118"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements (complete with a grade of C or better): Select one course",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PHYS 115",
+    "PHYS 119",
+    "PSYC 101"
+   ],
+   "id": "r11"
+  }
+ ]
+}

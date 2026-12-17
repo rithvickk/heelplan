@@ -1,0 +1,26 @@
+{
+ "id": "SCREENWRITING-MINOR",
+ "name": "Screenwriting Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/screenwriting-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMM 330",
+    "COMM 433",
+    "COMM 335",
+    "COMM 537",
+    "COMM 600"
+   ],
+   "id": "r1"
+  }
+ ]
+}

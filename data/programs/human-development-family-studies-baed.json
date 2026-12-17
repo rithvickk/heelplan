@@ -1,0 +1,74 @@
+{
+ "id": "HUMAN-DEVELOPMENT-FAMILY-STUDIES-BAED",
+ "name": "Human Development and Family Science Major, B.A.Ed.",
+ "kind": "major",
+ "degree": "BAEd",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/human-development-family-studies-baed/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "EDUC 181",
+    "EDUC 401",
+    "EDUC 501",
+    "EDUC 403",
+    "EDUC 405",
+    "EDUC 408",
+    "EDUC 583",
+    "EDUC 698"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Diversity/equity focus course (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 375",
+    "EDUC 410",
+    "EDUC 415",
+    "EDUC 461I",
+    "EDUC 508",
+    "EDUC 510",
+    "EDUC 512",
+    "EDUC 526",
+    "EDUC 528",
+    "EDUC 533",
+    "EDUC 575",
+    "EDUC 611"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Leadership requirement (select one)",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "EDUC 309",
+    "EDUC 316",
+    "EDUC 357",
+    "EDUC 480",
+    "EDUC 505",
+    "EDUC 506",
+    "EDUC 508",
+    "EDUC 517"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: Select from the following 3 options:",
+   "kind": "credits",
+   "credits": 12,
+   "match": {
+    "text": "Select from the following 3 options:"
+   },
+   "id": "r4"
+  }
+ ]
+}

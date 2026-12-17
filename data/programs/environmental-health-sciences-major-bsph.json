@@ -1,0 +1,108 @@
+{
+ "id": "ENVIRONMENTAL-HEALTH-SCIENCES-MAJOR-BSPH",
+ "name": "Environmental Health Sciences Major, B.S.P.H.",
+ "kind": "major",
+ "degree": "BSPH",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-health-sciences-major-bsph/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Public Health Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 600",
+    "EPID 600",
+    "SPHG 351",
+    "SPHG 352"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Other Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENVR 205",
+    "ENVR 230",
+    "ENVR 403",
+    "ENVR 430"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ENVR 698",
+    "ENVR 593",
+    "ENVR 695",
+    "ENVR 692H"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Prerequisite and Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Prerequisite and Additional Requirements: one of BIOL 103, BIOL 104",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 103",
+    "BIOL 104"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Prerequisite and Additional Requirements: one of BIOL 220, BIOL 250",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 220",
+    "BIOL 250"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Prerequisite and Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "CHEM 101",
+    "CHEM 101L",
+    "CHEM 102",
+    "CHEM 102L",
+    "CHEM 261"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Prerequisite and Additional Requirements: One of the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 110",
+    "COMP 116",
+    "GEOG 597",
+    "MATH 231",
+    "MATH 232",
+    "PHYS 118",
+    "PHYS 114",
+    "PHYS 119",
+    "PHYS 115"
+   ],
+   "id": "r8"
+  }
+ ]
+}

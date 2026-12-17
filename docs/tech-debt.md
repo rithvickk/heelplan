@@ -4,7 +4,7 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 
 | # | Debt / assumption | Why | Pay back by |
 |---|---|---|---|
-| 1 | All course/program data is unverified sample data | Needed data to build against | Before any real student uses it |
+| 1 | Course and program data is auto-parsed from catalog text and unverified | Parsing human-written sentences is heuristic | Verify one program line by line; ask the Registrar for structured data |
 | 2 | `P` and `TR` grades satisfy any minimum grade | Rules vary by department and weren't researched | Verify UNC policy; model per-requirement exceptions |
 | 3 | A course counts toward at most one requirement per program; unlimited across programs | Simple and common, but not universal | Model real double-counting rules per program |
 | 4 | Planner is greedy (chain-height list scheduling), not optimal | Fast, explainable, good first version | Phase 5: compare against CP-SAT |
@@ -19,3 +19,6 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 13 | Course credits are a single integer | Simplicity | Support ranges |
 | 14 | Schedule generator treats each component (LEC/LAB/REC) independently; any lab pairs with any lecture | Sample data has no linked sections | Model section links when real schedule data arrives |
 | 15 | Schedule ranking weights (`scheduling/generator.py`) are guesses | No user research yet | Ask students to pick between ranked options and tune |
+| 16 | Importer reads only each program's first requirements table (concentrations / emphasis tables skipped) | Later tables are usually optional tracks | Model concentrations as separate selectable options |
+| 17 | Pairs like `ASTR 100/100L` in "choose from" lists are flattened, so a lab can count as one of the choices | Structure isn't in the markup | Parse slash pairs into bundled options |
+| 18 | Course credit ranges (`1-3 Credits`) import as the minimum | `Course.credits` is a single int (#13) | Support ranges |

@@ -1,0 +1,24 @@
+{
+ "id": "RELIGIOUS-STUDIES-MINOR",
+ "name": "Religious Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/religious-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "At least one course in two of the department's subfields (see lists below)."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Minimum requirements for the minor consist of five courses, two of which must be numbered above 400",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Minimum requirements for the minor consist of five courses, two of which must be numbered above 400"
+   },
+   "id": "r1"
+  }
+ ]
+}

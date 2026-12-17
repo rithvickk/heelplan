@@ -1,0 +1,45 @@
+{
+ "id": "INFORMATION-SCIENCE-MAJOR-BS",
+ "name": "Information Science Major, B.S.",
+ "kind": "major",
+ "degree": "BS",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/information-science-major-bs/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of INLS 560, COMP 110, COMP 116",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "INLS 560",
+    "COMP 110",
+    "COMP 116"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "INLS 382",
+    "INLS 385",
+    "INLS 523",
+    "INLS 697"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: A coherent set of five or more electives, selected from the list below, equaling 15 credit hours",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "A coherent set of five or more electives, selected from the list below, equaling 15 credit hours"
+   },
+   "id": "r3"
+  }
+ ]
+}

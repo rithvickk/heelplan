@@ -1,0 +1,67 @@
+{
+ "id": "ASIAN-STUDIES-MAJOR-BA-SOUTH-ASIAN-STUDIES-CONCENTRATION",
+ "name": "Asian Studies Major, B.A.–South Asian Studies Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-south-asian-studies-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Two Hindi-Urdu courses beyond HNUR 204 .",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two Hindi-Urdu courses beyond HNUR 204 ."
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One of the following introductory courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ASIA 59",
+    "ASIA 61",
+    "HIST 74",
+    "HIST 135",
+    "HIST 136",
+    "ASIA 152",
+    "WGST 167",
+    "GEOG 267"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Five courses, including at least three numbered 200 or above, from either the list of introductory courses above or the course list below",
+   "kind": "credits",
+   "credits": 15,
+   "match": {
+    "text": "Five courses, including at least three numbered 200 or above, from either the list of introductory courses above or the course list below"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Additional Requirements: HNUR through level 4",
+   "kind": "credits",
+   "credits": 4,
+   "match": {
+    "text": "HNUR through level 4"
+   },
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "HNUR 220",
+    "HNUR 101",
+    "HNUR 221"
+   ],
+   "id": "r5"
+  }
+ ]
+}

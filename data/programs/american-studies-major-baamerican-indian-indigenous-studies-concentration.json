@@ -1,0 +1,31 @@
+{
+ "id": "AMERICAN-STUDIES-MAJOR-BAAMERICAN-INDIAN-INDIGENOUS-STUDIES-CONCENTRATION",
+ "name": "American Studies Major, B.A.–American Indian and Indigenous Studies Concentration",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/american-studies-major-baamerican-indian-indigenous-studies-concentration/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "HIST 110"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select eight additional courses from the list below, with at least four numbered 200 or higher.",
+   "kind": "credits",
+   "credits": 24,
+   "match": {
+    "text": "Select eight additional courses from the list below, with at least four numbered 200 or higher."
+   },
+   "id": "r2"
+  }
+ ]
+}

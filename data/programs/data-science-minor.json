@@ -1,0 +1,90 @@
+{
+ "id": "DATA-SCIENCE-MINOR",
+ "name": "Data Science Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/data-science-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Data and Computational Thinking (one course)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Data and Computational Thinking (one course)"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMP 110",
+    "COMP 116",
+    "GEOG 215",
+    "POLI 281"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Data and Statistical Thinking (one course)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Data and Statistical Thinking (one course)"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ECON 400",
+    "LING 460",
+    "SOCI 318",
+    "STOR 120"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Core Requirements: Data, Culture, and Society (one course)",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "Data, Culture, and Society (one course)"
+   },
+   "id": "r5"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CLAR 270",
+    "COMM 348",
+    "COMM 349",
+    "COMP 380",
+    "DATA 120",
+    "GEOG 115",
+    "ENGL 114",
+    "GEOG 141",
+    "PLAN 562",
+    "POLI 209",
+    "STOR 323I"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Core Requirements: Two additional elective courses from the list below",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two additional elective courses from the list below"
+   },
+   "id": "r7"
+  }
+ ]
+}

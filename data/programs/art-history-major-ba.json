@@ -1,0 +1,41 @@
+{
+ "id": "ART-HISTORY-MAJOR-BA",
+ "name": "Art History Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/art-history-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Two art history foundation courses from ARTH 100 to ARTH 200",
+   "kind": "credits",
+   "credits": 6,
+   "match": {
+    "text": "Two art history foundation courses from ARTH 100 to ARTH 200"
+   },
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Nine ARTH courses above 200, apportioned in the following way",
+   "kind": "choose",
+   "count": 9,
+   "match": {
+    "subject": "ARTH",
+    "min_level": 201
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "ARTH 391"
+   ],
+   "id": "r3"
+  }
+ ]
+}

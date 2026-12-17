@@ -1,0 +1,32 @@
+{
+ "id": "CIVIC-LIFE-LEADERSHIP-MINOR",
+ "name": "Civic Life and Leadership Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/civic-life-leadership-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "SCLL 102",
+    "SCLL 103"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Select one elective course from each of the three categories listed below (three courses total).",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Select one elective course from each of the three categories listed below (three courses total)."
+   },
+   "id": "r2"
+  }
+ ]
+}

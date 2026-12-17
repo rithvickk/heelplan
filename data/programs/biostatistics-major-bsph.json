@@ -1,0 +1,135 @@
+{
+ "id": "BIOSTATISTICS-MAJOR-BSPH",
+ "name": "Biostatistics Major, B.S.P.H.",
+ "kind": "major",
+ "degree": "BSPH",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/biostatistics-major-bsph/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Public Health Core Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "SPHG 351",
+    "SPHG 352",
+    "EPID 600"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Biostatistics Courses",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 500H",
+    "BIOS 511",
+    "BIOS 512",
+    "BIOS 645",
+    "BIOS 650",
+    "BIOS 691"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: One of the following Additional Biostatistics Course options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 635",
+    "BIOS 664",
+    "BIOS 668",
+    "BIOS 669"
+   ],
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: One of the following Capstone Course options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOS 392",
+    "BIOS 540",
+    "BIOS 664",
+    "BIOS 693H"
+   ],
+   "id": "r4"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "BIOL 101",
+    "BIOL 101L"
+   ],
+   "id": "r5"
+  },
+  {
+   "name": "Additional Requirements: one of COMP 110, COMP 116",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "COMP 110",
+    "COMP 116"
+   ],
+   "id": "r6"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 231",
+    "MATH 232",
+    "MATH 233"
+   ],
+   "id": "r7"
+  },
+  {
+   "name": "Additional Requirements: one of BIOL 103, BIOL 104",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "BIOL 103",
+    "BIOL 104"
+   ],
+   "id": "r8"
+  },
+  {
+   "name": "Additional Requirements",
+   "kind": "all",
+   "courses": [
+    "MATH 347"
+   ],
+   "id": "r9"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following to fulfill the Discrete Math requirement",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 381",
+    "STOR 215",
+    "STOR 315",
+    "COMP 283"
+   ],
+   "id": "r10"
+  },
+  {
+   "name": "Additional Requirements: Select one of the following Additional Math options",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "MATH 521",
+    "MATH 528",
+    "MATH 535",
+    "MATH 548",
+    "MATH 577"
+   ],
+   "id": "r11"
+  }
+ ]
+}

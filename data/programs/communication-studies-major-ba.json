@@ -1,0 +1,51 @@
+{
+ "id": "COMMUNICATION-STUDIES-MAJOR-BA",
+ "name": "Communication Studies Major, B.A.",
+ "kind": "major",
+ "degree": "BA",
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/communication-studies-major-ba/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "The 10 courses (30 hours) should also be apportioned in the following ways:",
+  "A minimum of 10 COMM courses, except for those students pursuing the new media option described below."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "COMM 100"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Three COMM courses at the 050-300 level within a chosen pathway (including a minimum of 2 starting point courses)",
+   "kind": "choose",
+   "count": 3,
+   "match": {
+    "subject": "COMM"
+   },
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: Three COMM courses at the 400-600 level within a chosen pathway",
+   "kind": "choose",
+   "count": 3,
+   "match": {
+    "subject": "COMM"
+   },
+   "id": "r3"
+  },
+  {
+   "name": "Core Requirements: Three COMM electives (at any level and within any pathway)",
+   "kind": "credits",
+   "credits": 9,
+   "match": {
+    "text": "Three COMM electives (at any level and within any pathway)"
+   },
+   "id": "r4"
+  }
+ ]
+}

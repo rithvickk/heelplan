@@ -1,0 +1,79 @@
+{
+ "id": "SUSTAINABILITY-STUDIES-MINOR",
+ "name": "Sustainability Studies Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/sustainability-studies-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: one of PLAN 330, ENEC 201, ENEC 431",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PLAN 330",
+    "ENEC 201",
+    "ENEC 431"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: Four elective courses chosen from the following options",
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "BUSI 507",
+    "ENEC 201",
+    "ENEC 202I",
+    "GEOG 264",
+    "ENEC 280",
+    "ENEC 305",
+    "ENEC 307",
+    "ENEC 320",
+    "EMES 324",
+    "ENEC 325",
+    "ENEC 350",
+    "ENEC 351",
+    "ENEC 370",
+    "PLCY 372",
+    "PLCY 373",
+    "COMM 375",
+    "ENEC 405",
+    "ENEC 407",
+    "PLAN 420",
+    "ENEC 421",
+    "ENEC 432",
+    "EMES 448",
+    "ENEC 462",
+    "BUSI 463",
+    "ENVR 470",
+    "EMES 471",
+    "ENEC 473",
+    "ENEC 474",
+    "ENEC 479",
+    "ENEC 481",
+    "ENEC 490",
+    "ENEC 510",
+    "ENVR 522",
+    "ENEC 547",
+    "ENVR 548",
+    "MEJO 565",
+    "ENEC 567",
+    "PLAN 641",
+    "ENEC 675",
+    "ENEC 698",
+    "ENVR 600",
+    "GEOG 237",
+    "GEOG 334",
+    "PLAN 246",
+    "PLAN 247",
+    "PLAN 636"
+   ],
+   "id": "r2"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "MODERN-HEBREW-MINOR",
+ "name": "Modern Hebrew Minor",
+ "kind": "minor",
+ "degree": null,
+ "catalog_year": "2026-2027",
+ "status": "draft",
+ "source_url": "https://catalog.unc.edu/undergraduate/programs-study/modern-hebrew-minor/",
+ "notes": [
+  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+ ],
+ "requirements": [
+  {
+   "name": "Core Requirements: Two language courses beyond HEBR 203 ",
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "JWST 204",
+    "JWST 305",
+    "JWST 306",
+    "HEBR 203"
+   ],
+   "id": "r1"
+  },
+  {
+   "name": "Core Requirements: One culture course chosen from among the following",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "JWST 60",
+    "PWAD 235",
+    "PWAD 277",
+    "JWST 358",
+    "PWAD 425",
+    "JWST 436",
+    "PWAD 462"
+   ],
+   "id": "r2"
+  },
+  {
+   "name": "Core Requirements: A fourth course chosen from either the language or culture list above.",
+   "kind": "credits",
+   "credits": 3,
+   "match": {
+    "text": "A fourth course chosen from either the language or culture list above."
+   },
+   "id": "r3"
+  }
+ ]
+}

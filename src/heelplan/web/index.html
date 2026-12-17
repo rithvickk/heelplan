@@ -131,7 +131,11 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 async function api(path, options) {
-  const response = await fetch(path, options);
+  // On the GitHub Pages demo there is no server: site/pyodide-backend.js defines
+  // window.heelplanBackend, which runs the same Python API inside the browser.
+  const response = window.heelplanBackend
+    ? await window.heelplanBackend(path, options)
+    : await fetch(path, options);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     const detail = Array.isArray(body.detail) ? body.detail.map(d => d.msg).join("; ") : body.detail;

@@ -23,7 +23,8 @@ everything happens locally and nothing you enter leaves your device
 
 The planner is an eight-step walkthrough, one question per screen: **import your Tar Heel
 Tracker or start fresh → about you → programs → courses taken → gen eds → what you still
-need → your plan → next semester's schedule**.
+need → your plan → next semester's schedule**. Import a Tracker and it's four: the
+pre-filled steps are skipped, one click away if you want to review them.
 
 <table>
 <tr>

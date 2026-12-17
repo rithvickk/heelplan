@@ -93,6 +93,7 @@ def parse_program(raw: dict[str, Any]) -> Program:
                 count=r.get("count", 0),
                 credits=r.get("credits", 0),
                 notes=r.get("notes", ""),
+                overlaps=bool(r.get("overlaps", False)),
             )
         )
     return Program(

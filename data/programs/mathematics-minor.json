@@ -29,6 +29,12 @@
     "MATH 528L",
     "MATH 529L"
    ],
+   "match": {
+    "exclude": [
+     "MATH 528L",
+     "MATH 529L"
+    ]
+   },
    "id": "r2"
   },
   {

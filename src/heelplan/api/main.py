@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse
 
 from heelplan import __version__
 from heelplan.api.container import build_container
-from heelplan.api.routes import catalog, enrollment, plans, programs, schedules
+from heelplan.api.routes import catalog, enrollment, plans, programs, schedules, tracker
 from heelplan.config import Settings
 from heelplan.planning.models import DISCLAIMER
 
@@ -32,7 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="HeelPlan API", version=__version__, description=DISCLAIMER)
     app.state.container = build_container(settings)
 
-    for module in (catalog, programs, plans, schedules, enrollment):
+    for module in (catalog, programs, plans, schedules, enrollment, tracker):
         app.include_router(module.router)
 
     @app.get("/health", tags=["meta"])

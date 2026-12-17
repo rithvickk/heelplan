@@ -33,12 +33,18 @@
    "kind": "choose",
    "count": 2,
    "courses": [
-    "COMP 311",
-    "COMP 495",
-    "COMP 496",
-    "COMP 691H",
-    "COMP 692H"
+    "COMP 311"
    ],
+   "match": {
+    "subject": "COMP",
+    "min_level": 420,
+    "exclude": [
+     "COMP 495",
+     "COMP 496",
+     "COMP 691H",
+     "COMP 692H"
+    ]
+   },
    "id": "r3"
   }
  ]

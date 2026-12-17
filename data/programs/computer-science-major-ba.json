@@ -46,9 +46,6 @@
    "kind": "choose",
    "count": 6,
    "courses": [
-    "COMP 496",
-    "COMP 692H",
-    "COMP 790",
     "BIOL 525",
     "BIOL 553",
     "BIOL 554",
@@ -87,6 +84,16 @@
     "STOR 565",
     "STOR 566"
    ],
+   "match": {
+    "subject": "COMP",
+    "min_level": 420,
+    "max_level": 599,
+    "exclude": [
+     "COMP 496",
+     "COMP 692H",
+     "COMP 790"
+    ]
+   },
    "id": "r4"
   },
   {

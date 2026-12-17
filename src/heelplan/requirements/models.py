@@ -43,6 +43,8 @@ class CourseMatcher:
     subject: str | None = None
     min_level: int | None = None
     max_level: int | None = None
+    # A gen-ed code such as "FC-QUANT". Alternatives are separated by "|"
+    # ("FY-SEMINAR|FY-LAUNCH") and a trailing "*" matches a family ("HI-*").
     attribute: str | None = None
     exclude: frozenset[str] = frozenset()
     text: str = ""  # catalog wording, for rules HeelPlan can't check automatically
@@ -75,7 +77,7 @@ class CourseMatcher:
             return False
         if self.max_level is not None and course.level > self.max_level:
             return False
-        return self.attribute is None or self.attribute in course.gen_eds
+        return self.attribute is None or _has_attribute(self.attribute, course.gen_eds)
 
     def describe(self) -> str:
         parts: list[str] = []
@@ -89,10 +91,21 @@ class CourseMatcher:
                 rule += f" numbered {self.min_level}+"
             parts.append(rule)
         if self.attribute is not None:
-            parts.append(f"any {self.attribute} course")
+            codes = " or ".join(a.replace("*", "...") for a in self.attribute.split("|"))
+            parts.append(f"any {codes} course")
         if not parts and self.text:
             return self.text
         return " or ".join(parts)
+
+
+def _has_attribute(pattern: str, gen_eds: frozenset[str]) -> bool:
+    for wanted in pattern.split("|"):
+        if wanted.endswith("*"):
+            if any(code.startswith(wanted[:-1]) for code in gen_eds):
+                return True
+        elif wanted in gen_eds:
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -104,6 +117,9 @@ class Requirement:
     count: int = 0
     credits: int = 0
     notes: str = ""
+    # True if this requirement may reuse a course that already counted toward another
+    # requirement in the same program (e.g. a research course that is also a focus capacity).
+    overlaps: bool = False
 
     def __post_init__(self) -> None:
         if self.kind is RequirementKind.ALL and (

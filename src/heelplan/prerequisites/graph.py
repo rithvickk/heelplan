@@ -67,6 +67,9 @@ class DependencyGraph:
     def nodes(self) -> frozenset[str]:
         return frozenset(self._nodes)
 
+    def __contains__(self, node: object) -> bool:
+        return node in self._nodes  # O(1), unlike ``node in graph.nodes`` (copies the set)
+
     def successors(self, node: str) -> frozenset[str]:
         return frozenset(self._successors.get(node, ()))
 

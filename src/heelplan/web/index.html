@@ -155,6 +155,12 @@
   .sem li { padding: 8px 10px; border-radius: 12px; background: #eef6fc; font-size: 14px; border-left: 4px solid var(--blue); }
   .sem li.placeholder { background: #faf6f2; border-left-color: #e0c9b8; color: #5b6675; }
   .sem li small { display: block; color: var(--muted); font-size: 12px; }
+  details.ideas { margin-top: 6px; font-size: 13px; }
+  details.ideas summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  details.ideas ol { margin: 6px 0 2px; padding-left: 20px; display: grid; gap: 6px; }
+  details.ideas li { background: none; border: 0; padding: 0; color: var(--ink); }
+  details.ideas .also { color: #1a7f4b; }
+  details.ideas a { font-size: 12px; margin-right: 10px; }
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
   /* start: import or manual */
@@ -740,6 +746,8 @@ function renderNeeds(plan) {
       else if (!r.satisfied && r.remaining_credits) notes.push(`${r.remaining_credits} more credits`);
       if (r.applied.length) notes.push(`Counted: ${r.applied.join(", ")}`);
       if (r.self_reported) notes.push("You marked this as done");
+      const slot = r.satisfied ? null : plan.semesters.flatMap(s => s.items)
+        .find(i => i.kind === "placeholder" && i.requirement === `${p.program_id}:${r.id}` && i.options.length);
       // Anything HeelPlan can't check (or that you finished another way) can be marked done.
       const key = `${p.program_id}:${r.id}`;
       const toggle = !r.satisfied || r.self_reported
@@ -749,7 +757,7 @@ function renderNeeds(plan) {
         : [];
       return el("div", { className: "req " + (r.satisfied ? "done" : "todo"), title: r.description },
         el("span", { className: "mark", textContent: r.satisfied ? "✓" : "○" }),
-        el("div", {}, r.name, ...notes.map(n => el("small", { textContent: n }))), ...toggle);
+        el("div", {}, r.name, ...notes.map(n => el("small", { textContent: n })), ...(slot ? ideas(slot) : [])), ...toggle);
     };
     return el("div", { className: "card" },
       el("h3", { textContent: `${p.name}: ${p.satisfied_count} of ${p.total} done` }),
@@ -766,6 +774,27 @@ async function markDone(key, done) {
 }
 
 const shorten = (text, max = 90) => text.length > max ? text.slice(0, max - 1) + "…" : text;
+
+// Links for a suggested course. Rate My Professors has no public API (and its terms bar
+// scraping), and HeelPlan doesn't know who teaches each section, so this opens a search
+// for ratings that mention the course at UNC.
+const catalogUrl = (id) => `https://catalog.unc.edu/search/?P=${encodeURIComponent(id)}`;
+const rmpUrl = (id) => "https://www.google.com/search?q=" + encodeURIComponent(
+  `site:ratemyprofessors.com "University of North Carolina at Chapel Hill" "${id.replace(" ", "")}" OR "${id}"`);
+const link = (href, text) => el("a", { href, textContent: text, target: "_blank", rel: "noopener" });
+
+// "5 ideas" under a placeholder (or "alternatives" under a course HeelPlan picked).
+function ideas(item) {
+  if (!item.options?.length) return [];
+  const what = item.kind === "course" ? "Other options" : "Ideas to fill this";
+  return [el("details", { className: "ideas" },
+    el("summary", { textContent: `${what} (${item.options.length})` }),
+    el("ol", {}, ...item.options.map(o => el("li", {},
+      el("strong", { textContent: o.course_id }), ` · ${o.title} · ${o.credits} cr`,
+      ...(o.also_counts.length ? [el("small", { className: "also",
+        textContent: "Also counts for: " + o.also_counts.map(n => n.split(": ").pop()).join(", ") })] : []),
+      el("small", {}, link(rmpUrl(o.course_id), "Rate My Professors ↗"), link(catalogUrl(o.course_id), "Catalog ↗"))))))];
+}
 function renderPlan(plan) {
   lastPlan = plan;
   const planned = plan.semesters.flatMap(s => s.items.filter(i => i.course_id).map(i => i.course_id));
@@ -787,7 +816,7 @@ function renderPlan(plan) {
   $("semesters").replaceChildren(...plan.semesters.map(s => {
     const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
       `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}${i.flexible && i.credits ? " (swappable)" : ""}`,
-      el("small", { textContent: i.reasons.join("; ") })));
+      el("small", { textContent: i.reasons.join("; ") }), ...ideas(i)));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
       el("ul", {}, ...items));

@@ -68,7 +68,9 @@
    "kind": "credits",
    "credits": 18,
    "match": {
-    "text": "18 hours of elective courses (e.g., 6 courses) from other fields of study"
+    "not_subjects": [
+     "BIOL"
+    ]
    },
    "id": "r5"
   }

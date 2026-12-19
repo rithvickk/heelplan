@@ -91,3 +91,11 @@ def test_attribute_alternatives_and_wildcards(
 ) -> None:
     course = make_course("TEST 101", gen_eds=gen_eds)
     assert CourseMatcher(attribute=pattern).matches(course) is expected
+
+
+def test_not_subjects_matches_courses_outside_a_school() -> None:
+    outside = CourseMatcher(not_subjects=frozenset({"busi"}))
+    assert outside.matches(make_course("COMP 210"))
+    assert not outside.matches(make_course("BUSI 401"))
+    assert outside.is_rule_based
+    assert "outside BUSI" in outside.describe()

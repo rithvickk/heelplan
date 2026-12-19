@@ -15,7 +15,7 @@
    "kind": "credits",
    "credits": 15,
    "match": {
-    "text": "Five history (HIST) courses taken in the Department of History"
+    "subject": "HIST"
    },
    "id": "r1"
   }

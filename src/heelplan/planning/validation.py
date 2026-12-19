@@ -33,7 +33,7 @@ def validate_plan(
 
         course_ids = [normalize_course_id(c) for c in raw_ids]
         this_term = set(course_ids)
-        credits = 0
+        credits: float = 0
         for course_id in course_ids:
             course = catalog.get(course_id)
             if course is None:
@@ -86,7 +86,8 @@ def validate_plan(
             issues.append(
                 PlanIssue(
                     "warning",
-                    f"{credits} credits in {term} exceeds your limit of {max_credits_per_semester}",
+                    f"{credits:g} credits in {term} exceeds your limit of "
+                    f"{max_credits_per_semester}",
                     term,
                 )
             )

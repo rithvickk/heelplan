@@ -47,6 +47,8 @@ class CourseMatcher:
     # ("FY-SEMINAR|FY-LAUNCH") and a trailing "*" matches a family ("HI-*").
     attribute: str | None = None
     exclude: frozenset[str] = frozenset()
+    # Any course *outside* these subjects, e.g. {"BUSI"} for "15 hours outside the business school"
+    not_subjects: frozenset[str] = frozenset()
     text: str = ""  # catalog wording, for rules HeelPlan can't check automatically
 
     def __post_init__(self) -> None:
@@ -56,13 +58,18 @@ class CourseMatcher:
             object.__setattr__(self, "subject", self.subject.strip().upper())
         if self.attribute is not None:
             object.__setattr__(self, "attribute", self.attribute.strip().upper())
-        if not self.courses and self.subject is None and self.attribute is None and not self.text:
-            raise ValueError("A CourseMatcher needs courses, a subject, an attribute, or text")
+        object.__setattr__(
+            self, "not_subjects", frozenset(s.strip().upper() for s in self.not_subjects)
+        )
+        if not (self.courses or self.subject or self.attribute or self.not_subjects or self.text):
+            raise ValueError(
+                "A CourseMatcher needs courses, a subject, an attribute, not_subjects, or text"
+            )
 
     @property
     def is_rule_based(self) -> bool:
         """True if any course could match (not just an explicit list)."""
-        return self.subject is not None or self.attribute is not None
+        return self.subject is not None or self.attribute is not None or bool(self.not_subjects)
 
     def matches(self, course: Course) -> bool:
         if course.course_id in self.exclude:
@@ -72,6 +79,8 @@ class CourseMatcher:
         if not self.is_rule_based:
             return False
         if self.subject is not None and course.subject != self.subject:
+            return False
+        if course.subject in self.not_subjects:
             return False
         if self.min_level is not None and course.level < self.min_level:
             return False
@@ -90,6 +99,8 @@ class CourseMatcher:
             elif self.min_level is not None:
                 rule += f" numbered {self.min_level}+"
             parts.append(rule)
+        if self.not_subjects:
+            parts.append(f"any course outside {', '.join(sorted(self.not_subjects))}")
         if self.attribute is not None:
             codes = " or ".join(a.replace("*", "...") for a in self.attribute.split("|"))
             parts.append(f"any {codes} course")
@@ -115,7 +126,7 @@ class Requirement:
     kind: RequirementKind
     matcher: CourseMatcher
     count: int = 0
-    credits: int = 0
+    credits: float = 0
     notes: str = ""
     # True if this requirement may reuse a course that already counted toward another
     # requirement in the same program (e.g. a research course that is also a focus capacity).

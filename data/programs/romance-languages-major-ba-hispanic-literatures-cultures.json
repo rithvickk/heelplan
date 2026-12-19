@@ -35,7 +35,17 @@
    "kind": "credits",
    "credits": 12,
    "match": {
-    "text": "Four elective courses numbered SPAN 330 or higher (except SPAN 401 - SPAN 402 , SPAN 404 -405, SPAN 414 - SPAN 417 , SPAN 601 , and SPAN 691H -692H)"
+    "subject": "SPAN",
+    "min_level": 330,
+    "exclude": [
+     "SPAN 401",
+     "SPAN 402",
+     "SPAN 404",
+     "SPAN 414",
+     "SPAN 417",
+     "SPAN 601",
+     "SPAN 691H"
+    ]
    },
    "id": "r3"
   }

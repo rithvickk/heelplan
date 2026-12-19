@@ -42,7 +42,7 @@ def parse_course(raw: dict[str, Any]) -> Course:
         subject=raw["subject"],
         number=str(raw["number"]),
         title=raw["title"],
-        credits=int(raw["credits"]),
+        credits=raw["credits"],
         description=raw.get("description", ""),
         gen_eds=frozenset(raw.get("gen_eds", [])),
         prerequisites=parse_prereq(raw.get("prerequisites")),
@@ -82,6 +82,7 @@ def parse_program(raw: dict[str, Any]) -> Program:
             max_level=m.get("max_level"),
             attribute=m.get("attribute"),
             exclude=frozenset(m.get("exclude", [])),
+            not_subjects=frozenset(m.get("not_subjects", [])),
             text=m.get("text", ""),
         )
         requirements.append(

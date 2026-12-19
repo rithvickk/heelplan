@@ -82,7 +82,8 @@
    "kind": "credits",
    "credits": 12,
    "match": {
-    "text": "Four political science (POLI) electives at the 100 level or above"
+    "subject": "POLI",
+    "min_level": 100
    },
    "id": "r5"
   }

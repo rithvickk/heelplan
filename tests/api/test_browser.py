@@ -40,6 +40,8 @@ CASES = [
     ("POST", "/plans/generate", PLAN),
     ("POST", "/plans/generate", {**PLAN, "programs": ["NOPE"]}),
     ("POST", "/plans/generate", {**PLAN, "next_term": "Someday"}),
+    ("POST", "/plans/generate", {**PLAN, "target_graduation": "Fall 2030"}),
+    ("POST", "/plans/generate", {**PLAN, "target_graduation": "Spring 2020"}),
     ("POST", "/plans/delay", {"course_id": "COMP 210", "semesters": SEMESTERS}),
     ("POST", "/schedules/generate", {"term": "Spring 2027", "courses": ["COMP 210", "MATH 232"]}),
     ("GET", "/nope", None),
@@ -123,3 +125,51 @@ def test_electives_prefer_the_programs_home_department(client: TestClient) -> No
     ]
     assert electives
     assert all(c.startswith("COMP") for c in electives), electives
+
+
+def test_business_electives_and_outside_hours_are_checkable(client: TestClient) -> None:
+    # A BSBA student with CS courses: those count toward "15 hours outside Kenan-Flagler",
+    # and business electives are real upper-level BUSI courses, not placeholders.
+    completed = [
+        {"course_id": c, "grade": "A"}
+        for c in ("COMP 110", "COMP 210", "COMP 211", "COMP 301", "COMP 283", "MATH 231")
+    ]
+    body = {
+        **PLAN,
+        "programs": ["BUSINESS-ADMINISTRATION-MAJOR-BSBA"],
+        "class_year": 2,
+        "completed_courses": completed,
+    }
+    plan = client.post("/plans/generate", json=body).json()
+    bsba = plan["progress"][0]["requirements"]
+    outside = next(r for r in bsba if "Outside" in r["name"])
+    assert outside["satisfied"]
+    electives = [
+        i
+        for s in plan["semesters"]
+        for i in s["items"]
+        if any("Business Electives" in r for r in i["reasons"])
+    ]
+    assert electives and all(i["course_id"].startswith("BUSI") for i in electives)
+    assert sum(i["credits"] for i in electives) >= 19.5
+
+
+def test_four_year_plan_finishes_on_time(client: TestClient) -> None:
+    # Reflection & Integration gen eds double-count with other courses: they must not add
+    # a semester of extra courses.
+    plan = client.post("/plans/generate", json=PLAN).json()
+    assert plan["on_track"], plan["warnings"]
+    assert plan["projected_graduation"] == plan["expected_graduation"] == "Spring 2031"
+
+
+def test_late_plan_offers_a_heavier_load(client: TestClient) -> None:
+    body = {**PLAN, "target_graduation": "Fall 2030"}  # 7 semesters: 15 credits is too few
+    plan = client.post("/plans/generate", json=body).json()
+    assert plan["expected_graduation"] == "Fall 2030"
+    assert not plan["on_track"]
+    assert plan["suggested_max_credits"] == 18
+    # 6 semesters would need 20 a semester: over the 18 cap, so no suggestion.
+    body = {**PLAN, "target_graduation": "Spring 2030"}
+    plan = client.post("/plans/generate", json=body).json()
+    assert plan["suggested_max_credits"] is None
+    assert any("Even 18 credits" in w for w in plan["warnings"])

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "heelplan"
-version = "0.4.0"
+version = "0.5.0"
 description = "Course planning and registration assistant for UNC Chapel Hill students"
 readme = "README.md"
 license = "MIT"

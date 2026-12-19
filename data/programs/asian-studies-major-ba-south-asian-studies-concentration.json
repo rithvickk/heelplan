@@ -15,7 +15,8 @@
    "kind": "credits",
    "credits": 6,
    "match": {
-    "text": "Two Hindi-Urdu courses beyond HNUR 204 ."
+    "subject": "HNUR",
+    "min_level": 205
    },
    "id": "r1"
   },
@@ -49,7 +50,7 @@
    "kind": "credits",
    "credits": 4,
    "match": {
-    "text": "HNUR through level 4"
+    "subject": "HNUR"
    },
    "id": "r4"
   },

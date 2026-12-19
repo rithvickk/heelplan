@@ -24,7 +24,7 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "A second biology course ( BIOL 202 or BIOL 103 is highly recommended)"
+    "subject": "BIOL"
    },
    "id": "r2"
   },

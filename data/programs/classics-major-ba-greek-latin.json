@@ -33,7 +33,8 @@
    "kind": "credits",
    "credits": 15,
    "match": {
-    "text": "Five additional courses in Greek above GREK 203"
+    "subject": "GREK",
+    "min_level": 204
    },
    "id": "r3"
   },

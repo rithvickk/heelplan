@@ -26,7 +26,7 @@
     {"id": "high-impact", "name": "Reflection and Integration: High-Impact Experience", "kind": "choose", "count": 1, "match": {"attribute": "HI-*"}, "overlaps": true},
     {"id": "comm-beyond", "name": "Reflection and Integration: Communication Beyond Carolina", "kind": "choose", "count": 1, "match": {"attribute": "COMMBEYOND"}, "overlaps": true},
     {"id": "interdisciplinary", "name": "Reflection and Integration: Interdisciplinary Course", "kind": "choose", "count": 1, "match": {"attribute": "INTERDISCI"}, "overlaps": true},
-    {"id": "lifetime-fitness", "name": "Reflection and Integration: Lifetime Fitness (LFIT)", "kind": "choose", "count": 1, "match": {"attribute": "LIFE-FIT"}, "overlaps": true},
+    {"id": "lifetime-fitness", "name": "Reflection and Integration: Lifetime Fitness (LFIT)", "kind": "choose", "count": 1, "match": {"attribute": "LIFE-FIT"}},
     {"id": "fad", "name": "Additional: Foundations of American Democracy", "kind": "choose", "count": 1, "match": {"attribute": "FAD"}, "overlaps": true}
   ]
 }

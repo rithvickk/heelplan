@@ -25,7 +25,8 @@
    "kind": "credits",
    "credits": 6,
    "match": {
-    "text": "Two (2) additional courses numbered GREK 221 or higher"
+    "subject": "GREK",
+    "min_level": 221
    },
    "id": "r2"
   },

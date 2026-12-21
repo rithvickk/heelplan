@@ -13,4 +13,4 @@ Package layout (see docs/architecture.md):
 - ``api``            FastAPI HTTP layer: the only package that knows about HTTP
 """
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"

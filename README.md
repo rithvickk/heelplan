@@ -41,8 +41,8 @@ pre-filled steps are skipped, one click away if you want to review them.
 </table>
 
 > **Not an official degree audit.** Courses and degree requirements are **imported
-> automatically from the public UNC catalog and unverified**; section times and
-> enrollment numbers are **simulated**.
+> automatically from the public UNC catalog and unverified**. Spring 2027 sections and
+> open seats are a **snapshot** of UNC's public Class Search; waitlist history is **simulated**.
 > Always confirm with your advisor and UNC's official tools.
 
 ## Features
@@ -59,6 +59,7 @@ pre-filled steps are skipped, one click away if you want to review them.
 | 🎓 | **Full IDEAs in Action gen eds**: first-year foundations, focus capacities, reflection and integration, FAD | Catalog gen-ed codes, a checklist for anything finished another way, and "Mark done" for rules HeelPlan can't check |
 | 🗓️ | **Your graduation goal**: pick when you want to finish; if the plan can't make it, HeelPlan finds the lightest credit load that does | The planner re-plans at heavier loads up to 18 credits and offers the fix as one button ([ADR 0008](docs/adr/0008-graduation-goal.md)) |
 | 💡 | **Course ideas for every open slot**: gen eds, electives and fillers come with real courses you could take, best double-dippers first, each with a Rate My Professors search and catalog link | Planner step 6 ranks takeable courses per slot ([ADR 0009](docs/adr/0009-course-ideas-and-rmp-links.md)) |
+| 🗓️ | **Real Spring 2027 sections**: every course's sections, times and open seats from UNC's public Class Search, in the schedule builder and in course ideas | A polite importer that never reads what UNC chose not to publish ([ADR 0010](docs/adr/0010-public-class-search.md)) |
 | ☑️ | **Pick, don't type**: a step-by-step walkthrough with tap-to-choose pills, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)
@@ -86,8 +87,9 @@ pre-filled steps are skipped, one click away if you want to review them.
   demo deploys to GitHub Pages on every push.
 - **Quality gates in CI.** Ruff lint and format, `mypy --strict`, and pytest on
   Python 3.12 and 3.14, plus a Docker build and smoke test on every pull request.
-- **Responsible data use.** No credentials, no scraping of authenticated systems, and
-  enrollment data stays simulated until access is authorized ([data sources](docs/data-sources.md)).
+- **Responsible data use.** No credentials, no scraping of authenticated systems, nothing
+  a publisher chose to hide (UNC's unpublished instructor names stay unread), and waitlist
+  data stays simulated until access is authorized ([data sources](docs/data-sources.md)).
 
 ## Roadmap
 

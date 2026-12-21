@@ -133,6 +133,11 @@ class Section:
     instructor: str
     meetings: tuple[MeetingTime, ...] = field(default_factory=tuple)
     component: SectionComponent = SectionComponent.LECTURE
+    # From UNC's public Class Search: open seats when it was imported (``seats_as_of``,
+    # an ISO date) and how it's taught ("In-Person (On Campus)", "Remote Only").
+    available_seats: int | None = None
+    seats_as_of: str = ""
+    mode: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "course_id", normalize_course_id(self.course_id))

@@ -353,7 +353,7 @@
   <section class="step" id="step-next" data-name="next" data-label="Next semester">
     <p class="eyebrow">Step 8 · Next semester</p>
     <h2 class="title">Now let's build your schedule.</h2>
-    <p class="lede">Pick courses and preferences; HeelPlan finds every conflict-free set of sections and ranks them. <strong>Sections and seat counts are simulated, and only a few sample courses have sections so far.</strong></p>
+    <p class="lede">Pick courses and preferences; HeelPlan finds every conflict-free set of sections and ranks them. Sections and open seats come from UNC's public <a href="https://reports.unc.edu/class-search/" target="_blank" rel="noopener">Class Search</a> (a snapshot: check ConnectCarolina before you register). UNC doesn't publish instructors there, so HeelPlan doesn't show them.</p>
     <div class="card">
       <h3>Schedule builder</h3>
       <div class="grid2">
@@ -362,12 +362,13 @@
       </div>
       <div class="q"><span class="label">Days to keep free</span><div class="pills days" id="sched-free"></div></div>
       <div class="q"><span class="label">Courses</span><span class="hint" id="sched-hint"></span><div class="course-checks" id="sched-courses"></div></div>
+      <div class="q"><label class="label" for="sched-add">Add another course</label><select id="sched-add"></select></div>
       <button class="primary" id="sched-btn" type="button">Find schedules</button>
       <div id="sched-result" style="margin-top:16px"></div>
     </div>
     <div class="card">
-      <h3>Waitlist helper</h3>
-      <p class="muted" style="margin-top:-4px">Pick a section to see its seats, how its waitlist has moved, and your options for getting in.</p>
+      <h3>Waitlist helper (demo)</h3>
+      <p class="muted" style="margin-top:-4px">Pick a section to see its seats, how its waitlist has moved, and your options for getting in. <strong>Seat and waitlist history here is simulated</strong>: real waitlist data needs authorized access.</p>
       <div class="grid2">
         <div><label class="muted" for="section">Section</label><select id="section"></select></div>
         <div><label class="muted" for="schedule">Your other sections (checked for time conflicts; Ctrl-click for several)</label><select id="schedule" multiple size="4"></select></div>
@@ -791,6 +792,8 @@ function ideas(item) {
     el("summary", { textContent: `${what} (${item.options.length})` }),
     el("ol", {}, ...item.options.map(o => el("li", {},
       el("strong", { textContent: o.course_id }), ` · ${o.title} · ${o.credits} cr`,
+      ...(o.sections != null ? [el("small", { textContent: `${o.sections} section${o.sections === 1 ? "" : "s"} this term`
+        + (o.open_seats != null ? ` · ${o.open_seats} open seats when last checked` : "") })] : []),
       ...(o.also_counts.length ? [el("small", { className: "also",
         textContent: "Also counts for: " + o.also_counts.map(n => n.split(": ").pop()).join(", ") })] : []),
       el("small", {}, link(rmpUrl(o.course_id), "Rate My Professors ↗"), link(catalogUrl(o.course_id), "Catalog ↗"))))))];
@@ -992,12 +995,13 @@ function renderGenEds(plan) {
 /* ---------------------------------------------------------- next semester */
 let sectionRows = [];
 const SCHED_DEFAULTS = ["COMP 210", "COMP 211", "MATH 232"];
+let offered = [];  // [{term, courses}] from the imported class schedules
 async function loadSections() {
-  const rows = await api("/enrollment/sections");
-  sectionRows = rows;
-  const terms = [...new Set(rows.map(r => r.section.term))];
-  $("sched-term").replaceChildren(...terms.map(t => option(t, t)));
+  offered = await api("/schedules/offered");
+  $("sched-term").replaceChildren(...offered.map(o => option(o.term, o.term)));
   renderScheduleCourses();
+  const rows = await api("/enrollment/sections");  // the simulated waitlist demo only
+  sectionRows = rows;
   const options = rows.map(r => {
     const s = r.section;
     const times = s.meetings.map(m => `${m.days} ${m.start}`).join(", ");
@@ -1008,17 +1012,30 @@ async function loadSections() {
   $("schedule").replaceChildren(...options.map(([v, t]) => option(v, t)));
 }
 // Pre-tick the courses your plan puts first, when they have sections this term.
+function courseCheck(id, checked = true) {
+  return el("label", {}, el("input", { type: "checkbox", value: id, checked }), id);
+}
+// Courses from your plan's semester for this term (or a few samples), plus a picker for
+// anything else offered that term.
 function renderScheduleCourses() {
   const term = $("sched-term").value;
-  const ids = [...new Set(sectionRows.filter(r => r.section.term === term).map(r => r.section.course_id))].sort();
-  const firstTerm = lastPlan?.semesters[0]?.items.map(i => i.course_id).filter(Boolean) ?? [];
-  const fromPlan = firstTerm.filter(id => ids.includes(id));
-  const defaults = new Set(fromPlan.length ? fromPlan : SCHED_DEFAULTS);
+  const ids = new Set(offered.find(o => o.term === term)?.courses ?? []);
+  const semester = lastPlan?.semesters.find(s => s.term === term) ?? lastPlan?.semesters[0];
+  const fromPlan = (semester?.items.map(i => i.course_id).filter(Boolean) ?? []).filter(id => ids.has(id));
+  const picks = fromPlan.length ? fromPlan : SCHED_DEFAULTS.filter(id => ids.has(id));
   $("sched-hint").textContent = fromPlan.length
-    ? `Pre-ticked from your plan's first semester: ${fromPlan.join(", ")}.`
-    : "Only sample courses have sections so far; a few are pre-ticked to try.";
-  $("sched-courses").replaceChildren(...ids.map(id => el("label", {},
-    el("input", { type: "checkbox", value: id, checked: defaults.has(id) }), id)));
+    ? `Pre-ticked from your plan (${semester.term}): ${fromPlan.join(", ")}.`
+    : "A few sample courses to try; add your own below.";
+  $("sched-courses").replaceChildren(...picks.map(id => courseCheck(id)));
+  $("sched-add").replaceChildren(option("", `Pick from ${ids.size} courses offered ${term}…`),
+    ...[...ids].sort().map(id => option(id, id)));
+}
+function addScheduleCourse() {
+  const id = $("sched-add").value;
+  if (!id) return;
+  const box = document.querySelector(`#sched-courses input[value="${CSS.escape(id)}"]`);
+  if (box) box.checked = true; else $("sched-courses").append(courseCheck(id));
+  $("sched-add").value = "";
 }
 async function buildSchedules() {
   const out = $("sched-result");
@@ -1040,7 +1057,9 @@ async function buildSchedules() {
     nodes.push(el("div", { className: "semesters" }, ...data.schedules.map((sch, n) => el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: `Option ${n + 1}` }), el("span", { textContent: `penalty ${sch.penalty}` })),
       el("ul", {}, ...sch.sections.map(s => el("li", { textContent:
-        `${s.course_id}-${s.section_number} · ${s.meetings.map(m => `${m.days} ${m.start}-${m.end}`).join(", ")}` }))),
+        `${s.course_id}-${s.section_number} · ${s.meetings.map(m => `${m.days} ${m.start}-${m.end}`).join(", ") || "time not listed"}`
+        + (s.available_seats != null ? ` · ${s.available_seats} open seat${s.available_seats === 1 ? "" : "s"}` : "")
+        + (s.mode && !s.mode.startsWith("In-Person") ? ` · ${s.mode}` : "") }))),
       ...sch.notes.map(note => el("p", { className: "warn", textContent: note }))))));
     out.replaceChildren(...nodes);
   } catch (err) {
@@ -1093,6 +1112,7 @@ $("minor-pick").addEventListener("change", e => addProgram(e.target));
 $("add-subject").addEventListener("change", () => pickSubject().catch(err => alert(err.message)));
 $("add-course").addEventListener("change", pickCourse);
 $("sched-term").addEventListener("change", renderScheduleCourses);
+$("sched-add").addEventListener("change", addScheduleCourse);
 $("delay-btn").addEventListener("click", showDelay);
 $("sched-btn").addEventListener("click", buildSchedules);
 $("insight-btn").addEventListener("click", showInsight);

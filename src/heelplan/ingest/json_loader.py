@@ -51,7 +51,7 @@ def parse_course(raw: dict[str, Any]) -> Course:
     )
 
 
-def parse_section(raw: dict[str, Any], term: Term) -> Section:
+def parse_section(raw: dict[str, Any], term: Term, as_of: str = "") -> Section:
     meetings = tuple(
         MeetingTime(
             days=Weekday.parse_days(m["days"]),
@@ -65,9 +65,12 @@ def parse_section(raw: dict[str, Any], term: Term) -> Section:
         course_id=raw["course"],
         section_number=raw["section"],
         term=term,
-        instructor=raw.get("instructor", "Staff"),
+        instructor=raw.get("instructor", "Not published"),
         meetings=meetings,
         component=SectionComponent(raw.get("component", "LEC")),
+        available_seats=raw.get("available_seats"),
+        seats_as_of=as_of if raw.get("available_seats") is not None else "",
+        mode=raw.get("mode", ""),
     )
 
 
@@ -125,7 +128,7 @@ def load_sections(data_dir: Path) -> tuple[list[Section], list[SectionSeed]]:
         term = _with_context(f"{path.name} term", Term.parse, raw["term"])
         for entry in raw["sections"]:
             label = f"{path.name} {entry.get('course')}-{entry.get('section')}"
-            section = _with_context(label, parse_section, entry, term)
+            section = _with_context(label, parse_section, entry, term, raw.get("as_of", ""))
             sections.append(section)
             if "enrollment" in entry:
                 e = entry["enrollment"]
@@ -150,7 +153,35 @@ def load_catalog(data_dir: Path) -> tuple[Catalog, list[SectionSeed]]:
         for c in raw["courses"]
     ]
     sections, seeds = load_sections(data_dir)
+    seeds += load_enrollment_demo(data_dir, {s.section_id for s in sections})
     return Catalog(courses, sections), seeds
+
+
+def load_enrollment_demo(data_dir: Path, section_ids: set[str]) -> list[SectionSeed]:
+    """SIMULATED seat numbers for the waitlist-insight demo (data/enrollment_demo.json).
+
+    Each entry names a real section; ones that aren't in the section data are skipped.
+    """
+    path = data_dir / "enrollment_demo.json"
+    if not path.exists():
+        return []
+    raw = _read_json(path)
+    term = _with_context(f"{path.name} term", Term.parse, raw["term"])
+    seeds = []
+    for e in raw["sections"]:
+        section_id = Section(e["course"], e["section"], term, "").section_id
+        if section_id in section_ids:
+            seeds.append(
+                SectionSeed(
+                    section_id=section_id,
+                    capacity=e["capacity"],
+                    enrolled=e["enrolled"],
+                    waitlist_capacity=e.get("waitlist_capacity", 0),
+                    waitlist_count=e.get("waitlist_count", 0),
+                    reserved_open_seats=e.get("reserved_open_seats", 0),
+                )
+            )
+    return seeds
 
 
 def load_programs(data_dir: Path) -> dict[str, Program]:

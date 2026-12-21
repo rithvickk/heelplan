@@ -515,6 +515,8 @@ class DegreePlanner:
         for k, r in open_reqs.items():
             if not r.matcher.is_rule_based:  # explicit lists aren't in ``hits``
                 candidates[k] = [c for c in self._courses_matching(r) if c.course_id in in_pool]
+        # For terms with real section data, only suggest courses actually offered.
+        offered = {t: self._catalog.offered_in(t) for t in self._catalog.section_terms()}
         shown: Counter[str] = Counter()
         result: list[PlannedSemester] = []
         for semester in semesters:
@@ -529,6 +531,8 @@ class DegreePlanner:
                             pick = [c for c in pick if c.credits <= item.credits]
                         if swappable:  # alternatives that fit the same slot
                             pick = [c for c in pick if c.credits == item.credits]
+                        if semester.term in offered:
+                            pick = [c for c in pick if c.course_id in offered[semester.term]]
                         options = _options_for(
                             pick,
                             item.requirement,

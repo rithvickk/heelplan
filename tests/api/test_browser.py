@@ -184,3 +184,18 @@ def test_placeholders_come_with_course_ideas(client: TestClient) -> None:
     assert option["title"] and option["credits"] > 0 and option["gen_eds"]
     planned = {i["course_id"] for i in items if i["course_id"]}
     assert not planned & {o["course_id"] for i in items for o in i["options"]}
+
+
+def test_class_search_sections_and_offered_courses(client: TestClient) -> None:
+    offered = client.get("/schedules/offered").json()
+    spring = next(o for o in offered if o["term"] == "Spring 2027")
+    assert len(spring["courses"]) > 500 and "COMP 210" in spring["courses"]
+    sections = client.get("/courses/COMP/210/sections", params={"term": "Spring 2027"}).json()
+    assert sections and all(s["instructor"] == "Not published" for s in sections)
+    assert any(s["available_seats"] is not None and s["seats_as_of"] for s in sections)
+
+
+def test_waitlist_demo_lists_only_simulated_sections(client: TestClient) -> None:
+    rows = client.get("/enrollment/sections").json()
+    assert 0 < len(rows) <= 11
+    assert all(r["snapshot"] is not None for r in rows)

@@ -30,4 +30,6 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 24 | IDEAs Reflection & Integration requirements are planned as zero-credit reminders to pick a course that double-counts | They are usually met by major or focus-capacity courses | Model which courses carry each attribute per term |
 | 25 | The heavier-load suggestion tries limits up to 18 credits | UNC's usual cap without a dean's approval | Read the limit from policy data |
 | 26 | Course ideas are ranked by double-counting, department and level only | No enrollment, popularity or quality data | Rank by seats and student feedback once real data exists |
-| 27 | Rate My Professors is a search link; ratings aren't shown in HeelPlan | No public API, terms bar scraping, no real instructor names | Use real section instructors from an authorized source, then link professor pages |
+| 27 | Rate My Professors is a course search link; ratings aren't shown in HeelPlan | No public API, terms bar scraping, and UNC doesn't publish instructors (ADR 0010) | Use real section instructors from an authorized source, then link professor pages |
+| 28 | Spring 2027 sections are a snapshot from UNC's public Class Search; open seats go stale | No live feed without authorization | Re-run the importer before registration; add terms as published |
+| 29 | Public Class Search doesn't say lecture vs lab/recitation, so every section is a lecture alternative | Not in the public markup | Pair sections by number pattern (001 vs 601) once verified |

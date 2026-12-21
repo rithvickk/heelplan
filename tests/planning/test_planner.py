@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from heelplan.catalog.catalog import Catalog
-from heelplan.catalog.models import Course
+from heelplan.catalog.models import Course, Section
 from heelplan.common import Grade, Season, Term
 from heelplan.planning.models import (
     CompletedCourse,
@@ -396,3 +396,39 @@ def test_cost_counts_only_the_cheapest_way_to_qualify() -> None:
     plan = _one_program_planner(courses, elective).generate(profile)
     assert "COMP 455" in _planned(plan)
     assert "PHYS 118" not in _planned(plan)
+
+
+def test_ideas_only_offered_courses_when_the_term_has_sections() -> None:
+    courses = [
+        make_course("COMP 110"),
+        make_course("ARTH 101", gen_eds=["FC-AESTH"]),
+        make_course("ARTS 101", gen_eds=["FC-AESTH"]),
+    ]
+    spring = Term(Season.SPRING, 2028)
+    sections = [Section("ARTS 101", "001", spring, "")]  # only ARTS 101 runs that spring
+    gen_ed = Program(
+        "GE",
+        "Gen Ed",
+        ProgramKind.GEN_ED,
+        "2025-2026",
+        (
+            Requirement(
+                "aesth", "Aesthetic", RequirementKind.CHOOSE, CourseMatcher(attribute="FC-AESTH"), 1
+            ),
+        ),
+    )
+    major = Program(
+        "P",
+        "P",
+        ProgramKind.MAJOR,
+        "2025-2026",
+        (
+            Requirement(
+                "core", "Core", RequirementKind.ALL, CourseMatcher(courses=frozenset({"COMP 110"}))
+            ),
+        ),
+    )
+    planner = DegreePlanner(Catalog(courses, sections), {"P": major, "GE": gen_ed}, "GE")
+    plan = planner.generate(StudentProfile(("P",), 4, spring))
+    aesth = next(i for i in _items(plan) if i.requirement == "GE:aesth")
+    assert [o.course_id for o in aesth.options] == ["ARTS 101"]

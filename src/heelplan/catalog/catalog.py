@@ -33,6 +33,12 @@ class Catalog:
             if section.section_id in self._sections:
                 raise ValueError(f"Duplicate section {section.section_id}")
             self._sections[section.section_id] = section
+        # Thousands of real sections: index them by course so lookups don't scan them all.
+        self._by_course: dict[str, list[Section]] = {}
+        for section in sorted(
+            self._sections.values(), key=lambda s: (s.term, s.course_id, s.section_number)
+        ):
+            self._by_course.setdefault(section.course_id, []).append(section)
 
     def __len__(self) -> int:
         return len(self._courses)
@@ -55,11 +61,19 @@ class Catalog:
     def courses(self) -> list[Course]:
         return list(self._courses.values())
 
+    def section_terms(self) -> list[Term]:
+        """Terms that have section data, earliest first."""
+        return sorted({s.term for s in self._sections.values()})
+
+    def offered_in(self, term: Term) -> set[str]:
+        """IDs of courses with at least one section in ``term``."""
+        return {s.course_id for s in self._sections.values() if s.term == term}
+
     def sections(self, course_id: str | None = None, term: Term | None = None) -> list[Section]:
-        result = list(self._sections.values())
         if course_id is not None:
-            normalized = normalize_course_id(course_id)
-            result = [s for s in result if s.course_id == normalized]
+            result = list(self._by_course.get(normalize_course_id(course_id), ()))
+        else:
+            result = list(self._sections.values())
         if term is not None:
             result = [s for s in result if s.term == term]
         return sorted(result, key=lambda s: (s.term, s.course_id, s.section_number))

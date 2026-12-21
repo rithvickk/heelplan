@@ -32,6 +32,8 @@ def list_availability(container: Container) -> list[SectionAvailabilityOut]:
     result = []
     for section in container.catalog.sections():
         snap = container.history.latest(section.section_id)
+        if snap is None:  # only the (simulated) sections the insight demo tracks
+            continue
         result.append(
             SectionAvailabilityOut(
                 section=SectionOut.from_domain(section),

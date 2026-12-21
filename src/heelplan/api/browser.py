@@ -92,6 +92,7 @@ _ROUTES: list[tuple[str, re.Pattern[str], Handler]] = [
         lambda c, m, q, b: enrollment.list_availability(c),
     ),
     ("GET", re.compile(r"/enrollment/sections/(?P<section_id>[^/]+)/insight"), _insight),
+    ("GET", re.compile(r"/schedules/offered"), lambda c, m, q, b: schedules.offered(c)),
     (
         "POST",
         re.compile(r"/tracker/import"),

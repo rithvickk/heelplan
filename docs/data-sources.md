@@ -5,8 +5,8 @@
 | Course titles, descriptions, credits, gen eds, prerequisites | Imported from the public catalog (`/courses/<subject>/`) into `data/courses.json` | **Auto-parsed, unverified** | Prerequisites are parsed from sentences; ask the Registrar for a structured export |
 | Degree requirements (all majors, minors, concentrations) | Imported from the public catalog (`/undergraduate/programs-study/`) into `data/programs/` | **Auto-parsed, unverified** | Check one program line by line, then mark `"status": "verified"` |
 | IDEAs in Action gen-ed requirements | Hand-written (`data/programs/gened_ideas_2025.json`) | **Simplified** | Model the remaining components |
-| Sections and meeting times | Simulated (`data/sections/`) | **Fake** | Public class search, if permitted; otherwise a Registrar data feed |
-| Seats and waitlists | `SimulatedEnrollmentSource` | **Fake** | Only with written authorization from the Registrar / ITS |
+| Sections, meeting times, open seats (Spring 2027) | Imported from UNC's public Class Search (`reports.unc.edu/class-search`) into `data/sections/2027_spring.json` | **Real, snapshot** | Re-run `scripts/import_unc_class_search.py` per term. Instructors and rooms are not published there and are never read (ADR 0010) |
+| Waitlist history (insight demo) | `SimulatedEnrollmentSource` seeded from `data/enrollment_demo.json` | **Fake** | Only with written authorization from the Registrar / ITS |
 
 ## How the catalog import works
 
@@ -21,9 +21,21 @@ and caches every page so re-running the importer never re-downloads. Parsing liv
 `src/heelplan/ingest/unc_catalog.py` (pure functions, tested on HTML snippets in
 `tests/ingest/`). Rerun both scripts when a new catalog year is published.
 
+## How the class-schedule import works
+
+```
+python scripts/import_unc_class_search.py            # Spring 2027 (default)
+python scripts/import_unc_class_search.py --offline  # re-parse cached pages only
+```
+
+One public page per subject, one request per second, an identifying User-Agent, cached in
+`.cache/unc-class-search/` with **HTML comments removed**: UNC hid instructor and room
+names in comments on purpose, so HeelPlan never stores or uses them.
+
 ## Hard rules
 - Never ask for, store, or transmit a student's Onyen or password.
 - Never bypass authentication, CAPTCHAs, or rate limits, and never automate registration.
+- Don't recover data a publisher deliberately hid (e.g. commented-out markup).
 - Respect robots.txt and terms of use. Throttle requests and identify the client honestly.
 - Individual waitlist *positions* are personal data. Use them only with authorized access and the student's consent.
 

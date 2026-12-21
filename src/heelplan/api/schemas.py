@@ -81,6 +81,9 @@ class SectionOut(BaseModel):
     instructor: str
     component: str
     meetings: list[MeetingOut]
+    available_seats: int | None = Field(None, description="Open seats on seats_as_of")
+    seats_as_of: str | None = None
+    mode: str = ""
 
     @classmethod
     def from_domain(cls, s: Section) -> SectionOut:
@@ -91,6 +94,9 @@ class SectionOut(BaseModel):
             term=str(s.term),
             instructor=s.instructor,
             component=s.component.value,
+            available_seats=s.available_seats,
+            seats_as_of=s.seats_as_of or None,
+            mode=s.mode,
             meetings=[
                 MeetingOut(
                     days=m.day_codes,
@@ -226,6 +232,10 @@ class CourseOptionOut(BaseModel):
     credits: float
     gen_eds: list[str]
     also_counts: list[str] = Field(description="Other open requirements this course satisfies too")
+    sections: int | None = Field(
+        None, description="Sections that term, when HeelPlan has that term's schedule"
+    )
+    open_seats: int | None = Field(None, description="Open seats across them (a snapshot)")
 
 
 class PlannedItemOut(BaseModel):
@@ -285,14 +295,20 @@ class PlanOut(BaseModel):
 
     @classmethod
     def from_domain(cls, plan: Plan, catalog: Catalog) -> PlanOut:
-        def option(o: CourseOption) -> CourseOptionOut:
+        known_terms = set(catalog.section_terms())
+
+        def option(o: CourseOption, term: Term) -> CourseOptionOut:
             c = catalog.require(o.course_id)
+            sections = catalog.sections(c.course_id, term) if term in known_terms else None
+            seats = [s.available_seats for s in sections or () if s.available_seats is not None]
             return CourseOptionOut(
                 course_id=c.course_id,
                 title=c.title,
                 credits=c.credits,
                 gen_eds=sorted(c.gen_eds),
                 also_counts=list(o.also_counts),
+                sections=len(sections) if sections is not None else None,
+                open_seats=sum(seats) if seats else None,
             )
 
         return cls(
@@ -317,7 +333,7 @@ class PlanOut(BaseModel):
                             reasons=list(i.reasons),
                             flexible=i.flexible,
                             requirement=i.requirement,
-                            options=[option(o) for o in i.options],
+                            options=[option(o, s.term) for o in i.options],
                         )
                         for i in s.items
                     ],
@@ -680,3 +696,8 @@ class TrackerImportOut(BaseModel):
             other_credit=list(result.other_credit),
             notes=list(result.notes),
         )
+
+
+class OfferedTermOut(BaseModel):
+    term: str
+    courses: list[str]

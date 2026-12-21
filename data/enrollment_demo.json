@@ -1,0 +1,16 @@
+{
+"_notice": "SIMULATED enrollment numbers for the waitlist-insight demo (ADR 0003). Not real UNC data. Each entry names a real Spring 2027 section; entries whose section isn't in data/sections/ are skipped.",
+"term": "Spring 2027",
+"sections": [
+{"course": "COMP 110", "section": "001", "capacity": 300, "enrolled": 284},
+{"course": "COMP 210", "section": "001", "capacity": 150, "enrolled": 150, "waitlist_capacity": 30, "waitlist_count": 18},
+{"course": "COMP 210", "section": "002", "capacity": 150, "enrolled": 146, "reserved_open_seats": 2, "waitlist_capacity": 30, "waitlist_count": 0},
+{"course": "COMP 211", "section": "001", "capacity": 120, "enrolled": 120, "waitlist_capacity": 20, "waitlist_count": 20},
+{"course": "COMP 301", "section": "001", "capacity": 100, "enrolled": 100, "waitlist_capacity": 25, "waitlist_count": 9},
+{"course": "COMP 311", "section": "001", "capacity": 90, "enrolled": 84},
+{"course": "COMP 455", "section": "001", "capacity": 80, "enrolled": 80, "waitlist_capacity": 15, "waitlist_count": 6},
+{"course": "COMP 550", "section": "001", "capacity": 100, "enrolled": 97},
+{"course": "MATH 232", "section": "001", "capacity": 40, "enrolled": 40, "waitlist_capacity": 10, "waitlist_count": 4},
+{"course": "MATH 232", "section": "002", "capacity": 40, "enrolled": 37},
+{"course": "STOR 155", "section": "001", "capacity": 200, "enrolled": 191}
+]}

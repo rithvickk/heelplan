@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/data-science-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -92,6 +92,384 @@
     "text": "Four additional courses from a concentration area (see below)"
    },
    "id": "r7"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "data-journalism",
+     "name": "Data Journalism",
+     "description": "This concentration equips students to understand how to employ data science to find and tell hidden stories that inform the public discourse, civic life and democracy.",
+     "requirements": [
+      {
+       "name": "Data Journalism",
+       "kind": "all",
+       "courses": [
+        "MEJO 487",
+        "MEJO 570"
+       ],
+       "id": "concentration-data-journalism-0r1"
+      },
+      {
+       "name": "Data Journalism: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "GEOG 215",
+        "LING 460",
+        "POLI 209",
+        "STOR 538"
+       ],
+       "id": "concentration-data-journalism-0r2"
+      },
+      {
+       "name": "Data Journalism: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "MEJO 459",
+        "MEJO 553",
+        "MEJO 625",
+        "MEJO 630"
+       ],
+       "id": "concentration-data-journalism-0r3"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "MEJO 487",
+      "MEJO 570",
+      "GEOG 215",
+      "LING 460",
+      "POLI 209",
+      "STOR 538",
+      "MEJO 459",
+      "MEJO 553",
+      "MEJO 625",
+      "MEJO 630"
+     ]
+    },
+    {
+     "id": "economic-analysis",
+     "name": "Economic Analysis",
+     "description": "This concentration prepares students for careers in quantitatively focused occupations at the intersection of economics and data science.",
+     "requirements": [
+      {
+       "name": "Economic Analysis",
+       "kind": "all",
+       "courses": [
+        "ECON 370",
+        "ECON 400",
+        "ECON 470"
+       ],
+       "id": "concentration-economic-analysis-0r1"
+      },
+      {
+       "name": "Economic Analysis: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ECON 423",
+        "ECON 425",
+        "ECON 445",
+        "ECON 450",
+        "ECON 480",
+        "ECON 522",
+        "ECON 525",
+        "ECON 545",
+        "ECON 550",
+        "ECON 551",
+        "ECON 552",
+        "ECON 571",
+        "ECON 573I",
+        "ECON 575",
+        "ECON 580"
+       ],
+       "id": "concentration-economic-analysis-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "ECON 370",
+      "ECON 400",
+      "ECON 470",
+      "ECON 423",
+      "ECON 425",
+      "ECON 445",
+      "ECON 450",
+      "ECON 480",
+      "ECON 522",
+      "ECON 525",
+      "ECON 545",
+      "ECON 550",
+      "ECON 551",
+      "ECON 552",
+      "ECON 571",
+      "ECON 573I",
+      "ECON 575",
+      "ECON 580"
+     ]
+    },
+    {
+     "id": "quantitative-language-science",
+     "name": "Quantitative Language Science",
+     "description": "This concentration explores how data-science methods including statistical, mathematical, and computational methods are applied to study theoretical language science/linguistics, and natural language processing.",
+     "requirements": [
+      {
+       "name": "Quantitative Language Science",
+       "kind": "all",
+       "courses": [
+        "LING 401",
+        "LING 460",
+        "LING 540"
+       ],
+       "id": "concentration-quantitative-language-science-0r1"
+      },
+      {
+       "name": "Quantitative Language Science: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "LING 225",
+        "LING 520"
+       ],
+       "id": "concentration-quantitative-language-science-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "LING 401",
+      "LING 460",
+      "LING 540",
+      "LING 225",
+      "LING 520"
+     ]
+    },
+    {
+     "id": "urban-data-analytics",
+     "name": "Urban Data Analytics",
+     "description": "This concentration equips students with the skills necessary to apply data science tools for the public good, specifically to improve the quality of life of people in human settlements.",
+     "requirements": [
+      {
+       "name": "Urban Data Analytics: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 246",
+        "PLAN 247",
+        "PLAN 256",
+        "PLAN 257",
+        "PLAN 714",
+        "PLAN 562"
+       ],
+       "id": "concentration-urban-data-analytics-0r1"
+      },
+      {
+       "name": "Urban Data Analytics: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 372",
+        "PLAN 672"
+       ],
+       "id": "concentration-urban-data-analytics-0r2"
+      },
+      {
+       "name": "Urban Data Analytics: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 591",
+        "PLAN 635",
+        "PLAN 636",
+        "PLAN 637",
+        "PLAN 671",
+        "PLAN 720",
+        "PLAN 739",
+        "PLAN 745"
+       ],
+       "id": "concentration-urban-data-analytics-0r3"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "PLAN 246",
+      "PLAN 247",
+      "PLAN 256",
+      "PLAN 257",
+      "PLAN 714",
+      "PLAN 562",
+      "PLAN 372",
+      "PLAN 672",
+      "PLAN 591",
+      "PLAN 635",
+      "PLAN 636",
+      "PLAN 637",
+      "PLAN 671",
+      "PLAN 720",
+      "PLAN 739",
+      "PLAN 745"
+     ]
+    },
+    {
+     "id": "sociology",
+     "name": "Sociology",
+     "description": "The sociology concentration enables students to understand how data, the analysis of data, and social scientific methodological approaches can be used to study people in society, including interpersonal dynamics, inequality, social structures, and cultural systems.",
+     "requirements": [
+      {
+       "name": "Sociology",
+       "kind": "all",
+       "courses": [
+        "SOCI 251"
+       ],
+       "id": "concentration-sociology-0r1"
+      },
+      {
+       "name": "Sociology: Select three of the following options",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "SOCI 121",
+        "SOCI 172",
+        "SOCI 180",
+        "SOCI 252",
+        "SOCI 277",
+        "SOCI 302",
+        "SOCI 412",
+        "SOCI 415",
+        "SOCI 419",
+        "SOCI 420",
+        "SOCI 427",
+        "SOCI 429",
+        "SOCI 433",
+        "SOCI 468",
+        "SOCI 469"
+       ],
+       "id": "concentration-sociology-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "SOCI 251",
+      "SOCI 121",
+      "SOCI 172",
+      "SOCI 180",
+      "SOCI 252",
+      "SOCI 277",
+      "SOCI 302",
+      "SOCI 412",
+      "SOCI 415",
+      "SOCI 419",
+      "SOCI 420",
+      "SOCI 427",
+      "SOCI 429",
+      "SOCI 433",
+      "SOCI 468",
+      "SOCI 469"
+     ]
+    },
+    {
+     "id": "data-and-society",
+     "name": "Data and Society",
+     "description": "This concentration equips students to understand the social, cultural, historical, and political dimensions and impacts of data-driven technologies.",
+     "requirements": [
+      {
+       "name": "Data and Society: Select four of the following options",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "COMM 249",
+        "COMM 348",
+        "COMM 360",
+        "COMM 453",
+        "COMP 380",
+        "MEJO 242"
+       ],
+       "id": "concentration-data-and-society-0r1"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "COMM 249",
+      "COMM 348",
+      "COMM 360",
+      "COMM 453",
+      "COMP 380",
+      "MEJO 242"
+     ]
+    },
+    {
+     "id": "geographic-information-science",
+     "name": "Geographic Information Science",
+     "description": "This concentration equips students to understand fundamentals of GIScience concepts and build expert knowledge in the use of geospatial technologies such as GIS, remote sensing, spatial analysis and modeling, database development and management, programming, Web GIS, and geovisualization.",
+     "requirements": [
+      {
+       "name": "Geographic Information Science",
+       "kind": "all",
+       "courses": [
+        "GEOG 215",
+        "GEOG 370"
+       ],
+       "id": "concentration-geographic-information-science-0r1"
+      },
+      {
+       "name": "Geographic Information Science: Select two of the following options",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "GEOG 391",
+        "GEOG 410",
+        "GEOG 456",
+        "GEOG 477",
+        "GEOG 491",
+        "GEOG 541",
+        "GEOG 544",
+        "GEOG 555",
+        "GEOG 567",
+        "GEOG 577",
+        "GEOG 591",
+        "GEOG 592"
+       ],
+       "id": "concentration-geographic-information-science-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "GEOG 215",
+      "GEOG 370",
+      "GEOG 391",
+      "GEOG 410",
+      "GEOG 456",
+      "GEOG 477",
+      "GEOG 491",
+      "GEOG 541",
+      "GEOG 544",
+      "GEOG 555",
+      "GEOG 567",
+      "GEOG 577",
+      "GEOG 591",
+      "GEOG 592"
+     ]
+    }
+   ]
   }
  ]
 }

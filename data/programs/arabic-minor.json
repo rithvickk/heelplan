@@ -7,22 +7,13 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/arabic-minor/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
    "name": "Core Requirements: Three language courses beyond ARAB 203",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "subject": "ARAB",
-    "min_level": 204
-   },
-   "id": "r1"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 3,
    "courses": [
     "ARAB 204",
     "ARAB 300",
@@ -31,9 +22,10 @@
     "ARAB 407",
     "ARAB 408",
     "ARAB 409",
-    "ARAB 410"
+    "ARAB 410",
+    "ARAB 203"
    ],
-   "id": "r2"
+   "id": "r1"
   },
   {
    "name": "Core Requirements: One additional course chosen from among the following",
@@ -87,7 +79,7 @@
     "FREN 617",
     "RELI 681"
    ],
-   "id": "r3"
+   "id": "r2"
   }
  ]
 }

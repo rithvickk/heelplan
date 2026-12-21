@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geography-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -43,6 +43,221 @@
     "subject": "GEOG"
    },
    "id": "r3"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "pathway",
+   "label": "Pathway",
+   "required": false,
+   "options": [
+    {
+     "id": "urban-development-and-planning",
+     "name": "Urban Development and Planning",
+     "description": "For the first time in human history over half of the world’s population lives in cities. This presents a monumental challenge to politicians, urban planners, and citizens to build sustainable, just, and livable urban spaces.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 228",
+      "GEOG 423",
+      "GEOG 428",
+      "GEOG 429",
+      "GEOG 430",
+      "GEOG 458",
+      "GEOG 542",
+      "GEOG 391",
+      "GEOG 392",
+      "GEOG 491",
+      "GEOG 591",
+      "GEOG 697"
+     ]
+    },
+    {
+     "id": "diversity-and-justice",
+     "name": "Diversity and Justice",
+     "description": "How do the places, spaces, and environments that we inhabit reinforce structures of oppression or create the potential for liberation?",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 56",
+      "GEOG 67",
+      "GEOG 225",
+      "GEOG 228",
+      "GEOG 212",
+      "GEOG 232",
+      "GEOG 447I",
+      "GEOG 470",
+      "GEOG 480",
+      "GEOG 650",
+      "GEOG 491",
+      "GEOG 541",
+      "GEOG 543",
+      "GEOG 591"
+     ]
+    },
+    {
+     "id": "climatology",
+     "name": "Climatology",
+     "description": "The emphasis of this pathway is on developing an understanding of the Earth’s climate system, the impacts of climate on environmental and human sectors, and in gaining quantitative skills that can be used to analyze climate and weather.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 110",
+      "GEOG 111",
+      "GEOG 412",
+      "GEOG 414",
+      "GEOG 416",
+      "GEOG 391",
+      "GEOG 410",
+      "GEOG 477",
+      "MATH 231",
+      "MATH 232",
+      "MATH 383",
+      "STOR 151",
+      "STOR 155",
+      "COMP 110",
+      "COMP 116"
+     ]
+    },
+    {
+     "id": "international-development-and-globalizat",
+     "name": "International Development and Globalization",
+     "description": "The international development and globalization pathway will prepare students with the practical tools and intellectual framework to become participants and leaders in the world of international development.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 120",
+      "GEOG 121",
+      "GEOG 123",
+      "GEOG 130",
+      "GEOG 259",
+      "GEOG 265",
+      "GEOG 266",
+      "GEOG 267",
+      "GEOG 268",
+      "GEOG 464",
+      "GEOG 423",
+      "GEOG 428",
+      "GEOG 453",
+      "GEOG 460",
+      "GEOG 470",
+      "GLBL 210I",
+      "GEOG 435",
+      "GEOG 447I",
+      "GEOG 448",
+      "GEOG 452",
+      "GEOG 480"
+     ]
+    },
+    {
+     "id": "giscience",
+     "name": "GIScience",
+     "description": "Geographic information science (GIScience) emphasizes geographic information technologies, their real-world applications, and the science and technology underlying them.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 370",
+      "GEOG 391",
+      "GEOG 410",
+      "GEOG 477",
+      "GEOG 541",
+      "GEOG 577",
+      "GEOG 591",
+      "GEOG 592",
+      "GEOG 594",
+      "GEOG 597",
+      "COMP 116",
+      "COMP 401",
+      "COMP 410",
+      "MATH 231",
+      "MATH 232",
+      "MATH 383",
+      "MATH 577",
+      "ENEC 468"
+     ]
+    },
+    {
+     "id": "geography-of-health-and-disease",
+     "name": "Geography of Health and Disease",
+     "description": "Health geography takes a socio-ecological approach, rather than a biomedical approach to understanding the occurrence of human disease and wellbeing.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 60",
+      "GEOG 222",
+      "GEOG 446",
+      "GEOG 451",
+      "GEOG 542",
+      "GEOG 232",
+      "GEOG 269",
+      "GEOG 391",
+      "GEOG 410",
+      "ANTH 319",
+      "BIOL 101",
+      "SOCI 121",
+      "SOCI 172",
+      "STOR 151",
+      "STOR 155",
+      "STOR 358"
+     ]
+    },
+    {
+     "id": "political-ecology",
+     "name": "Political Ecology",
+     "description": "Political ecologists study the reciprocal and dynamic relations between society and nature. How do markets, social relations, and populations influence resource governance practices and vice versa?",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 141",
+      "GEOG 212",
+      "GEOG 232",
+      "GEOG 414",
+      "GEOG 435",
+      "GEOG 470",
+      "GEOG 370",
+      "GEOG 391",
+      "GEOG 392",
+      "GEOG 222",
+      "ANTH 139",
+      "ANTH 151",
+      "ANTH 238",
+      "ANTH 306",
+      "ANTH 320",
+      "AMST 175"
+     ]
+    },
+    {
+     "id": "culture-society-and-space",
+     "name": "Culture, Society, and Space",
+     "description": "How are our identities, experiences, and daily practices shaped by the places that we live in? How do we transform our environments to reflect who we are? These questions underpin key debates about culture and society today.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "GEOG 120",
+      "GEOG 121",
+      "GEOG 123",
+      "GEOG 124",
+      "GEOG 125",
+      "GEOG 225",
+      "GEOG 281",
+      "GEOG 423",
+      "GEOG 424",
+      "GEOG 428",
+      "GEOG 430",
+      "GEOG 447I",
+      "GEOG 115",
+      "GEOG 370",
+      "GEOG 391",
+      "GEOG 392",
+      "ANTH 102",
+      "ANTH 120",
+      "ANTH 259",
+      "ANTH 428",
+      "COMM 140",
+      "COMM 450"
+     ]
+    }
+   ]
   }
  ]
 }

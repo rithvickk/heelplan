@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/statistics-analytics-majors-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -110,13 +110,103 @@
    "id": "r10"
   },
   {
+   "id": "r11",
    "name": "Additional Requirements: Three additional courses from either Group A or Group B (see lists below)",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "Three additional courses from either Group A or Group B (see lists below)"
-   },
-   "id": "r11"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "STOR 305",
+    "STOR 323I",
+    "STOR 470",
+    "STOR 471",
+    "STOR 472",
+    "STOR 473",
+    "STOR 475",
+    "STOR 512",
+    "STOR 536",
+    "STOR 538",
+    "STOR 543",
+    "STOR 545",
+    "STOR 555",
+    "STOR 556",
+    "STOR 557",
+    "STOR 565",
+    "STOR 566",
+    "STOR 572",
+    "STOR 697",
+    "BIOS 664",
+    "BUSI 403",
+    "BUSI 408",
+    "BUSI 410",
+    "BUSI 532",
+    "BUSI 533",
+    "COMP 401",
+    "COMP 301",
+    "COMP 410",
+    "COMP 210",
+    "COMP 421",
+    "ECON 410",
+    "ECON 420",
+    "ECON 511",
+    "INLS 523",
+    "MATH 383",
+    "MATH 521",
+    "MATH 522",
+    "MATH 523",
+    "MATH 524",
+    "MATH 548",
+    "MATH 566"
+   ]
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "pathway",
+   "label": "Pathway",
+   "required": false,
+   "options": [
+    {
+     "id": "actuarial-science",
+     "name": "Actuarial Science",
+     "description": "This pathway equips students to quantify and manage financial risk in uncertain, high-stakes settings like insurance, pensions, healthcare, investments, and enterprise risk management.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "STOR 470",
+      "STOR 471",
+      "STOR 472",
+      "STOR 473"
+     ]
+    },
+    {
+     "id": "decision-analytics",
+     "name": "Decision Analytics",
+     "description": "This pathway is for students who are interested in focusing their studies on making data-driven decisions in complex systems.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "STOR 475",
+      "STOR 512",
+      "STOR 543",
+      "STOR 545",
+      "STOR 572"
+     ]
+    },
+    {
+     "id": "machine-learning",
+     "name": "Machine Learning",
+     "description": "This pathway combines advanced statistical training with enhanced computational and data analytic training for those planning careers in information intensive industries or research.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "STOR 512",
+      "STOR 556",
+      "STOR 557",
+      "STOR 565",
+      "STOR 566"
+     ]
+    }
+   ]
   }
  ]
 }

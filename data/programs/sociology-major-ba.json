@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/sociology-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -41,6 +41,120 @@
     "subject": "SOCI"
    },
    "id": "r3"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "career",
+   "label": "Career area",
+   "required": false,
+   "options": [
+    {
+     "id": "business-and-industry",
+     "name": "Business and Industry",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 131",
+      "SOCI 251",
+      "SOCI 252",
+      "SOCI 410",
+      "SOCI 415",
+      "SOCI 427"
+     ]
+    },
+    {
+     "id": "international-affairs-and-development",
+     "name": "International Affairs and Development",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 420"
+     ]
+    },
+    {
+     "id": "education",
+     "name": "Education",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 412",
+      "SOCI 423",
+      "SOCI 426"
+     ]
+    },
+    {
+     "id": "law",
+     "name": "Law",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 122",
+      "SOCI 123",
+      "SOCI 273",
+      "SOCI 274",
+      "SOCI 420",
+      "SOCI 424"
+     ]
+    },
+    {
+     "id": "public-policy",
+     "name": "Public Policy",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 251",
+      "SOCI 252",
+      "SOCI 273",
+      "SOCI 274",
+      "SOCI 412",
+      "SOCI 414",
+      "SOCI 415",
+      "SOCI 420",
+      "SOCI 422",
+      "SOCI 424",
+      "SOCI 429",
+      "SOCI 431",
+      "SOCI 468"
+     ]
+    },
+    {
+     "id": "community-service-organizing-and-advocac",
+     "name": "Community Service, Organizing, and Advocacy",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 273",
+      "SOCI 274",
+      "SOCI 411",
+      "SOCI 412",
+      "SOCI 427",
+      "SOCI 429",
+      "SOCI 468"
+     ]
+    },
+    {
+     "id": "medicine-and-public-health",
+     "name": "Medicine and Public Health",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "SOCI 251",
+      "SOCI 252",
+      "SOCI 422",
+      "SOCI 431",
+      "SOCI 468",
+      "SOCI 469"
+     ]
+    }
+   ]
   }
  ]
 }

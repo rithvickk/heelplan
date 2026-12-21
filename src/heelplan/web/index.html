@@ -155,6 +155,10 @@
   .sem li { padding: 8px 10px; border-radius: 12px; background: #eef6fc; font-size: 14px; border-left: 4px solid var(--blue); }
   .sem li.placeholder { background: #faf6f2; border-left-color: #e0c9b8; color: #5b6675; }
   .sem li small { display: block; color: var(--muted); font-size: 12px; }
+  .sem select.pick { margin-top: 6px; width: 100%; max-width: none; font-size: 13px; padding: 6px 8px; border-radius: 10px; }
+  .sem li .mine { color: var(--ok); font-weight: 600; font-size: 12px; }
+  .focus-card .q { margin-bottom: 18px; }
+  .focus-card .desc { margin: 10px 0 0; }
   details.ideas { margin-top: 6px; font-size: 13px; }
   details.ideas summary { cursor: pointer; color: var(--navy); font-weight: 600; }
   details.ideas ol { margin: 6px 0 2px; padding-left: 20px; display: grid; gap: 6px; }
@@ -291,6 +295,14 @@
     <div id="chosen-programs" class="chips"></div>
   </section>
 
+  <!-- 3b. Concentrations, tracks, options -->
+  <section class="step" id="step-focus" data-name="focus" data-label="Focus">
+    <p class="eyebrow">Step 4 · Your focus</p>
+    <h2 class="title">Which concentration?</h2>
+    <p class="lede">Your major splits into concentrations, tracks or options. Pick yours and the plan uses its courses. Optional pathways only change which electives HeelPlan suggests first.</p>
+    <div id="focus-questions"></div>
+  </section>
+
   <!-- 3. Completed courses -->
   <section class="step" id="step-taken" data-name="taken" data-label="Taken">
     <p class="eyebrow">Step 4 · What you've done</p>
@@ -417,8 +429,11 @@ const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
 // completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
 // satisfied: requirements the student marked done ("<program id>:<requirement id>");
 // imported: what came out of a Tar Heel Tracker PDF, if one was imported.
+// concentrations: program id -> {question id: option id, or "" for "not sure yet"};
+// picks: courses the student chose for slots on the plan ({course_id, requirement, term}).
 const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null,
-  target: null };  // target: chosen graduation term, or null for "on schedule"
+  target: null,  // target: chosen graduation term, or null for "on schedule"
+  concentrations: {}, picks: [] };
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
@@ -504,8 +519,9 @@ function skippedByImport() {
   if (state.chosen.length) skip.add("programs");  // no programs matched: still ask
   return skip;
 }
-// The steps this student walks through, in order (welcome excluded).
-const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name));
+// The steps this student walks through, in order (welcome excluded). "Focus" is asked
+// only when a chosen major has concentrations, tracks or options.
+const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name) && (name !== "focus" || focusPrograms().length));
 const reviewing = () => current > 0 && skippedByImport().has(STEPS[current]);
 
 function renderStepper() {
@@ -529,6 +545,12 @@ function renderStepper() {
 
 function validate(index) {
   if (STEPS[index] === "programs" && !state.chosen.length) return "Add at least one major or minor.";
+  if (STEPS[index] === "focus") {
+    for (const p of focusPrograms()) {
+      const missing = p.concentrations.find(g => g.required && !(g.id in (state.concentrations[p.id] ?? {})));
+      if (missing) return `Choose a ${missing.label.toLowerCase()} for ${p.name} (or "Not sure yet").`;
+    }
+  }
   return "";
 }
 
@@ -549,6 +571,7 @@ async function show(index) {
   if (name === "about") renderGrad("grad");  // the import card may have changed the goal
   if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
   if (name === "next") renderScheduleCourses();
+  if (name === "focus") renderFocus();
 }
 
 // Step numbers, nav buttons and the stepper, which depend on the current flow.
@@ -564,7 +587,7 @@ function refreshChrome() {
   $("next-btn").hidden = position === steps.length;
   $("next-btn").textContent = reviewing() ? "Done ✓"
     : following === "plan" ? "Build my plan →"
-    : name === "start" && state.imported ? "See what I still need →" : "Next →";
+    : name === "start" && state.imported && following === "needs" ? "See what I still need →" : "Next →";
   $("step-count").textContent = reviewing() ? "Reviewing imported details" : `Step ${position} of ${steps.length}`;
   $("nav-msg").textContent = "";
   renderStepper();
@@ -612,34 +635,110 @@ function addProgram(select) {
   if (select.value && !state.chosen.includes(select.value)) {
     state.chosen.push(select.value);
     state.open.add(select.value);
+    state.picks = [];
   }
   select.value = "";
-  $("nav-msg").textContent = "";
   renderPrograms();
+  refreshChrome();  // a major with concentrations adds the "Focus" step
 }
 function renderPrograms() {
   const byId = new Map(state.programs.map(p => [p.id, p]));
   $("chosen-programs").replaceChildren(...(state.chosen.length ? state.chosen.map(id => el("span", { className: "chip program" },
     byId.get(id)?.name ?? id,
     el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => {
-      state.chosen = state.chosen.filter(x => x !== id); renderPrograms();
+      state.chosen = state.chosen.filter(x => x !== id); state.picks = []; renderPrograms(); refreshChrome();
     } }))) : [el("span", { className: "muted", textContent: "Nothing yet: choose a major above." })]));
   $("taken-programs").replaceChildren(...state.chosen.map(id => {
     const p = byId.get(id);
-    const groups = p.requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
+    // The chosen concentration's courses are part of the checklist too.
+    const chosen = p.concentrations.flatMap(g => g.options.filter(o => o.id === state.concentrations[id]?.[g.id]));
+    const requirements = [...p.requirements, ...chosen.flatMap(o => o.requirements)];
+    const groups = requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
       el("strong", { textContent: r.name }),
       el("div", { className: "course-checks" }, ...r.courses.map(c => {
         const box = el("input", { type: "checkbox", checked: state.completed.has(c.course_id) });
         box.addEventListener("change", () => toggleCourse(c, box.checked));
         return el("label", {}, box, `${c.course_id}: ${c.title}`);
       }))));
+    const focus = chosen.length ? ` · ${chosen.map(o => o.name).join(", ")}` : "";
     const details = el("details", { className: "program", open: state.open.has(id) },
-      el("summary", { textContent: `${p.name} (${p.catalog_year} catalog)` }), ...groups);
+      el("summary", { textContent: `${p.name}${focus} (${p.catalog_year} catalog)` }), ...groups);
     details.addEventListener("toggle", () => {
       if (details.open) state.open.add(id); else state.open.delete(id);
     });
     return details;
   }));
+}
+
+/* ------------------------------------------- concentrations, tracks, options */
+// Majors the catalog splits into separate programs ("Asian Studies Major, B.A.–Chinese
+// Concentration") share a family; the others list their questions in p.concentrations.
+const familyOf = (p) => p.family ? state.programs.filter(q => q.family === p.family) : [];
+function focusPrograms() {
+  const byId = new Map(state.programs.map(p => [p.id, p]));
+  return state.chosen.map(id => byId.get(id))
+    .filter(p => p && p.kind === "major" && (p.concentrations.length || familyOf(p).length > 1));
+}
+function choosePrograms(oldId, newId) {
+  state.chosen = state.chosen.map(id => id === oldId ? newId : id);
+  delete state.concentrations[oldId];
+  state.open.delete(oldId); state.open.add(newId);
+  state.picks = [];
+  renderPrograms(); renderFocus();
+}
+function answer(programId, groupId, optionId) {
+  state.concentrations[programId] = { ...(state.concentrations[programId] ?? {}), [groupId]: optionId };
+  state.picks = [];  // slots change with the concentration
+  $("nav-msg").textContent = "";
+  renderPrograms(); renderFocus();
+}
+function renderFocus() {
+  $("focus-questions").replaceChildren(...focusPrograms().map(p => {
+    const nodes = [el("h3", { textContent: p.family ?? p.name })];
+    const family = familyOf(p);
+    if (family.length > 1) {
+      const name = `fam-${p.id}`;
+      nodes.push(el("div", { className: "q" },
+        el("span", { className: "label", textContent: "Which one are you in?" }),
+        el("span", { className: "hint", textContent: "The catalog lists these as separate programs of this major." }),
+        el("div", { className: "pills", id: name })));
+    }
+    for (const g of p.concentrations) {
+      const chosen = state.concentrations[p.id]?.[g.id];
+      const steersOnly = g.options.every(o => !o.changes_requirements);
+      const choices = g.options.map(o => [o.id, o.name]);
+      choices.push(["", g.required ? "Not sure yet" : "None"]);
+      const id = `conc-${p.id}-${g.id}`;
+      const picked = g.options.find(o => o.id === chosen);
+      nodes.push(el("div", { className: "q" },
+        el("span", { className: "label", textContent: `${g.label}${g.required ? "" : " (optional)"}` }),
+        el("span", { className: "hint", textContent: steersOnly
+          ? "Suggested courses only: HeelPlan offers these first for your electives."
+          : g.required ? "Required by the catalog. Not sure yet? The plan keeps those courses as open slots." : "" }),
+        el("div", { className: "pills", id }),
+        ...(picked?.description ? [el("p", { className: "muted desc", textContent: picked.description })] : [])));
+      queueMicrotask(() => {
+        pills(id, id, choices, chosen ?? (g.required ? null : ""));  // optional: starts at "None"
+        $(id).onchange = (e) => answer(p.id, g.id, e.target.value);
+      });
+    }
+    if (family.length > 1) {
+      queueMicrotask(() => {
+        pills(`fam-${p.id}`, `fam-${p.id}`, family.map(q => [q.id, q.variant]), p.id);
+        $(`fam-${p.id}`).onchange = (e) => choosePrograms(p.id, e.target.value);
+      });
+    }
+    return el("div", { className: "card focus-card" }, ...nodes);
+  }));
+}
+// What the planner gets: only real answers ("Not sure yet" is left out).
+function concentrationAnswers() {
+  const out = {};
+  for (const id of state.chosen) {
+    const answers = Object.entries(state.concentrations[id] ?? {}).filter(([, v]) => v);
+    if (answers.length) out[id] = Object.fromEntries(answers);
+  }
+  return out;
 }
 
 /* ------------------------------------------------------- completed courses */
@@ -703,6 +802,8 @@ function planRequest() {
     completed_courses: completedCourses(),
     satisfied_requirements: [...state.satisfied],
     target_graduation: state.target,
+    concentrations: concentrationAnswers(),
+    picks: state.picks,
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -818,12 +919,42 @@ function renderPlan(plan) {
   $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })), ...fix);
   $("semesters").replaceChildren(...plan.semesters.map(s => {
     const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
-      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}${i.flexible && i.credits ? " (swappable)" : ""}`,
-      el("small", { textContent: i.reasons.join("; ") }), ...ideas(i)));
+      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}`,
+      ...(isPick(i) ? [" ", el("span", { className: "mine", textContent: "✓ your pick" })] : []),
+      el("small", { textContent: i.reasons.join("; ") }), ...picker(i, s.term), ...ideas(i)));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
       el("ul", {}, ...items));
   }));
+}
+
+// A dropdown on every slot with a choice: an elective, a gen ed, a free elective.
+const isPick = (item) => item.course_id && state.picks.some(p => p.course_id === item.course_id);
+function picker(item, term) {
+  if (!item.alternatives?.length) return [];
+  const label = item.kind === "course" ? `Swap ${item.course_id} for…` : "Choose a course for this slot…";
+  const select = el("select", { className: "pick no-print", title: label, ariaLabel: `${label} (${term})` },
+    option("", label),
+    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
+    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 48)} · ${a.credits} cr`)));
+  select.addEventListener("change", () => select.value && chooseForSlot(item, term, select.value === "@auto" ? null : select.value));
+  return [select];
+}
+async function chooseForSlot(item, term, courseId) {
+  const requirement = !item.requirement || item.requirement === "free-elective" ? null : item.requirement;
+  if (requirement) {
+    // Keep the slot's other courses where they are, so only this one changes.
+    for (const sem of lastPlan.semesters) for (const other of sem.items) {
+      if (other !== item && other.course_id && other.requirement === requirement && !isPick(other)) {
+        state.picks.push({ course_id: other.course_id, requirement, term: sem.term });
+      }
+    }
+  }
+  if (item.course_id) state.picks = state.picks.filter(p => p.course_id !== item.course_id);
+  if (courseId) state.picks.push({ course_id: courseId, requirement, term });
+  const y = window.scrollY;
+  await ensurePlan();
+  window.scrollTo({ top: y });
 }
 
 async function showDelay() {
@@ -932,7 +1063,8 @@ function renderImportSummary(data) {
     el("div", { className: "q" }, el("span", { className: "label", textContent: "When do you want to graduate?" }),
       el("div", { className: "pills", id: "grad-import" })),
     el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
-    el("button", { type: "button", className: "primary", textContent: "See what I still need →", onclick: next })));
+    el("button", { type: "button", className: "primary", onclick: next,
+      textContent: focusPrograms().length ? "Choose your concentration →" : "See what I still need →" })));
   renderGrad("grad-import");
   refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
 }

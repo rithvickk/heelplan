@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/classics-major-ba-greek-latin/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -39,13 +39,54 @@
    "id": "r3"
   },
   {
+   "id": "r4",
    "name": "Core Requirements: Two additional courses in CLAS or CLAR with full or partial emphasis on ancient Greek culture (see list below)",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "Two additional courses in CLAS or CLAR with full or partial emphasis on ancient Greek culture (see list below)"
-   },
-   "id": "r4"
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ARTH 461",
+    "CLAR 50",
+    "CLAR 110",
+    "CLAR 120",
+    "CLAR 243",
+    "CLAR 244",
+    "CLAR 250",
+    "CLAR 268",
+    "CLAR 270",
+    "CLAR 374",
+    "CLAR 375",
+    "CLAR 411",
+    "CLAR 464",
+    "CLAR 480",
+    "CLAR 491",
+    "CLAR 492",
+    "CLAS 51",
+    "CLAS 55",
+    "CLAS 57",
+    "CLAS 59",
+    "CLAS 61",
+    "CLAS 62",
+    "CLAS 121",
+    "CLAS 123",
+    "CLAS 133H",
+    "CLAS 231",
+    "CLAS 240",
+    "CLAS 242",
+    "CLAS 243",
+    "CLAS 253",
+    "CLAS 254",
+    "CLAS 260",
+    "CLAS 263",
+    "CLAS 271",
+    "CLAS 300",
+    "CLAS 361",
+    "CLAS 362",
+    "CLAS 363",
+    "CLAS 364",
+    "CLAS 365",
+    "CLAS 380",
+    "CLAS 409"
+   ]
   },
   {
    "name": "Additional Requirements",
@@ -56,6 +97,291 @@
     "GREK 203"
    ],
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "option",
+   "label": "Language",
+   "required": true,
+   "options": [
+    {
+     "id": "greek",
+     "name": "Greek",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "CLAS 391"
+       ],
+       "id": "option-greek-0r1"
+      },
+      {
+       "name": "Core Requirements: one of GREK 204, GREK 205",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "GREK 204",
+        "GREK 205"
+       ],
+       "id": "option-greek-0r2"
+      },
+      {
+       "name": "Core Requirements: Five additional courses in Greek above GREK 203",
+       "kind": "credits",
+       "credits": 15,
+       "match": {
+        "subject": "GREK",
+        "min_level": 204
+       },
+       "id": "option-greek-0r3"
+      },
+      {
+       "id": "option-greek-0r4",
+       "name": "Core Requirements: Two additional courses in CLAS or CLAR with full or partial emphasis on ancient Greek culture (see list below)",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ARTH 461",
+        "CLAR 50",
+        "CLAR 110",
+        "CLAR 120",
+        "CLAR 243",
+        "CLAR 244",
+        "CLAR 250",
+        "CLAR 268",
+        "CLAR 270",
+        "CLAR 374",
+        "CLAR 375",
+        "CLAR 411",
+        "CLAR 464",
+        "CLAR 480",
+        "CLAR 491",
+        "CLAR 492",
+        "CLAS 51",
+        "CLAS 55",
+        "CLAS 57",
+        "CLAS 59",
+        "CLAS 61",
+        "CLAS 62",
+        "CLAS 121",
+        "CLAS 123",
+        "CLAS 133H",
+        "CLAS 231",
+        "CLAS 240",
+        "CLAS 242",
+        "CLAS 243",
+        "CLAS 253",
+        "CLAS 254",
+        "CLAS 260",
+        "CLAS 263",
+        "CLAS 271",
+        "CLAS 300",
+        "CLAS 361",
+        "CLAS 362",
+        "CLAS 363",
+        "CLAS 364",
+        "CLAS 365",
+        "CLAS 380",
+        "CLAS 409"
+       ]
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "GREK 101",
+        "GREK 102",
+        "GREK 203"
+       ],
+       "id": "option-greek-0r5"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "focus": [
+      "CLAS 391",
+      "GREK 204",
+      "GREK 205",
+      "GREK 101",
+      "GREK 102",
+      "GREK 203"
+     ]
+    },
+    {
+     "id": "latin",
+     "name": "Latin",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Classics Major, B.A.–Latin",
+       "kind": "all",
+       "courses": [
+        "CLAS 391"
+       ],
+       "id": "option-latin-0r1"
+      },
+      {
+       "name": "Classics Major, B.A.–Latin: one of LATN 204, LATN 205",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "LATN 204",
+        "LATN 205"
+       ],
+       "id": "option-latin-0r2"
+      },
+      {
+       "name": "Classics Major, B.A.–Latin: Five additional courses in Latin above LATN 203",
+       "kind": "credits",
+       "credits": 15,
+       "match": {
+        "subject": "LATN",
+        "min_level": 204
+       },
+       "id": "option-latin-0r3"
+      },
+      {
+       "id": "option-latin-0r4",
+       "name": "Classics Major, B.A.–Latin: Two additional courses in CLAS or CLAR with full or partial emphasis on Roman culture (see list below)",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "CLAR 110",
+        "CLAR 115",
+        "CLAR 200",
+        "CLAR 247",
+        "CLAR 248",
+        "CLAR 250",
+        "CLAR 270",
+        "CLAR 374",
+        "CLAR 380",
+        "CLAR 411",
+        "CLAR 465",
+        "CLAR 474",
+        "CLAR 476",
+        "CLAR 480",
+        "CLAS 55",
+        "CLAS 59",
+        "CLAS 62",
+        "CLAS 65",
+        "CLAS 122",
+        "CLAS 231",
+        "CLAS 241",
+        "CLAS 242",
+        "CLAS 243",
+        "CLAS 257",
+        "CLAS 258",
+        "CLAS 259",
+        "CLAS 260",
+        "CLAS 263",
+        "CLAS 271",
+        "CLAS 300",
+        "CLAS 363",
+        "CLAS 364",
+        "CLAS 365",
+        "CLAS 371",
+        "CLAS 380",
+        "CLAS 409",
+        "CLAS 415"
+       ]
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "LATN 101",
+        "LATN 102",
+        "LATN 203"
+       ],
+       "id": "option-latin-0r5"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "focus": [
+      "CLAS 391",
+      "LATN 204",
+      "LATN 205",
+      "LATN 101",
+      "LATN 102",
+      "LATN 203"
+     ]
+    },
+    {
+     "id": "combined-greek-and-latin",
+     "name": "Combined Greek and Latin",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements: Choose one emphasis",
+       "kind": "credits",
+       "credits": 18,
+       "match": {
+        "text": "Choose one emphasis"
+       },
+       "id": "option-combined-greek-and-latin-0r1"
+      },
+      {
+       "name": "Greek Emphasis",
+       "kind": "all",
+       "courses": [
+        "CLAS 391"
+       ],
+       "id": "option-combined-greek-and-latin-0r2"
+      },
+      {
+       "name": "Latin Emphasis",
+       "kind": "all",
+       "courses": [
+        "CLAS 391"
+       ],
+       "id": "option-combined-greek-and-latin-0r3"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "GREK 101",
+        "GREK 102",
+        "GREK 203",
+        "LATN 101",
+        "LATN 102",
+        "LATN 203"
+       ],
+       "id": "option-combined-greek-and-latin-0r4"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "focus": [
+      "CLAS 391",
+      "GREK 203",
+      "LATN 203",
+      "GREK 101",
+      "GREK 102",
+      "LATN 101",
+      "LATN 102"
+     ]
+    }
+   ]
   }
  ]
 }

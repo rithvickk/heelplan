@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geospatial-data-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -64,13 +64,40 @@
    "id": "r3"
   },
   {
+   "id": "r4",
    "name": "Core Requirements: Select three elective courses from the list below",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "Select three elective courses from the list below"
-   },
-   "id": "r4"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "DATA 120",
+    "DATA 130",
+    "DATA 150",
+    "GEOG 115",
+    "GEOG 415",
+    "INLS 541",
+    "ANTH 404",
+    "ANTH 419",
+    "COMP 210",
+    "COMP 301",
+    "DATA 140",
+    "EMES 203",
+    "EMES 415",
+    "EMES 483",
+    "EMES 520",
+    "ENEC 305",
+    "ENEC 340",
+    "ENEC 468",
+    "ENEC 479",
+    "INLS 523",
+    "INLS 613",
+    "INLS 623",
+    "INLS 641",
+    "INLS 642",
+    "STOR 235",
+    "MATH 347",
+    "STOR 215",
+    "STOR 455"
+   ]
   },
   {
    "name": "Core Requirements: Select one of the following capstone or senior thesis options",

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-science-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor.",
   "Informatics",
   "Enough free electives to accumulate minimum of 120 credit hours."
  ],
@@ -187,6 +187,760 @@
     "text": "Students are required to earn a minor in an allied science, such as biology, chemistry, computer science, data science, geography, geographic information sciences, geology, hydrology, information scie"
    },
    "id": "r15"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "ecology-and-natural-resources-concentrat",
+     "name": "Ecology and Natural Resources Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-ecology-and-natural-resources-concentrat-r1",
+       "name": "Ecology and Natural Resources Concentration: Five courses chosen from one of the following concentrations (see lists below)",
+       "kind": "choose",
+       "count": 5,
+       "courses": [
+        "BIOL 260",
+        "ENEC 272",
+        "BIOL 277",
+        "BIOL 277L",
+        "ENEC 461",
+        "BIOL 463",
+        "BIOL 464",
+        "BIOL 465",
+        "BIOL 469",
+        "BIOL 471",
+        "BIOL 471L",
+        "BIOL 476",
+        "BIOL 476L",
+        "BIOL 561",
+        "ENEC 562",
+        "ENEC 563",
+        "BIOL 564",
+        "BIOL 565",
+        "BIOL 568H",
+        "EMES 202",
+        "EMES 507",
+        "ENVR 520",
+        "EMES 442",
+        "EMES 515",
+        "BIOL 256",
+        "GEOG 264",
+        "ENEC 280",
+        "ENEC 304",
+        "ENEC 340",
+        "EMES 352",
+        "ENEC 370",
+        "ENEC 395",
+        "EMES 440",
+        "BIOL 462",
+        "EMES 441",
+        "EMES 444",
+        "BIOL 456",
+        "EMES 448",
+        "EMES 450",
+        "ENEC 462",
+        "EMES 471",
+        "ENEC 479",
+        "ENEC 485",
+        "ENEC 489",
+        "GEOG 444"
+       ]
+      }
+     ],
+     "replaces": [
+      "r9"
+     ],
+     "focus": [
+      "BIOL 260",
+      "ENEC 272",
+      "BIOL 277",
+      "BIOL 277L",
+      "ENEC 461",
+      "BIOL 463",
+      "BIOL 464",
+      "BIOL 465",
+      "BIOL 469",
+      "BIOL 471",
+      "BIOL 471L",
+      "BIOL 476",
+      "BIOL 476L",
+      "BIOL 561",
+      "ENEC 562",
+      "ENEC 563",
+      "BIOL 564",
+      "BIOL 565",
+      "BIOL 568H",
+      "EMES 202",
+      "EMES 507",
+      "ENVR 520",
+      "EMES 442",
+      "EMES 515",
+      "BIOL 256",
+      "GEOG 264",
+      "ENEC 280",
+      "ENEC 304",
+      "ENEC 340",
+      "EMES 352",
+      "ENEC 370",
+      "ENEC 395",
+      "EMES 440",
+      "BIOL 462",
+      "EMES 441",
+      "EMES 444",
+      "BIOL 456",
+      "EMES 448",
+      "EMES 450",
+      "ENEC 462",
+      "EMES 471",
+      "ENEC 479",
+      "ENEC 485",
+      "ENEC 489",
+      "GEOG 444"
+     ]
+    },
+    {
+     "id": "environment-and-health-concentration",
+     "name": "Environment and Health Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-environment-and-health-concentration-r1",
+       "name": "Environment and Health Concentration: Five courses chosen from one of the following concentrations (see lists below)",
+       "kind": "choose",
+       "count": 5,
+       "courses": [
+        "BIOL 402",
+        "BIOL 568H",
+        "CHEM 261",
+        "EMES 446",
+        "EMES 324",
+        "ENEC 325",
+        "ENEC 395",
+        "ENVR 403",
+        "EMES 471",
+        "ENVR 522",
+        "ENVR 412",
+        "ENVR 416",
+        "ENVR 419",
+        "ENVR 421",
+        "ENVR 430",
+        "ENVR 431",
+        "ENVR 451",
+        "ENVR 468",
+        "ENVR 470",
+        "ENVR 472",
+        "ENVR 582",
+        "ENVR 600",
+        "EPID 600"
+       ]
+      }
+     ],
+     "replaces": [
+      "r9"
+     ],
+     "focus": [
+      "BIOL 402",
+      "BIOL 568H",
+      "CHEM 261",
+      "EMES 446",
+      "EMES 324",
+      "ENEC 325",
+      "ENEC 395",
+      "ENVR 403",
+      "EMES 471",
+      "ENVR 522",
+      "ENVR 412",
+      "ENVR 416",
+      "ENVR 419",
+      "ENVR 421",
+      "ENVR 430",
+      "ENVR 431",
+      "ENVR 451",
+      "ENVR 468",
+      "ENVR 470",
+      "ENVR 472",
+      "ENVR 582",
+      "ENVR 600",
+      "EPID 600"
+     ]
+    },
+    {
+     "id": "water-and-climate-concentration",
+     "name": "Water and Climate Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-water-and-climate-concentration-r1",
+       "name": "Water and Climate Concentration: Five courses chosen from one of the following concentrations (see lists below)",
+       "kind": "choose",
+       "count": 5,
+       "courses": [
+        "EMES 202",
+        "EMES 306",
+        "EMES 310",
+        "EMES 320",
+        "EMES 402",
+        "ENVR 413",
+        "EMES 431",
+        "EMES 432",
+        "ENEC 433",
+        "EMES 483",
+        "EMES 474",
+        "EMES 508",
+        "EMES 512",
+        "GEOG 253",
+        "EMES 324",
+        "ENEC 325",
+        "PLCY 373",
+        "ENEC 395",
+        "ENVR 403",
+        "EMES 415",
+        "EMES 417",
+        "EMES 450",
+        "ENVR 416",
+        "ENVR 419",
+        "ENVR 453",
+        "GEOG 370",
+        "GEOG 412",
+        "GEOG 414",
+        "GEOG 416",
+        "GEOG 440",
+        "EMES 502",
+        "ENEC 437"
+       ]
+      }
+     ],
+     "replaces": [
+      "r9"
+     ],
+     "focus": [
+      "EMES 202",
+      "EMES 306",
+      "EMES 310",
+      "EMES 320",
+      "EMES 402",
+      "ENVR 413",
+      "EMES 431",
+      "EMES 432",
+      "ENEC 433",
+      "EMES 483",
+      "EMES 474",
+      "EMES 508",
+      "EMES 512",
+      "GEOG 253",
+      "EMES 324",
+      "ENEC 325",
+      "PLCY 373",
+      "ENEC 395",
+      "ENVR 403",
+      "EMES 415",
+      "EMES 417",
+      "EMES 450",
+      "ENVR 416",
+      "ENVR 419",
+      "ENVR 453",
+      "GEOG 370",
+      "GEOG 412",
+      "GEOG 414",
+      "GEOG 416",
+      "GEOG 440",
+      "EMES 502",
+      "ENEC 437"
+     ]
+    },
+    {
+     "id": "quantitative-energy-systems-track",
+     "name": "Quantitative Energy Systems Track",
+     "description": "This major is designed for students with a strong interest in water, energy, and sustainable natural resources, and interdisciplinary approaches to analytics, informatics, or business.",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 201"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r1"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 203, EMES 203, ENEC 415",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 203",
+        "EMES 203",
+        "ENEC 415"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r2"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 698, ENEC 694H",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 698",
+        "ENEC 694H"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r3"
+      },
+      {
+       "name": "Core Requirements: Two courses each from two of the following quantitative skills (4 courses total)",
+       "kind": "credits",
+       "credits": 12,
+       "match": {
+        "text": "Two courses each from two of the following quantitative skills (4 courses total)"
+       },
+       "id": "concentration-quantitative-energy-systems-track-0r4"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "BUSI 410",
+        "BUSI 520",
+        "INLS 161",
+        "INLS 382",
+        "INLS 523",
+        "INLS 541",
+        "STOR 215",
+        "STOR 305",
+        "MATH 347",
+        "MATH 381",
+        "MATH 383",
+        "MATH 528",
+        "MATH 535",
+        "MATH 564",
+        "PHYS 331",
+        "BIOS 511",
+        "ENEC 562",
+        "ENEC 563",
+        "ENVR 570",
+        "EMES 520",
+        "EMES 525",
+        "STOR 455",
+        "STOR 435",
+        "STOR 556",
+        "BIOL 260",
+        "BIOL 271",
+        "CHEM 261",
+        "PHYS 114",
+        "PHYS 115",
+        "PHYS 118",
+        "PHYS 119",
+        "BIOL 222",
+        "COMP 211"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r5"
+      },
+      {
+       "name": "Core Requirements: one of COMP 283, MATH 381",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "COMP 283",
+        "MATH 381"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r6"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 415",
+        "PLAN 635",
+        "INLS 560",
+        "ANTH 419",
+        "EMES 483",
+        "ENEC 340",
+        "ENVR 468",
+        "ENEC 479",
+        "GEOG 370",
+        "GEOG 456",
+        "GEOG 477",
+        "GEOG 491",
+        "GEOG 577",
+        "GEOG 591",
+        "GEOG 592"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r7"
+      },
+      {
+       "name": "Core Requirements: Four courses from one of the following concentrations",
+       "kind": "credits",
+       "credits": 12,
+       "match": {
+        "text": "Four courses from one of the following concentrations"
+       },
+       "id": "concentration-quantitative-energy-systems-track-0r8"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 307",
+        "PLCY 371"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r9"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 395, ENEC 396",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 395",
+        "ENEC 396"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r10"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 407",
+        "ENEC 432",
+        "ENEC 481",
+        "ENEC 482"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r11"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 693H",
+        "ENEC 694H"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r12"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 403",
+        "PHYS 381",
+        "ENEC 547",
+        "ENVR 548",
+        "ENVR 635",
+        "ENEC 202I",
+        "ENEC 256",
+        "ENEC 280",
+        "ENEC 304",
+        "ENEC 352",
+        "ENEC 370"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r13"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 395, ENEC 396",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 395",
+        "ENEC 396"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r14"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 462",
+        "ENEC 489"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r15"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 693H",
+        "ENEC 694H"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r16"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 324",
+        "ENEC 403",
+        "EMES 431",
+        "ENEC 433",
+        "ENEC 450",
+        "ENEC 435",
+        "EMES 436",
+        "EMES 508",
+        "EMES 520",
+        "EMES 525",
+        "GEOG 410",
+        "GEOG 412",
+        "GEOG 414",
+        "GEOG 416",
+        "GEOG 441",
+        "ENEC 325",
+        "ENEC 350",
+        "ENEC 351",
+        "ENEC 380"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r17"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 395, ENEC 396",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 395",
+        "ENEC 396"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r18"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PLAN 420",
+        "ENEC 485",
+        "ENEC 492"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r19"
+      },
+      {
+       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENEC 693H",
+        "ENEC 694H"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r20"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "ENEC 547",
+        "PLAN 636",
+        "PLAN 637",
+        "PLAN 638",
+        "PLAN 639",
+        "ENEC 641",
+        "PLAN 651",
+        "PLAN 652",
+        "PLAN 655",
+        "PLAN 672",
+        "ENVR 787"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r21"
+      },
+      {
+       "name": "Additional Requirements: one of COMP 110, COMP 116, PHYS 331, BIOL 222",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "COMP 110",
+        "COMP 116",
+        "PHYS 331",
+        "BIOL 222"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r22"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 231",
+        "MATH 232",
+        "MATH 233"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r23"
+      },
+      {
+       "name": "Additional Requirements: one of STOR 155, BIOS 600",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "STOR 155",
+        "BIOS 600"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r24"
+      },
+      {
+       "name": "Additional Requirements: Select one series from the following course pairs",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "BIOL 101",
+        "BIOL 101L",
+        "BIOL 104",
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "CHEM 102L",
+        "PHYS 114",
+        "PHYS 115",
+        "PHYS 118",
+        "PHYS 119"
+       ],
+       "id": "concentration-quantitative-energy-systems-track-0r25"
+      },
+      {
+       "name": "Additional Requirements: Enough General Education courses and free electives to satisfy 120-credit hours.",
+       "kind": "credits",
+       "credits": 51,
+       "match": {
+        "text": "Enough General Education courses and free electives to satisfy 120-credit hours."
+       },
+       "id": "concentration-quantitative-energy-systems-track-0r26"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "r15",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7",
+      "r8",
+      "r9"
+     ],
+     "focus": [
+      "ENEC 201",
+      "ENEC 203",
+      "EMES 203",
+      "ENEC 415",
+      "ENEC 698",
+      "ENEC 694H",
+      "BUSI 410",
+      "BUSI 520",
+      "INLS 161",
+      "INLS 382",
+      "INLS 523",
+      "INLS 541",
+      "STOR 215",
+      "STOR 305",
+      "MATH 347",
+      "MATH 381",
+      "MATH 383",
+      "MATH 528",
+      "MATH 535",
+      "MATH 564",
+      "PHYS 331",
+      "BIOS 511",
+      "ENEC 562",
+      "ENEC 563",
+      "ENVR 570",
+      "EMES 520",
+      "EMES 525",
+      "STOR 455",
+      "STOR 435",
+      "STOR 556",
+      "BIOL 260",
+      "BIOL 271",
+      "CHEM 261",
+      "PHYS 114",
+      "PHYS 115",
+      "PHYS 118",
+      "PHYS 119",
+      "BIOL 222",
+      "COMP 211",
+      "COMP 283",
+      "PLAN 635",
+      "INLS 560",
+      "ANTH 419",
+      "EMES 483",
+      "ENEC 340",
+      "ENVR 468",
+      "ENEC 479",
+      "GEOG 370",
+      "GEOG 456",
+      "GEOG 477",
+      "GEOG 491",
+      "GEOG 577",
+      "GEOG 591",
+      "GEOG 592",
+      "ENEC 307",
+      "PLCY 371",
+      "ENEC 395",
+      "ENEC 396",
+      "ENEC 407",
+      "ENEC 432",
+      "ENEC 481",
+      "ENEC 482",
+      "ENEC 693H",
+      "ENEC 403",
+      "PHYS 381",
+      "ENEC 547",
+      "ENVR 548",
+      "ENVR 635",
+      "ENEC 202I",
+      "ENEC 256",
+      "ENEC 280",
+      "ENEC 304",
+      "ENEC 352",
+      "ENEC 370",
+      "ENEC 462",
+      "ENEC 489",
+      "ENEC 324",
+      "EMES 431",
+      "ENEC 433",
+      "ENEC 450",
+      "ENEC 435",
+      "EMES 436",
+      "EMES 508",
+      "GEOG 410",
+      "GEOG 412",
+      "GEOG 414",
+      "GEOG 416",
+      "GEOG 441",
+      "ENEC 325",
+      "ENEC 350",
+      "ENEC 351",
+      "ENEC 380",
+      "PLAN 420",
+      "ENEC 485",
+      "ENEC 492",
+      "PLAN 636",
+      "PLAN 637",
+      "PLAN 638",
+      "PLAN 639",
+      "ENEC 641",
+      "PLAN 651",
+      "PLAN 652",
+      "PLAN 655",
+      "PLAN 672",
+      "ENVR 787",
+      "COMP 110",
+      "COMP 116",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "STOR 155",
+      "BIOS 600",
+      "BIOL 101",
+      "BIOL 101L",
+      "BIOL 104",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "CHEM 102L"
+     ]
+    }
+   ]
   }
  ]
 }

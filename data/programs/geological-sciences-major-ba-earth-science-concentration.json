@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/geological-sciences-major-ba-earth-science-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -44,16 +44,8 @@
   },
   {
    "name": "Core Requirements: Applied Learning Experience (3-6 hr)",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "Applied Learning Experience (3-6 hr)"
-   },
-   "id": "r3"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 1,
    "courses": [
     "EMES 485",
     "EMES 486",
@@ -64,7 +56,7 @@
     "EMES 412",
     "ENEC 698"
    ],
-   "id": "r4"
+   "id": "r3"
   },
   {
    "name": "Additional Requirements",
@@ -74,16 +66,44 @@
     "CHEM 101L",
     "MATH 130"
    ],
-   "id": "r5"
+   "id": "r4"
   },
   {
+   "id": "r5",
    "name": "Additional Requirements: At least three EMES and/or allied science electives not otherwise required for the major (see below chart)",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "At least three EMES and/or allied science electives not otherwise required for the major (see below chart)"
-   },
-   "id": "r6"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ANTH 143",
+    "ANTH 220",
+    "ANTH 315",
+    "ANTH 412",
+    "ANTH 414",
+    "BIOC 107",
+    "BIOC 108",
+    "BIOL 101",
+    "BIOL 101L",
+    "BIOL 113",
+    "CHEM 101",
+    "COMP 50",
+    "COMP 380",
+    "ECON 101",
+    "EMES 105",
+    "ENEC 489",
+    "ENEC 490",
+    "ENVR 600",
+    "GEOG 370",
+    "GEOG 410",
+    "GEOG 412",
+    "GEOG 414",
+    "GEOG 416",
+    "GEOG 440",
+    "GEOG 441",
+    "GEOG 444",
+    "GEOG 477",
+    "MATH 130",
+    "STOR 155"
+   ]
   }
  ]
 }

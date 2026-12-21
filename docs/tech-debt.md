@@ -19,7 +19,7 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 13 | Course credits are a single number (decimals allowed, so 1.5 works) | Simplicity | Support ranges |
 | 14 | Schedule generator treats each component (LEC/LAB/REC) independently; any lab pairs with any lecture | Sample data has no linked sections | Model section links when real schedule data arrives |
 | 15 | Schedule ranking weights (`scheduling/generator.py`) are guesses | No user research yet | Ask students to pick between ranked options and tune |
-| 16 | Importer reads only each program's first requirements table (concentrations / emphasis tables skipped) | Later tables are usually optional tracks | Model concentrations as separate selectable options |
+| 16 | ~~Importer reads only the first requirements table~~ Paid back in v0.8.0 ([ADR 0011](adr/0011-concentrations-and-course-picks.md)). Still text only: Asian Studies general-concentration language rules, Art History distribution areas, and a few "at least one course from each area" rules | Need per-area counting | Model area minimums inside a choose requirement |
 | 17 | Pairs like `ASTR 100/100L` in "choose from" lists are flattened, so a lab can count as one of the choices | Structure isn't in the markup | Parse slash pairs into bundled options |
 | 18 | Course credit ranges (`1-3 Credits`) import as the minimum | `Course.credits` is a single int (#13) | Support ranges |
 | 19 | Tar Heel Tracker import parses the PDF's text layout and wording | The PDF is a report, not a data format | Re-test against new Tracker PDFs each catalog year; ask for a structured export |
@@ -33,3 +33,5 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 27 | Rate My Professors is a course search link; ratings aren't shown in HeelPlan | No public API, terms bar scraping, and UNC doesn't publish instructors (ADR 0010) | Use real section instructors from an authorized source, then link professor pages |
 | 28 | Spring 2027 sections are a snapshot from UNC's public Class Search; open seats go stale | No live feed without authorization | Re-run the importer before registration; add terms as published |
 | 29 | Public Class Search doesn't say lecture vs lab/recitation, so every section is a lecture alternative | Not in the public markup | Pair sections by number pattern (001 vs 601) once verified |
+| 25 | Concentration tables are described by a hand-written spec (`ingest/unc_concentrations.py`) | Headings and wording differ on every page | Re-check each catalog year; the importer reports patterns that match nothing |
+| 26 | A course that fits a concentration list and a base requirement counts once; the planner picks where | Same as #3 | Model double-counting rules per program |

@@ -7,27 +7,19 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/food-studies-minor/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
    "name": "Core Requirements: Select two (2) of the following courses",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "Select two (2) of the following courses"
-   },
-   "id": "r1"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 2,
    "courses": [
     "NUTR 175",
     "AMST 375",
     "ENEC 325"
    ],
-   "id": "r2"
+   "id": "r1"
   },
   {
    "name": "Core Requirements: Select three (3) electives from the following list (at least one at the 300 level or higher)",
@@ -73,7 +65,7 @@
     "ENEC 475",
     "SOCI 430"
    ],
-   "id": "r3"
+   "id": "r2"
   }
  ]
 }

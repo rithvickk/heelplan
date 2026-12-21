@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/business-administration-major-bsba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -64,6 +64,460 @@
     ]
    },
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "aoe1",
+   "label": "Area of emphasis",
+   "required": false,
+   "options": [
+    {
+     "id": "business-of-health",
+     "name": "Business of Health",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 510",
+      "HPM 300",
+      "BUSI 625",
+      "BUSI 626",
+      "BUSI 627",
+      "CHIP 400",
+      "ECON 550",
+      "ECON 552",
+      "MEJO 469",
+      "MEJO 569",
+      "PHIL 165",
+      "BMME 590",
+      "NURS 425"
+     ]
+    },
+    {
+     "id": "consulting",
+     "name": "Consulting",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 554",
+      "BUSI 475",
+      "BUSI 505",
+      "BUSI 514",
+      "BUSI 502",
+      "BUSI 582",
+      "BUSI 618",
+      "BUSI 488",
+      "BUSI 562",
+      "BUSI 563",
+      "BUSI 564",
+      "BUSI 566",
+      "BUSI 568",
+      "BUSI 559",
+      "BUSI 487",
+      "BUSI 532",
+      "BUSI 533",
+      "BUSI 547",
+      "BUSI 540",
+      "BUSI 555",
+      "BUSI 550",
+      "BUSI 506",
+      "BUSI 508",
+      "BUSI 507",
+      "BUSI 574",
+      "BUSI 575",
+      "BUSI 627",
+      "BUSI 525",
+      "BUSI 530"
+     ]
+    },
+    {
+     "id": "entrepreneurship",
+     "name": "Entrepreneurship",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 500",
+      "BUSI 509",
+      "BUSI 501",
+      "BUSI 502",
+      "BUSI 503",
+      "BUSI 504",
+      "BUSI 505",
+      "BUSI 506",
+      "BUSI 508",
+      "BUSI 512",
+      "BUSI 513",
+      "BUSI 517",
+      "BUSI 521",
+      "BUSI 564",
+      "BUSI 574",
+      "BUSI 608"
+     ]
+    },
+    {
+     "id": "finance",
+     "name": "Finance",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 409",
+      "BUSI 502",
+      "BUSI 506",
+      "BUSI 580",
+      "BUSI 582",
+      "BUSI 191",
+      "BUSI 513",
+      "BUSI 517",
+      "BUSI 575",
+      "BUSI 577",
+      "BUSI 581",
+      "BUSI 583",
+      "BUSI 584",
+      "BUSI 587",
+      "BUSI 588",
+      "BUSI 589",
+      "BUSI 600",
+      "BUSI 606",
+      "BUSI 688",
+      "BUSI 511",
+      "BUSI 574",
+      "BUSI 597",
+      "BUSI 601",
+      "BUSI 607",
+      "BUSI 608",
+      "BUSI 618"
+     ]
+    },
+    {
+     "id": "managing-people-and-organizations",
+     "name": "Managing People and Organizations",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 350",
+      "BUSI 470",
+      "BUSI 540",
+      "BUSI 523",
+      "BUSI 527",
+      "BUSI 528",
+      "BUSI 530",
+      "BUSI 545",
+      "BUSI 547",
+      "BUSI 550",
+      "BUSI 555",
+      "BUSI 556",
+      "BUSI 526"
+     ]
+    },
+    {
+     "id": "marketing",
+     "name": "Marketing",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 488",
+      "BUSI 501",
+      "BUSI 558",
+      "BUSI 559",
+      "BUSI 562",
+      "BUSI 563",
+      "BUSI 564",
+      "BUSI 565",
+      "BUSI 566",
+      "BUSI 567",
+      "BUSI 568",
+      "BUSI 627"
+     ]
+    },
+    {
+     "id": "operations-management",
+     "name": "Operations Management",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 533",
+      "BUSI 487",
+      "BUSI 520",
+      "BUSI 532",
+      "BUSI 536",
+      "BUSI 537",
+      "BUSI 554",
+      "BUSI 538",
+      "BUSI 559",
+      "STOR 305"
+     ]
+    },
+    {
+     "id": "real-estate",
+     "name": "Real Estate",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 585",
+      "BUSI 601",
+      "BUSI 603",
+      "BUSI 604",
+      "BUSI 293",
+      "BUSI 520",
+      "BUSI 548",
+      "BUSI 580",
+      "BUSI 589",
+      "BUSI 592",
+      "BUSI 605",
+      "PLAN 246",
+      "PLAN 420"
+     ]
+    },
+    {
+     "id": "sustainability",
+     "name": "Sustainability",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 507",
+      "BUSI 540",
+      "BUSI 530",
+      "BUSI 538",
+      "BUSI 597",
+      "DATA 541"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aoe2",
+   "label": "Second area of emphasis",
+   "required": false,
+   "options": [
+    {
+     "id": "business-of-health",
+     "name": "Business of Health",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 510",
+      "HPM 300",
+      "BUSI 625",
+      "BUSI 626",
+      "BUSI 627",
+      "CHIP 400",
+      "ECON 550",
+      "ECON 552",
+      "MEJO 469",
+      "MEJO 569",
+      "PHIL 165",
+      "BMME 590",
+      "NURS 425"
+     ]
+    },
+    {
+     "id": "consulting",
+     "name": "Consulting",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 554",
+      "BUSI 475",
+      "BUSI 505",
+      "BUSI 514",
+      "BUSI 502",
+      "BUSI 582",
+      "BUSI 618",
+      "BUSI 488",
+      "BUSI 562",
+      "BUSI 563",
+      "BUSI 564",
+      "BUSI 566",
+      "BUSI 568",
+      "BUSI 559",
+      "BUSI 487",
+      "BUSI 532",
+      "BUSI 533",
+      "BUSI 547",
+      "BUSI 540",
+      "BUSI 555",
+      "BUSI 550",
+      "BUSI 506",
+      "BUSI 508",
+      "BUSI 507",
+      "BUSI 574",
+      "BUSI 575",
+      "BUSI 627",
+      "BUSI 525",
+      "BUSI 530"
+     ]
+    },
+    {
+     "id": "entrepreneurship",
+     "name": "Entrepreneurship",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 500",
+      "BUSI 509",
+      "BUSI 501",
+      "BUSI 502",
+      "BUSI 503",
+      "BUSI 504",
+      "BUSI 505",
+      "BUSI 506",
+      "BUSI 508",
+      "BUSI 512",
+      "BUSI 513",
+      "BUSI 517",
+      "BUSI 521",
+      "BUSI 564",
+      "BUSI 574",
+      "BUSI 608"
+     ]
+    },
+    {
+     "id": "finance",
+     "name": "Finance",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 409",
+      "BUSI 502",
+      "BUSI 506",
+      "BUSI 580",
+      "BUSI 582",
+      "BUSI 191",
+      "BUSI 513",
+      "BUSI 517",
+      "BUSI 575",
+      "BUSI 577",
+      "BUSI 581",
+      "BUSI 583",
+      "BUSI 584",
+      "BUSI 587",
+      "BUSI 588",
+      "BUSI 589",
+      "BUSI 600",
+      "BUSI 606",
+      "BUSI 688",
+      "BUSI 511",
+      "BUSI 574",
+      "BUSI 597",
+      "BUSI 601",
+      "BUSI 607",
+      "BUSI 608",
+      "BUSI 618"
+     ]
+    },
+    {
+     "id": "managing-people-and-organizations",
+     "name": "Managing People and Organizations",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 350",
+      "BUSI 470",
+      "BUSI 540",
+      "BUSI 523",
+      "BUSI 527",
+      "BUSI 528",
+      "BUSI 530",
+      "BUSI 545",
+      "BUSI 547",
+      "BUSI 550",
+      "BUSI 555",
+      "BUSI 556",
+      "BUSI 526"
+     ]
+    },
+    {
+     "id": "marketing",
+     "name": "Marketing",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 488",
+      "BUSI 501",
+      "BUSI 558",
+      "BUSI 559",
+      "BUSI 562",
+      "BUSI 563",
+      "BUSI 564",
+      "BUSI 565",
+      "BUSI 566",
+      "BUSI 567",
+      "BUSI 568",
+      "BUSI 627"
+     ]
+    },
+    {
+     "id": "operations-management",
+     "name": "Operations Management",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 533",
+      "BUSI 487",
+      "BUSI 520",
+      "BUSI 532",
+      "BUSI 536",
+      "BUSI 537",
+      "BUSI 554",
+      "BUSI 538",
+      "BUSI 559",
+      "STOR 305"
+     ]
+    },
+    {
+     "id": "real-estate",
+     "name": "Real Estate",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 585",
+      "BUSI 601",
+      "BUSI 603",
+      "BUSI 604",
+      "BUSI 293",
+      "BUSI 520",
+      "BUSI 548",
+      "BUSI 580",
+      "BUSI 589",
+      "BUSI 592",
+      "BUSI 605",
+      "PLAN 246",
+      "PLAN 420"
+     ]
+    },
+    {
+     "id": "sustainability",
+     "name": "Sustainability",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "BUSI 507",
+      "BUSI 540",
+      "BUSI 530",
+      "BUSI 538",
+      "BUSI 597",
+      "DATA 541"
+     ]
+    }
+   ]
   }
  ]
 }

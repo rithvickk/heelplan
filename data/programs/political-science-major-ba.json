@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/political-science-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -86,6 +86,36 @@
     "min_level": 100
    },
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "track",
+   "label": "Track",
+   "required": false,
+   "options": [
+    {
+     "id": "data-in-politics",
+     "name": "Data in Politics",
+     "description": "The Data in Politics track provides political science majors an opportunity to develop valuable data analysis skills and engage in cutting-edge political science research.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "POLI 281",
+      "POLI 381",
+      "POLI 209",
+      "POLI 350",
+      "POLI 395",
+      "POLI 416",
+      "POLI 417",
+      "POLI 429",
+      "POLI 447",
+      "POLI 453",
+      "POLI 692H",
+      "POLI 693H"
+     ]
+    }
+   ]
   }
  ]
 }

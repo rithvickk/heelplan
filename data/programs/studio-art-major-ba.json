@@ -7,35 +7,86 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/studio-art-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
+   "id": "r1",
    "name": "Core Requirements: Three Tier I studio courses",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "Three Tier I studio courses"
-   },
-   "id": "r1"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ARTS 102",
+    "ARTS 104",
+    "ARTS 105",
+    "ARTS 115",
+    "ARTS 126",
+    "ARTS 132",
+    "ARTS 202",
+    "ARTS 208",
+    "ARTS 103",
+    "ARTS 213",
+    "ARTS 233",
+    "ARTS 106",
+    "ARTS 107"
+   ]
   },
   {
+   "id": "r2",
    "name": "Core Requirements: Three Tier II studio courses (see list below)",
    "kind": "choose",
    "count": 3,
-   "match": {
-    "subject": "II"
-   },
-   "id": "r2"
+   "courses": [
+    "ARTS 205",
+    "ARTS 206",
+    "ARTS 207",
+    "ARTS 209",
+    "ARTS 214",
+    "ARTS 215",
+    "ARTS 221",
+    "ARTS 238",
+    "ARTS 290",
+    "ARTS 302",
+    "ARTS 313",
+    "ARTS 324",
+    "ARTS 352",
+    "ARTS 358",
+    "ARTS 368"
+   ]
   },
   {
+   "id": "r3",
    "name": "Core Requirements: Two Tier III studio courses (see list below)",
    "kind": "choose",
    "count": 2,
-   "match": {
-    "subject": "III"
-   },
-   "id": "r3"
+   "courses": [
+    "ARTS 322",
+    "ARTS 323",
+    "ARTS 343",
+    "ARTS 353",
+    "ARTS 355",
+    "ARTS 363",
+    "ARTS 364",
+    "ARTS 373",
+    "ARTS 383",
+    "ARTS 390",
+    "ARTS 402",
+    "ARTS 409",
+    "ARTS 413",
+    "ARTS 414",
+    "ARTS 415",
+    "ARTS 416",
+    "ARTS 417",
+    "ARTS 418",
+    "ARTS 428",
+    "ARTS 458",
+    "ARTS 490",
+    "ARTS 493",
+    "ARTS 500",
+    "ARTS 515",
+    "ARTS 596",
+    "ARTS 657"
+   ]
   },
   {
    "name": "Core Requirements: Three studio art elective courses",

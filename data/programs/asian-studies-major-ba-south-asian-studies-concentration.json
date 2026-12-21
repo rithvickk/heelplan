@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-south-asian-studies-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -37,13 +37,59 @@
    "id": "r2"
   },
   {
+   "id": "r3",
    "name": "Core Requirements: Five courses, including at least three numbered 200 or above, from either the list of introductory courses above or the course list below",
-   "kind": "credits",
-   "credits": 15,
-   "match": {
-    "text": "Five courses, including at least three numbered 200 or above, from either the list of introductory courses above or the course list below"
-   },
-   "id": "r3"
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "PWAD 69",
+    "ASIA 124",
+    "ASIA 125I",
+    "ASIA 126",
+    "WGST 127",
+    "ASIA 163",
+    "MUSC 164",
+    "ASIA 228",
+    "ASIA 231",
+    "CMPL 256",
+    "CMPL 258",
+    "CMPL 261",
+    "ASIA 262",
+    "HIST 272",
+    "RELI 280",
+    "RELI 285",
+    "ASIA 300",
+    "RELI 283",
+    "ASIA 331",
+    "HIST 335",
+    "PWAD 331",
+    "ASIA 332",
+    "ASIA 333",
+    "ANTH 361",
+    "RELI 381",
+    "RELI 382",
+    "RELI 383",
+    "HNUR 407",
+    "HNUR 408",
+    "HNUR 409",
+    "HNUR 410",
+    "HNUR 411",
+    "ASIA 431",
+    "HIST 440",
+    "ASIA 441",
+    "HIST 442",
+    "ASIA 453",
+    "PWAD 481",
+    "WGST 482",
+    "HNUR 490",
+    "ASIA 522",
+    "HIST 557",
+    "RELI 581",
+    "RELI 582",
+    "RELI 583",
+    "RELI 592",
+    "ASIA 692H"
+   ]
   },
   {
    "name": "Additional Requirements: HNUR through level 4",

@@ -18,7 +18,13 @@ The algorithm, in six passes (each one is a method below):
    the plan reaches 120 credits.
 6. **Suggest.** For every placeholder, pick a few real courses the student could take
    that semester, favouring ones that also satisfy another open requirement. Electives
-   the planner picked itself ("swappable") get alternatives the same way.
+   the planner picked itself ("swappable") get alternatives the same way. Each slot also
+   gets the full list of courses that fit it, so the student can pick one.
+
+**Concentrations and picks.** A program is planned with the student's chosen
+concentration(s) (``Program.with_concentrations``), and its courses are suggested first.
+Courses the student picked for a slot ("I'll take COMP 421 there") are selected before
+anything HeelPlan would choose, and scheduled no earlier than the semester picked.
 
 **Front-loading gen eds.** Advisors want general education done early, but steps 4-5
 on their own push gen-ed placeholders to whatever room is left at the end. So steps 4-5
@@ -41,8 +47,10 @@ from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course
 from heelplan.common import Grade, Season, Term
 from heelplan.planning.models import (
+    FREE_ELECTIVE,
     CompletedCourse,
     CourseOption,
+    CoursePick,
     ItemKind,
     Plan,
     PlannedItem,
@@ -68,6 +76,8 @@ FRONT_LOAD_LEVELS = (2, 1, 0)
 MAX_SUGGESTED_CREDITS = 18
 # How many real courses to suggest for each placeholder ("any FC-AESTH course")
 OPTIONS_PER_PLACEHOLDER = 5
+# How many courses a slot's "pick a course" list offers
+ALTERNATIVES_PER_SLOT = 40
 
 
 class UnknownProgramError(KeyError):
@@ -124,11 +134,14 @@ class _Selection:
     """Courses chosen for the plan, why each was chosen, plus unfillable slots."""
 
     reasons: dict[str, list[str]] = field(default_factory=dict)
-    flexible: set[str] = field(default_factory=set)
-    # Swappable picks: the requirement each was picked for, so alternatives can be offered
+    flexible: set[str] = field(default_factory=set)  # suggestions, scheduled after the rest
+    # Courses filling an elective slot: the slot's requirement, so alternatives can be offered
     picked_for: dict[str, str] = field(default_factory=dict)
     placeholders: list[PlannedItem] = field(default_factory=list)
     gen_ed_placeholders: list[PlannedItem] = field(default_factory=list)  # front-loaded
+    # Courses the student picked, and the semester they want each in (None = any)
+    pinned: dict[str, Term | None] = field(default_factory=dict)
+    required: set[str] = field(default_factory=set)  # listed outright or a prerequisite
 
     def add(
         self,
@@ -138,17 +151,26 @@ class _Selection:
         flexible: bool = False,
         requirement: str | None = None,
     ) -> None:
+        """Select ``course_id``. ``requirement`` names the elective slot it fills, if any;
+        without one (and not ``flexible``) the course is required outright: a listed
+        course or a prerequisite, which no one can swap out."""
         is_new = course_id not in self.reasons
         reasons = self.reasons.setdefault(course_id, [])
         if reason not in reasons:
             reasons.append(reason)
+        if requirement is None and not flexible:
+            self.required.add(course_id)
+        if course_id in self.required and course_id not in self.pinned:
+            self.flexible.discard(course_id)
+            self.picked_for.pop(course_id, None)
+            return
+        if requirement is not None:
+            # The first slot it fills; it stays choosable even if it also counts elsewhere.
+            self.picked_for.setdefault(course_id, requirement)
         if flexible and is_new:
             self.flexible.add(course_id)
-            if requirement is not None:
-                self.picked_for[course_id] = requirement
         elif not flexible:
-            self.flexible.discard(course_id)  # required somewhere -> no longer optional
-            self.picked_for.pop(course_id, None)
+            self.flexible.discard(course_id)  # counts toward several things: keep it
 
 
 class DegreePlanner:
@@ -198,7 +220,7 @@ class DegreePlanner:
 
     def _generate(self, profile: StudentProfile) -> Plan:
         warnings: list[str] = []
-        programs = self._resolve_programs(profile.program_ids)
+        programs = self._resolve_programs(profile, warnings)
         grades = best_grades(profile.completed)
         passed = {course_id for course_id, grade in grades.items() if grade.is_passing}
         for course_id in sorted(passed - {c.course_id for c in self._catalog.courses()}):
@@ -213,10 +235,14 @@ class DegreePlanner:
             for p in programs
         )
 
-        # 2. Select
+        # 2. Select (the student's own picks first)
         selection = _Selection()
+        picks: dict[str | None, list[CoursePick]] = {}
+        for pick in profile.picks:
+            picks.setdefault(pick.requirement, []).append(pick)
         for program_progress in progress:
-            self._select_for_program(program_progress, passed, selection, warnings)
+            self._select_for_program(program_progress, passed, selection, warnings, picks)
+        self._add_free_picks(picks.get(None, []), passed, selection, warnings)
 
         # 3. Close over prerequisites
         self._add_prerequisites(selection, grades, passed, warnings)
@@ -236,6 +262,15 @@ class DegreePlanner:
         chosen = next(a for a in attempts if _no_worse(a, baseline))
         semesters, unscheduled = chosen.semesters, chosen.unscheduled
         warnings.extend(chosen.warnings)
+        for semester in semesters:
+            for item in semester.items:
+                wanted = selection.pinned.get(item.course_id or "")
+                if wanted is not None and wanted != semester.term:
+                    warnings.append(
+                        f"You picked {item.course_id} for {wanted}, but it fits only in "
+                        f"{semester.term} (it isn't offered then, its prerequisites come "
+                        "first, or that semester is full)."
+                    )
         for semester in semesters:
             semester.items.sort(key=lambda i: (i.kind is ItemKind.PLACEHOLDER, i.label))
 
@@ -299,12 +334,32 @@ class DegreePlanner:
             semesters.pop()
         return _Attempt(semesters, unscheduled, warnings)
 
-    def _resolve_programs(self, program_ids: Iterable[str]) -> list[Program]:
-        ids = list(dict.fromkeys(program_ids))  # de-duplicate, keep order
+    def _resolve_programs(self, profile: StudentProfile, warnings: list[str]) -> list[Program]:
+        ids = list(dict.fromkeys(profile.program_ids))  # de-duplicate, keep order
         unknown = [pid for pid in ids if pid not in self._programs]
         if unknown:
             raise UnknownProgramError(f"Unknown program(s): {', '.join(unknown)}")
-        programs = [self._programs[pid] for pid in ids]
+        programs = []
+        for pid in ids:
+            program = self._programs[pid]
+            chosen = {
+                c.group_id: c.option_id for c in profile.concentrations if c.program_id == pid
+            }
+            base_ids = {r.id for r in program.requirements}
+            for group in program.concentration_groups:
+                if group.required and group.id not in chosen:
+                    # "Whole" options replace the entire program; the base is the first.
+                    first = group.options[0]
+                    until = (
+                        f"follows {first.name}"
+                        if first.replaces >= base_ids
+                        else "leaves its courses as placeholders"
+                    )
+                    warnings.append(
+                        f"{program.name}: choose your {group.label.lower()}. Until then "
+                        f"the plan {until}."
+                    )
+            programs.append(program.with_concentrations(chosen))  # ValueError if unknown
         has_gen_ed = any(p.kind is ProgramKind.GEN_ED for p in programs)
         if not has_gen_ed and self._default_gen_ed_id in self._programs:
             programs.append(self._programs[self._default_gen_ed_id])
@@ -337,6 +392,7 @@ class DegreePlanner:
         passed: set[str],
         selection: _Selection,
         warnings: list[str],
+        picks: Mapping[str | None, list[CoursePick]],
     ) -> None:
         program = program_progress.program
         used = {c for rp in program_progress.requirements for c in rp.applied}
@@ -352,6 +408,7 @@ class DegreePlanner:
                 continue
             req = rp.requirement
             reason = f"{program.name}: {req.name}"
+            key = requirement_key(program.id, req.id)
 
             if req.kind is RequirementKind.ALL:
                 for course_id in rp.missing_courses:
@@ -371,7 +428,11 @@ class DegreePlanner:
                 continue
 
             need_count, need_credits = rp.remaining_count, rp.remaining_credits
-            # Prefer courses already in the plan (double-counting across programs) ...
+            # The student's own picks for this slot come first ...
+            chosen = self._valid_picks(picks.get(key, []), req, passed, used, warnings)
+            for pick in chosen:
+                selection.pinned[pick.course_id] = pick.term
+            # ... then courses already in the plan (double-counting across programs) ...
             already_planned = [
                 course
                 for course_id in selection.reasons
@@ -396,6 +457,7 @@ class DegreePlanner:
                     ),
                     key=lambda c: (
                         _unlikely_suggestion(c),
+                        c.course_id not in program.focus,  # the chosen concentration's
                         c.subject != home,
                         # "19.5 credit hours of electives": full-size courses, not a pile
                         # of 1-credit workshops.
@@ -410,14 +472,15 @@ class DegreePlanner:
                     ),
                 )
 
-            for course in already_planned + suggestions:
+            picked = [self._catalog.require(p.course_id) for p in chosen]
+            for course in picked + [c for c in already_planned if c not in picked] + suggestions:
                 if not _still_needed(req.kind, need_count, need_credits):
                     break
                 selection.add(
                     course.course_id,
                     reason,
-                    flexible=course in suggestions,
-                    requirement=requirement_key(program.id, req.id),
+                    flexible=course in suggestions or course in picked,
+                    requirement=key,
                 )
                 used.add(course.course_id)
                 need_count -= 1
@@ -443,9 +506,52 @@ class DegreePlanner:
                             kind=ItemKind.PLACEHOLDER,
                             reasons=(reason,),
                             flexible=True,
-                            requirement=requirement_key(program.id, req.id),
+                            requirement=key,
                         )
                     )
+
+    def _valid_picks(
+        self,
+        picks: Iterable[CoursePick],
+        req: Requirement,
+        passed: set[str],
+        used: set[str],
+        warnings: list[str],
+    ) -> list[CoursePick]:
+        """The picks that can fill ``req``; a warning for each one that can't."""
+        valid: list[CoursePick] = []
+        for pick in picks:
+            course = self._catalog.get(pick.course_id)
+            if course is None:
+                warnings.append(f"You picked {pick.course_id}, which isn't in the catalog.")
+            elif pick.course_id in passed:
+                warnings.append(f"You picked {pick.course_id}, but you've already taken it.")
+            elif not req.matcher.matches(course) or req.kind is RequirementKind.ALL:
+                warnings.append(f"{pick.course_id} doesn't count toward '{req.name}'.")
+            elif pick.course_id not in used and pick not in valid:
+                valid.append(pick)
+        return valid
+
+    def _add_free_picks(
+        self,
+        picks: Iterable[CoursePick],
+        passed: set[str],
+        selection: _Selection,
+        warnings: list[str],
+    ) -> None:
+        """Courses the student picked as free electives (no requirement of their own)."""
+        for pick in picks:
+            course = self._catalog.get(pick.course_id)
+            if course is None or pick.course_id in passed:
+                warnings.append(f"You picked {pick.course_id}, which can't be planned.")
+                continue
+            selection.add(
+                pick.course_id,
+                "Free elective (your pick)",
+                flexible=True,
+                requirement=FREE_ELECTIVE,
+            )
+            selection.pinned[pick.course_id] = pick.term
 
     def _suggest(
         self,
@@ -472,6 +578,12 @@ class DegreePlanner:
             requirement_key(pp.program.id, rp.requirement.id): _home_subject(pp.program)
             for pp in progress
             if pp.program.kind is not ProgramKind.GEN_ED
+            for rp in pp.requirements
+        }
+        # The chosen concentration's courses go first in its program's slots.
+        focus = {
+            requirement_key(pp.program.id, rp.requirement.id): pp.program.focus
+            for pp in progress
             for rp in pp.requirements
         }
         done = dict(best_grades(profile.completed))
@@ -523,28 +635,39 @@ class DegreePlanner:
             items = []
             for item in semester.items:
                 swappable = item.kind is ItemKind.COURSE and item.requirement is not None
+                # Free electives: placeholders with no requirement, or courses picked as one
+                key = None if item.requirement == FREE_ELECTIVE else item.requirement
                 if swappable or (item.kind is ItemKind.PLACEHOLDER and not item.course_id):
-                    req = open_reqs.get(item.requirement or "")
-                    if item.requirement is None or req is not None:
-                        pick = candidates.get(item.requirement, [])
-                        if item.requirement is None:  # fill the gap: a 2-credit hole, 1-2 cr
+                    req = open_reqs.get(key or "")
+                    if key is None or req is not None:
+                        pick = candidates.get(key, [])
+                        if key is None and not swappable:  # a 2-credit hole: 1-2 cr courses
                             pick = [c for c in pick if c.credits <= item.credits]
                         if swappable:  # alternatives that fit the same slot
                             pick = [c for c in pick if c.credits == item.credits]
                         if semester.term in offered:
                             pick = [c for c in pick if c.course_id in offered[semester.term]]
-                        options = _options_for(
+                        ranked = _rank(
                             pick,
-                            item.requirement,
+                            key,
                             semester.term,
                             done,
                             hits,
                             shown,
-                            homes.get(item.requirement or ""),
-                            varied=item.requirement not in homes,
+                            homes.get(key or ""),
+                            focus.get(key or "", frozenset()),
                         )
+                        options = _top_options(ranked, varied=key not in homes)
                         shown.update(o.course_id for o in options)
-                        item = replace(item, options=options)
+                        item = replace(
+                            item,
+                            options=options,
+                            alternatives=tuple(
+                                o.course_id
+                                for o, _ in ranked[:ALTERNATIVES_PER_SLOT]
+                                if o.course_id != item.course_id
+                            ),
+                        )
                 items.append(item)
             result.append(PlannedSemester(semester.term, items))
             # Courses in this semester count as done for the next one's prerequisites.
@@ -676,10 +799,18 @@ class DegreePlanner:
         selection: _Selection,
         max_credits: int,
     ) -> None:
-        eligible = [c for c in pending if self._can_take(c, grades, semester.term)]
+        pinned = selection.pinned
+        eligible = [
+            c
+            for c in pending
+            if self._can_take(c, grades, semester.term)
+            # A course picked for a later semester waits for it.
+            and ((wanted := pinned.get(c)) is None or wanted <= semester.term)
+        ]
         eligible_set = set(eligible)
         eligible.sort(
             key=lambda c: (
+                c not in pinned,  # the student's picks first
                 -heights.get(c, 0),  # longest chain first
                 c in selection.flexible,  # required before optional
                 self._catalog.require(c).level,
@@ -795,7 +926,7 @@ _UNLIKELY_TITLE = re.compile(
 )
 
 
-def _options_for(
+def _rank(
     candidates: Iterable[Course],
     key: str | None,
     term: Term,
@@ -803,13 +934,14 @@ def _options_for(
     hits: Mapping[str, tuple[tuple[str, str], ...]],
     shown: Counter[str],
     home: str | None = None,
-    *,
-    varied: bool = True,
-) -> tuple[CourseOption, ...]:
-    """Rank ``candidates`` for one placeholder: ordinary courses before research or labs,
-    the program's ``home`` department first, double-dippers next, then courses not
-    suggested elsewhere yet, then lower levels. ``varied`` spreads options across
-    departments (for gen eds and free electives)."""
+    focus: frozenset[str] = frozenset(),
+) -> list[tuple[CourseOption, str]]:
+    """Every candidate that can be taken in ``term``, best first, with its subject.
+
+    Order: ordinary courses before research or labs, the chosen concentration's courses,
+    the program's ``home`` department, double-dippers, courses not suggested elsewhere
+    yet, then lower levels.
+    """
     scored = []
     for c in candidates:
         if not c.is_offered_in(term.season):
@@ -820,6 +952,7 @@ def _options_for(
         scored.append(
             (
                 _unlikely_suggestion(c),  # research, internships, labs: last resort
+                c.course_id not in focus,
                 home is not None and c.subject != home,
                 -len(also),
                 shown[c.course_id],
@@ -829,15 +962,23 @@ def _options_for(
                 c.subject,
             )
         )
-    ranked = sorted(scored, key=lambda t: t[:6])
-    # One per department first, for variety; then top up (Lifetime Fitness is all LFIT).
+    scored.sort(key=lambda t: t[:7])
+    return [(option, subject) for *_, option, subject in scored]
+
+
+def _top_options(
+    ranked: list[tuple[CourseOption, str]], *, varied: bool = True
+) -> tuple[CourseOption, ...]:
+    """The best ``OPTIONS_PER_PLACEHOLDER`` of ``ranked``. ``varied`` spreads them across
+    departments (for gen eds and free electives)."""
     options: list[CourseOption] = []
     subjects: set[str] = set()
-    for *_, option, subject in ranked if varied else ():
+    # One per department first, for variety; then top up (Lifetime Fitness is all LFIT).
+    for option, subject in ranked if varied else ():
         if subject not in subjects and len(options) < OPTIONS_PER_PLACEHOLDER:
             options.append(option)
             subjects.add(subject)
-    for *_, option, _subject in ranked:
+    for option, _subject in ranked:
         if len(options) == OPTIONS_PER_PLACEHOLDER:
             break
         if option not in options:

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/elementary-education-major-baed/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -67,6 +67,41 @@
     "EDUC 689"
    ],
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "pathway",
+   "label": "Dual licensure pathway",
+   "required": true,
+   "options": [
+    {
+     "id": "special-education-general-curriculum-k-1",
+     "name": "Special Education - General Curriculum (K-12)",
+     "description": "This pathway is available for students starting in the Fall 2026 cohort.",
+     "requirements": [
+      {
+       "id": "pathway-special-education-general-curriculum-k-1-r1",
+       "name": "Special Education - General Curriculum (K-12): Select three courses from one of the dual licensure pathways (see below)",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "EDUC 468",
+        "EDUC 744",
+        "EDUC 791"
+       ]
+      }
+     ],
+     "replaces": [
+      "r2"
+     ],
+     "focus": [
+      "EDUC 468",
+      "EDUC 744",
+      "EDUC 791"
+     ]
+    }
+   ]
   }
  ]
 }

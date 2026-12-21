@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/music-major-bmus/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -110,16 +110,8 @@
   },
   {
    "name": "Core Requirements: Senior Presentation",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "Senior Presentation"
-   },
-   "id": "r10"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 1,
    "courses": [
     "MUSC 300",
     "MUSC 302",
@@ -131,7 +123,7 @@
     "MUSC 308",
     "MUSC 309"
    ],
-   "id": "r11"
+   "id": "r10"
   },
   {
    "name": "Additional Requirements: Music electives (fifteen hours) chosen from MUSC courses: students may count no more than six additional hours from MUSC 211 - MUSC 214",
@@ -141,7 +133,7 @@
     "MUSC 211",
     "MUSC 214"
    ],
-   "id": "r12"
+   "id": "r11"
   }
  ]
 }

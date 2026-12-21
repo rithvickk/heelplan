@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/computer-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor.",
   "B.S. majors in computer science must fulfill all IDEAs in Action General Education requirements."
  ],
  "requirements": [
@@ -136,6 +136,138 @@
     "PHYS 452"
    ],
    "id": "r10"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "pathway",
+   "label": "Pathway",
+   "required": false,
+   "options": [
+    {
+     "id": "artificial-intelligence",
+     "name": "Artificial Intelligence",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 486",
+      "COMP 560",
+      "COMP 562",
+      "COMP 577",
+      "COMP 586",
+      "COMP 581",
+      "COMP 664"
+     ]
+    },
+    {
+     "id": "graphics-and-game-development",
+     "name": "Graphics and Game Development",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 475",
+      "COMP 572",
+      "COMP 575",
+      "COMP 577",
+      "COMP 651"
+     ]
+    },
+    {
+     "id": "human-computer-interaction",
+     "name": "Human-Computer Interaction",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 426",
+      "COMP 616",
+      "COMP 617"
+     ]
+    },
+    {
+     "id": "mobile-and-embedded-systems-engineering",
+     "name": "Mobile and Embedded Systems Engineering",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 433",
+      "COMP 530",
+      "COMP 533",
+      "COMP 545",
+      "COMP 581",
+      "COMP 635"
+     ]
+    },
+    {
+     "id": "security-and-privacy",
+     "name": "Security and Privacy",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 431",
+      "COMP 435",
+      "COMP 437",
+      "COMP 537",
+      "COMP 637"
+     ]
+    },
+    {
+     "id": "software-engineering",
+     "name": "Software Engineering",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 423",
+      "COMP 426",
+      "COMP 433",
+      "COMP 523",
+      "COMP 520",
+      "COMP 524"
+     ]
+    },
+    {
+     "id": "systems-and-architecture",
+     "name": "Systems and Architecture",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 421",
+      "COMP 520",
+      "COMP 524",
+      "COMP 530",
+      "COMP 541",
+      "COMP 545",
+      "COMP 581",
+      "COMP 630",
+      "COMP 431",
+      "COMP 533",
+      "COMP 631",
+      "COMP 635"
+     ]
+    },
+    {
+     "id": "theory",
+     "name": "Theory",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "COMP 455",
+      "COMP 524",
+      "COMP 550",
+      "COMP 555",
+      "COMP 637",
+      "COMP 651",
+      "COMP 652"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/nursing-major-bsn/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -34,6 +34,188 @@
     "NURS 697"
    ],
    "id": "r1"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "option",
+   "label": "Option",
+   "required": true,
+   "options": [
+    {
+     "id": "b-s-n-five-semesters-starting-in-august",
+     "name": "B.S.N. (five semesters, starting in August)",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Fall",
+       "kind": "all",
+       "courses": [
+        "NURS 301",
+        "NURS 310",
+        "NURS 330",
+        "NURS 351",
+        "NURS 384"
+       ],
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r1"
+      },
+      {
+       "name": "Spring",
+       "kind": "all",
+       "courses": [
+        "NURS 311",
+        "NURS 352",
+        "NURS 481",
+        "NURS 482"
+       ],
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r2"
+      },
+      {
+       "name": "Summer",
+       "kind": "all",
+       "courses": [
+        "NURS 302",
+        "NURS 401"
+       ],
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r3"
+      },
+      {
+       "name": "Fall",
+       "kind": "all",
+       "courses": [
+        "NURS 410",
+        "NURS 430",
+        "NURS 483",
+        "NURS 484"
+       ],
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r4"
+      },
+      {
+       "name": "Spring",
+       "kind": "all",
+       "courses": [
+        "NURS 402",
+        "NURS 411",
+        "NURS 697"
+       ],
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r5"
+      },
+      {
+       "name": "Spring: Required NURS elective",
+       "kind": "credits",
+       "credits": 3,
+       "match": {
+        "subject": "NURS"
+       },
+       "id": "option-b-s-n-five-semesters-starting-in-august-0r6"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "NURS 301",
+      "NURS 310",
+      "NURS 330",
+      "NURS 351",
+      "NURS 384",
+      "NURS 311",
+      "NURS 352",
+      "NURS 481",
+      "NURS 482",
+      "NURS 302",
+      "NURS 401",
+      "NURS 410",
+      "NURS 430",
+      "NURS 483",
+      "NURS 484",
+      "NURS 402",
+      "NURS 411",
+      "NURS 697"
+     ]
+    },
+    {
+     "id": "a-b-s-n-accelerated-four-semesters-start",
+     "name": "A.B.S.N. (accelerated, four semesters, starting in May)",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Summer",
+       "kind": "all",
+       "courses": [
+        "NURS 301",
+        "NURS 310",
+        "NURS 330",
+        "NURS 351",
+        "NURS 384"
+       ],
+       "id": "option-a-b-s-n-accelerated-four-semesters-start-0r1"
+      },
+      {
+       "name": "Fall",
+       "kind": "all",
+       "courses": [
+        "NURS 302",
+        "NURS 311",
+        "NURS 352",
+        "NURS 481",
+        "NURS 482"
+       ],
+       "id": "option-a-b-s-n-accelerated-four-semesters-start-0r2"
+      },
+      {
+       "name": "Spring",
+       "kind": "all",
+       "courses": [
+        "NURS 401",
+        "NURS 410",
+        "NURS 430",
+        "NURS 483",
+        "NURS 484"
+       ],
+       "id": "option-a-b-s-n-accelerated-four-semesters-start-0r3"
+      },
+      {
+       "name": "SUMMER",
+       "kind": "all",
+       "courses": [
+        "NURS 402",
+        "NURS 411",
+        "NURS 697"
+       ],
+       "id": "option-a-b-s-n-accelerated-four-semesters-start-0r4"
+      },
+      {
+       "name": "SUMMER: Required NURS elective",
+       "kind": "credits",
+       "credits": 3,
+       "match": {
+        "subject": "NURS"
+       },
+       "id": "option-a-b-s-n-accelerated-four-semesters-start-0r5"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "NURS 301",
+      "NURS 310",
+      "NURS 330",
+      "NURS 351",
+      "NURS 384",
+      "NURS 302",
+      "NURS 311",
+      "NURS 352",
+      "NURS 481",
+      "NURS 482",
+      "NURS 401",
+      "NURS 410",
+      "NURS 430",
+      "NURS 483",
+      "NURS 484",
+      "NURS 402",
+      "NURS 411",
+      "NURS 697"
+     ]
+    }
+   ]
   }
  ]
 }

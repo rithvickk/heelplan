@@ -24,13 +24,15 @@ from heelplan.ingest.tar_heel_tracker import TrackerImport
 from heelplan.planning.impact import BlockedCourse, DelayResult
 from heelplan.planning.models import (
     CompletedCourse,
+    ConcentrationChoice,
     CourseOption,
+    CoursePick,
     Plan,
     PlanIssue,
     StudentProfile,
 )
 from heelplan.prerequisites.expressions import describe, to_data
-from heelplan.requirements.models import Program
+from heelplan.requirements.models import ConcentrationGroup, Program, Requirement
 from heelplan.scheduling.generator import Preferences, ScheduleSearchResult
 
 # ----------------------------------------------------------------------------- catalog
@@ -134,6 +136,62 @@ class SubjectOut(BaseModel):
     course_count: int
 
 
+def _requirement_out(r: Requirement, courses: Mapping[str, Course]) -> RequirementOut:
+    return RequirementOut(
+        id=r.id,
+        name=r.name,
+        kind=r.kind.value,
+        description=r.matcher.describe(),
+        count=r.count,
+        credits=r.credits,
+        notes=r.notes,
+        courses=[
+            CourseRefOut(course_id=c, title=course.title, credits=course.credits)
+            for c in sorted(r.matcher.courses)
+            if (course := courses.get(c)) is not None
+        ],
+    )
+
+
+class ConcentrationOut(BaseModel):
+    id: str
+    name: str
+    description: str
+    changes_requirements: bool = Field(
+        description="False for a suggested pathway, which only steers course suggestions"
+    )
+    requirements: list[RequirementOut] = Field(description="Requirements it adds")
+    focus_courses: int = Field(description="How many courses it lists")
+
+
+class ConcentrationGroupOut(BaseModel):
+    id: str
+    label: str = Field(examples=["Concentration"])
+    required: bool = Field(description="The catalog requires every student to pick one")
+    options: list[ConcentrationOut]
+
+    @classmethod
+    def from_domain(
+        cls, g: ConcentrationGroup, courses: Mapping[str, Course]
+    ) -> ConcentrationGroupOut:
+        return cls(
+            id=g.id,
+            label=g.label,
+            required=g.required,
+            options=[
+                ConcentrationOut(
+                    id=o.id,
+                    name=o.name,
+                    description=o.description,
+                    changes_requirements=bool(o.requirements or o.replaces),
+                    requirements=[_requirement_out(r, courses) for r in o.requirements],
+                    focus_courses=len(o.focus),
+                )
+                for o in g.options
+            ],
+        )
+
+
 class ProgramOut(BaseModel):
     id: str
     name: str
@@ -144,9 +202,24 @@ class ProgramOut(BaseModel):
     source_url: str
     notes: list[str]
     requirements: list[RequirementOut]
+    concentrations: list[ConcentrationGroupOut] = Field(
+        default_factory=list,
+        description="Questions such as 'Which concentration?', with their answers",
+    )
+    family: str | None = Field(
+        None,
+        description="Majors the catalog lists as separate programs of one major "
+        "('Asian Studies Major, B.A.') share a family; variant is this one's part",
+    )
+    variant: str | None = None
 
     @classmethod
-    def from_domain(cls, p: Program, courses: Mapping[str, Course] | None = None) -> ProgramOut:
+    def from_domain(
+        cls,
+        p: Program,
+        courses: Mapping[str, Course] | None = None,
+        family: tuple[str, str] | None = None,
+    ) -> ProgramOut:
         courses = courses or {}
         return cls(
             id=p.id,
@@ -157,23 +230,12 @@ class ProgramOut(BaseModel):
             status=p.status,
             source_url=p.source_url,
             notes=list(p.notes),
-            requirements=[
-                RequirementOut(
-                    id=r.id,
-                    name=r.name,
-                    kind=r.kind.value,
-                    description=r.matcher.describe(),
-                    count=r.count,
-                    credits=r.credits,
-                    notes=r.notes,
-                    courses=[
-                        CourseRefOut(course_id=c, title=course.title, credits=course.credits)
-                        for c in sorted(r.matcher.courses)
-                        if (course := courses.get(c)) is not None
-                    ],
-                )
-                for r in p.requirements
+            requirements=[_requirement_out(r, courses) for r in p.requirements],
+            concentrations=[
+                ConcentrationGroupOut.from_domain(g, courses) for g in p.concentration_groups
             ],
+            family=family[0] if family else None,
+            variant=family[1] if family else None,
         )
 
 
@@ -188,6 +250,21 @@ class CompletedCourseIn(BaseModel):
 
     def to_domain(self) -> CompletedCourse:
         return CompletedCourse(self.course_id, Grade.parse(self.grade))
+
+
+class CoursePickIn(BaseModel):
+    course_id: str = Field(examples=["COMP 421"])
+    requirement: str | None = Field(
+        None,
+        examples=["COMPUTER-SCIENCE-MAJOR-BS:r5"],
+        description="The slot's requirement, as in the plan; null for a free elective",
+    )
+    term: str | None = Field(None, examples=["Fall 2027"], description="Semester to take it")
+
+    def to_domain(self) -> CoursePick:
+        return CoursePick(
+            self.course_id, self.requirement, Term.parse(self.term) if self.term else None
+        )
 
 
 class StudentProfileIn(BaseModel):
@@ -210,6 +287,16 @@ class StudentProfileIn(BaseModel):
         examples=["Spring 2030"],
         description="Desired graduation term; default is a standard four-year timeline",
     )
+    concentrations: dict[str, dict[str, str]] = Field(
+        default_factory=dict,
+        examples=[{"DATA-SCIENCE-MAJOR-BA": {"concentration": "data-journalism"}}],
+        description="Program id -> {question id: chosen option id}",
+    )
+    picks: list[CoursePickIn] = Field(
+        default_factory=list,
+        max_length=150,
+        description="Courses the student chose for slots in the plan",
+    )
 
     def to_domain(self) -> StudentProfile:
         return StudentProfile(
@@ -223,6 +310,12 @@ class StudentProfileIn(BaseModel):
             target_graduation=Term.parse(self.target_graduation)
             if self.target_graduation
             else None,
+            concentrations=tuple(
+                ConcentrationChoice(program_id, group_id, option_id)
+                for program_id, answers in self.concentrations.items()
+                for group_id, option_id in answers.items()
+            ),
+            picks=tuple(p.to_domain() for p in self.picks),
         )
 
 
@@ -246,10 +339,16 @@ class PlannedItemOut(BaseModel):
     reasons: list[str]
     flexible: bool
     requirement: str | None = Field(
-        None, description="Placeholders: '<program id>:<requirement id>' it stands for"
+        None,
+        description="A choosable slot's '<program id>:<requirement id>', or "
+        "'free-elective' for a course picked as one; null for a fixed course",
     )
     options: list[CourseOptionOut] = Field(
-        default_factory=list, description="Placeholders: real courses that would fill it"
+        default_factory=list, description="The best few courses for this slot, with reasons"
+    )
+    alternatives: list[CourseRefOut] = Field(
+        default_factory=list,
+        description="Every course that fits this slot that semester, best first, to pick from",
     )
 
 
@@ -334,6 +433,13 @@ class PlanOut(BaseModel):
                             flexible=i.flexible,
                             requirement=i.requirement,
                             options=[option(o, s.term) for o in i.options],
+                            alternatives=[
+                                CourseRefOut(
+                                    course_id=c.course_id, title=c.title, credits=c.credits
+                                )
+                                for a in i.alternatives
+                                if (c := catalog.get(a)) is not None
+                            ],
                         )
                         for i in s.items
                     ],

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/nutrition-major-bsph/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -73,6 +73,242 @@
     ]
    },
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "option",
+   "label": "Option",
+   "required": true,
+   "options": [
+    {
+     "id": "nutrition-health-and-society",
+     "name": "Nutrition, Health, and Society",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Courses: Public Health Core Courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "BIOS 600",
+        "EPID 600",
+        "SPHG 351",
+        "SPHG 352"
+       ],
+       "id": "option-nutrition-health-and-society-0r1"
+      },
+      {
+       "name": "Core Courses: Other Core Courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "NUTR 175",
+        "NUTR 240",
+        "NUTR 245",
+        "NUTR 250",
+        "NUTR 405",
+        "NUTR 470",
+        "NUTR 611",
+        "NUTR 622",
+        "NUTR 630"
+       ],
+       "id": "option-nutrition-health-and-society-0r2"
+      },
+      {
+       "name": "Core Courses: Research and Capstone",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "NUTR 295"
+       ],
+       "id": "option-nutrition-health-and-society-0r3"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "BIOL 101",
+        "BIOL 101L",
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "CHEM 102L",
+        "BIOL 252",
+        "BIOL 252L"
+       ],
+       "id": "option-nutrition-health-and-society-0r4"
+      },
+      {
+       "name": "Additional Requirements: 18 hours of elective courses (e.g., 6 courses) from other fields of study",
+       "kind": "credits",
+       "credits": 18,
+       "match": {
+        "not_subjects": [
+         "BIOL"
+        ]
+       },
+       "id": "option-nutrition-health-and-society-0r5"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "focus": [
+      "BIOS 600",
+      "EPID 600",
+      "SPHG 351",
+      "SPHG 352",
+      "NUTR 175",
+      "NUTR 240",
+      "NUTR 245",
+      "NUTR 250",
+      "NUTR 405",
+      "NUTR 470",
+      "NUTR 611",
+      "NUTR 622",
+      "NUTR 630",
+      "NUTR 295",
+      "BIOL 101",
+      "BIOL 101L",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "CHEM 102L",
+      "BIOL 252",
+      "BIOL 252L"
+     ]
+    },
+    {
+     "id": "nutrition-science-and-research",
+     "name": "Nutrition Science and Research",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Courses: Public Health Core Courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "BIOS 600",
+        "EPID 600",
+        "SPHG 351",
+        "SPHG 352"
+       ],
+       "id": "option-nutrition-science-and-research-0r1"
+      },
+      {
+       "name": "Core Courses: Other Core Courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "NUTR 400",
+        "NUTR 600",
+        "NUTR 611",
+        "NUTR 620",
+        "NUTR 622",
+        "NUTR 692H"
+       ],
+       "id": "option-nutrition-science-and-research-0r2"
+      },
+      {
+       "name": "Core Courses: Research and Capstone",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "NUTR 295"
+       ],
+       "id": "option-nutrition-science-and-research-0r3"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "BIOL 101",
+        "BIOL 101L",
+        "BIOL 103",
+        "BIOL 252",
+        "BIOL 252L",
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "CHEM 102L",
+        "CHEM 241",
+        "CHEM 241L",
+        "CHEM 261",
+        "CHEM 262",
+        "CHEM 262L",
+        "MATH 231",
+        "NUTR 240"
+       ],
+       "id": "option-nutrition-science-and-research-0r4"
+      },
+      {
+       "name": "Additional Requirements: one of PHYS 114, PHYS 118",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 114",
+        "PHYS 118"
+       ],
+       "id": "option-nutrition-science-and-research-0r5"
+      },
+      {
+       "name": "Additional Requirements: one of PHYS 115, PHYS 119",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 115",
+        "PHYS 119"
+       ],
+       "id": "option-nutrition-science-and-research-0r6"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5"
+     ],
+     "focus": [
+      "BIOS 600",
+      "EPID 600",
+      "SPHG 351",
+      "SPHG 352",
+      "NUTR 400",
+      "NUTR 600",
+      "NUTR 611",
+      "NUTR 620",
+      "NUTR 622",
+      "NUTR 692H",
+      "NUTR 295",
+      "BIOL 101",
+      "BIOL 101L",
+      "BIOL 103",
+      "BIOL 252",
+      "BIOL 252L",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "CHEM 102L",
+      "CHEM 241",
+      "CHEM 241L",
+      "CHEM 261",
+      "CHEM 262",
+      "CHEM 262L",
+      "MATH 231",
+      "NUTR 240",
+      "PHYS 114",
+      "PHYS 118",
+      "PHYS 115",
+      "PHYS 119"
+     ]
+    }
+   ]
   }
  ]
 }

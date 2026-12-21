@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-health-sciences-major-bsph/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -103,6 +103,161 @@
     "PHYS 115"
    ],
    "id": "r8"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "general-concentration",
+     "name": "General Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Environmental Health Electives: All students should complete two advanced undergraduate or graduate level courses (400-level or above) that provide in-depth stu",
+       "kind": "credits",
+       "credits": 6,
+       "match": {
+        "text": "All students should complete two advanced undergraduate or graduate level courses (400-level or above) that provide in-depth study of environmental health. Courses should be listed or cross-listed as "
+       },
+       "id": "concentration-general-concentration-0r1"
+      }
+     ],
+     "replaces": [],
+     "focus": []
+    },
+    {
+     "id": "environmental-chemistry-concentration",
+     "name": "Environmental Chemistry Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Environmental Health Electives: All students must complete two advanced (400-level or above) courses selected from",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ENVR 416",
+        "ENVR 419",
+        "ENVR 451",
+        "ENVR 575",
+        "ENVR 650",
+        "ENVR 675"
+       ],
+       "id": "concentration-environmental-chemistry-concentration-0r1"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "CHEM 481",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "concentration-environmental-chemistry-concentration-0r2"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "ENVR 416",
+      "ENVR 419",
+      "ENVR 451",
+      "ENVR 575",
+      "ENVR 650",
+      "ENVR 675",
+      "CHEM 481",
+      "MATH 233",
+      "MATH 383"
+     ]
+    },
+    {
+     "id": "environmental-health-biology-concentrati",
+     "name": "Environmental Health Biology Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Environmental Health Electives: All students must complete two advanced (400-level or above) courses selected from",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ENVR 411",
+        "ENVR 412",
+        "ENVR 421",
+        "ENVR 423",
+        "ENVR 425",
+        "ENVR 432",
+        "ENVR 433",
+        "ENVR 468",
+        "ENVR 470",
+        "ENVR 610H",
+        "ENVR 630",
+        "ENVR 640"
+       ],
+       "id": "concentration-environmental-health-biology-concentrati-0r1"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "ENVR 411",
+      "ENVR 412",
+      "ENVR 421",
+      "ENVR 423",
+      "ENVR 425",
+      "ENVR 432",
+      "ENVR 433",
+      "ENVR 468",
+      "ENVR 470",
+      "ENVR 610H",
+      "ENVR 630",
+      "ENVR 640"
+     ]
+    },
+    {
+     "id": "environmental-physics-concentration",
+     "name": "Environmental Physics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Environmental Health Electives: All students must complete two advanced (400-level or above) courses selected from the following list",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ENVR 416",
+        "ENVR 451",
+        "ENVR 453",
+        "ENVR 666",
+        "ENVR 671",
+        "ENVR 472",
+        "ENVR 675"
+       ],
+       "id": "concentration-environmental-physics-concentration-0r1"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "concentration-environmental-physics-concentration-0r2"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "ENVR 416",
+      "ENVR 451",
+      "ENVR 453",
+      "ENVR 666",
+      "ENVR 671",
+      "ENVR 472",
+      "ENVR 675",
+      "MATH 233",
+      "MATH 383"
+     ]
+    }
+   ]
   }
  ]
 }

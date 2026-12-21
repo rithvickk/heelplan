@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/physics-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -70,6 +70,812 @@
     "CHEM 101L"
    ],
    "id": "r6"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "option",
+   "label": "Option",
+   "required": true,
+   "options": [
+    {
+     "id": "standard",
+     "name": "Standard",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331"
+       ],
+       "id": "option-standard-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-standard-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-standard-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 421"
+       ],
+       "id": "option-standard-0r4"
+      },
+      {
+       "name": "Core Requirements: Nine additional credits chosen from ASTR (202 or numbered above 300) and PHYS (numbered above 200)",
+       "kind": "credits",
+       "credits": 9,
+       "match": {
+        "text": "Nine additional credits chosen from ASTR (202 or numbered above 300) and PHYS (numbered above 200)"
+       },
+       "id": "option-standard-0r5"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383",
+        "CHEM 101",
+        "CHEM 101L"
+       ],
+       "id": "option-standard-0r6"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 421",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383",
+      "CHEM 101",
+      "CHEM 101L"
+     ]
+    },
+    {
+     "id": "astronomy",
+     "name": "Astronomy",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331"
+       ],
+       "id": "option-astronomy-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-astronomy-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-astronomy-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 421"
+       ],
+       "id": "option-astronomy-0r4"
+      },
+      {
+       "name": "Core Requirements: Six additional credits chosen from ASTR (numbered above 300)",
+       "kind": "credits",
+       "credits": 6,
+       "match": {
+        "subject": "ASTR",
+        "min_level": 301
+       },
+       "id": "option-astronomy-0r5"
+      },
+      {
+       "name": "Core Requirements: Three additional credits chosen from",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "PHYS 231",
+        "PHYS 295",
+        "PHYS 395",
+        "PHYS 691H",
+        "PHYS 692H"
+       ],
+       "id": "option-astronomy-0r6"
+      },
+      {
+       "name": "Additional Requirements: One of the following courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ASTR 100",
+        "ASTR 101",
+        "ASTR 102",
+        "ASTR 103",
+        "ASTR 100L",
+        "ASTR 111",
+        "ASTR 202",
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "option-astronomy-0r7"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 421",
+      "PHYS 231",
+      "PHYS 295",
+      "PHYS 395",
+      "PHYS 691H",
+      "PHYS 692H",
+      "ASTR 100",
+      "ASTR 101",
+      "ASTR 102",
+      "ASTR 103",
+      "ASTR 100L",
+      "ASTR 111",
+      "ASTR 202",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383"
+     ]
+    },
+    {
+     "id": "computational-physics",
+     "name": "Computational Physics",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331",
+        "PHYS 332"
+       ],
+       "id": "option-computational-physics-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-computational-physics-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-computational-physics-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 421"
+       ],
+       "id": "option-computational-physics-0r4"
+      },
+      {
+       "name": "Core Requirements: Three additional credits chosen from",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "COMP 447",
+        "COMP 301"
+       ],
+       "id": "option-computational-physics-0r5"
+      },
+      {
+       "name": "Core Requirements: Three additional credits chosen from",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "ASTR 202",
+        "MATH 347",
+        "MATH 577",
+        "STOR 435"
+       ],
+       "id": "option-computational-physics-0r6"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383",
+        "COMP 110",
+        "COMP 210"
+       ],
+       "id": "option-computational-physics-0r7"
+      },
+      {
+       "name": "Additional Requirements: one of COMP 283, MATH 381",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "COMP 283",
+        "MATH 381"
+       ],
+       "id": "option-computational-physics-0r8"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 332",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 421",
+      "COMP 447",
+      "COMP 301",
+      "ASTR 202",
+      "MATH 347",
+      "MATH 577",
+      "STOR 435",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383",
+      "COMP 110",
+      "COMP 210",
+      "COMP 283",
+      "MATH 381"
+     ]
+    },
+    {
+     "id": "energy",
+     "name": "Energy",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L"
+       ],
+       "id": "option-energy-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-energy-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-energy-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 331"
+       ],
+       "id": "option-energy-0r4"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 231, PHYS 451",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 231",
+        "PHYS 451"
+       ],
+       "id": "option-energy-0r5"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 381",
+        "PHYS 421",
+        "PHYS 441"
+       ],
+       "id": "option-energy-0r6"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "option-energy-0r7"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 331",
+      "PHYS 231",
+      "PHYS 451",
+      "PHYS 381",
+      "PHYS 421",
+      "PHYS 441",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383"
+     ]
+    },
+    {
+     "id": "medical-and-biological-physics",
+     "name": "Medical and Biological Physics",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331"
+       ],
+       "id": "option-medical-and-biological-physics-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-medical-and-biological-physics-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-medical-and-biological-physics-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 421",
+        "PHYS 405"
+       ],
+       "id": "option-medical-and-biological-physics-0r4"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 461, PHYS 586",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 461",
+        "PHYS 586"
+       ],
+       "id": "option-medical-and-biological-physics-0r5"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "BIOL 101",
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "option-medical-and-biological-physics-0r6"
+      },
+      {
+       "name": "Additional Requirements: Three additional credits chosen from",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "CHEM 261",
+        "CHEM 262",
+        "CHEM 430"
+       ],
+       "id": "option-medical-and-biological-physics-0r7"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 421",
+      "PHYS 405",
+      "PHYS 461",
+      "PHYS 586",
+      "BIOL 101",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383",
+      "CHEM 261",
+      "CHEM 262",
+      "CHEM 430"
+     ]
+    },
+    {
+     "id": "quantitative-finance",
+     "name": "Quantitative Finance",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331"
+       ],
+       "id": "option-quantitative-finance-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-quantitative-finance-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-quantitative-finance-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 421"
+       ],
+       "id": "option-quantitative-finance-0r4"
+      },
+      {
+       "name": "Core Requirements: one of BMME 441, CHEM 481",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "BMME 441",
+        "CHEM 481"
+       ],
+       "id": "option-quantitative-finance-0r5"
+      },
+      {
+       "name": "Core Requirements: Three additional credits chosen from the following options",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "BUSI 407",
+        "BUSI 410",
+        "BUSI 584"
+       ],
+       "id": "option-quantitative-finance-0r6"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "BUSI 408",
+        "BUSI 580",
+        "BUSI 588",
+        "BUSI 589",
+        "BUSI 600",
+        "BUSI 688",
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "option-quantitative-finance-0r7"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 421",
+      "BMME 441",
+      "CHEM 481",
+      "BUSI 407",
+      "BUSI 410",
+      "BUSI 584",
+      "BUSI 408",
+      "BUSI 580",
+      "BUSI 588",
+      "BUSI 589",
+      "BUSI 600",
+      "BUSI 688",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383"
+     ]
+    },
+    {
+     "id": "engineering-physics",
+     "name": "Engineering Physics",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 118",
+        "PHYS 119",
+        "PHYS 281L",
+        "PHYS 331"
+       ],
+       "id": "option-engineering-physics-0r1"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 201, PHYS 401",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 201",
+        "PHYS 401"
+       ],
+       "id": "option-engineering-physics-0r2"
+      },
+      {
+       "name": "Core Requirements: one of PHYS 211, PHYS 412",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 211",
+        "PHYS 412"
+       ],
+       "id": "option-engineering-physics-0r3"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "PHYS 231",
+        "PHYS 421",
+        "PHYS 441",
+        "PHYS 451",
+        "PHYS 481L"
+       ],
+       "id": "option-engineering-physics-0r4"
+      },
+      {
+       "name": "Core Requirements: Six additional credits chosen from the following options",
+       "kind": "choose",
+       "count": 6,
+       "courses": [
+        "PHYS 395",
+        "PHYS 447",
+        "PHYS 452",
+        "PHYS 471",
+        "PHYS 573",
+        "PHYS 515",
+        "APPL 430",
+        "APPL 463",
+        "BMME 365",
+        "BMME 385",
+        "BMME 575"
+       ],
+       "id": "option-engineering-physics-0r5"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "MATH 231",
+        "MATH 232",
+        "MATH 233",
+        "MATH 383"
+       ],
+       "id": "option-engineering-physics-0r6"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6"
+     ],
+     "focus": [
+      "PHYS 118",
+      "PHYS 119",
+      "PHYS 281L",
+      "PHYS 331",
+      "PHYS 201",
+      "PHYS 401",
+      "PHYS 211",
+      "PHYS 412",
+      "PHYS 231",
+      "PHYS 421",
+      "PHYS 441",
+      "PHYS 451",
+      "PHYS 481L",
+      "PHYS 395",
+      "PHYS 447",
+      "PHYS 452",
+      "PHYS 471",
+      "PHYS 573",
+      "PHYS 515",
+      "APPL 430",
+      "APPL 463",
+      "BMME 365",
+      "BMME 385",
+      "BMME 575",
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 383"
+     ]
+    }
+   ]
   }
  ]
 }

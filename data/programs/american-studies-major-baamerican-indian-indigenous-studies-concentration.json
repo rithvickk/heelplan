@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/american-studies-major-baamerican-indian-indigenous-studies-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -19,13 +19,51 @@
    "id": "r1"
   },
   {
+   "id": "r2",
    "name": "Core Requirements: Select eight additional courses from the list below, with at least four numbered 200 or higher.",
-   "kind": "credits",
-   "credits": 24,
-   "match": {
-    "text": "Select eight additional courses from the list below, with at least four numbered 200 or higher."
-   },
-   "id": "r2"
+   "kind": "choose",
+   "count": 8,
+   "courses": [
+    "ANTH 203",
+    "HIST 231",
+    "HIST 233",
+    "HIST 234",
+    "HIST 235",
+    "AMST 246",
+    "AMST 336",
+    "AMST 337",
+    "AMST 338",
+    "AMST 339",
+    "AMST 340",
+    "AMST 341",
+    "AMST 345",
+    "AMST 439",
+    "AMST 510",
+    "AMST 511",
+    "ANTH 121",
+    "ANTH 206",
+    "ANTH 231",
+    "ANTH 232",
+    "ANTH 250",
+    "ANTH 252",
+    "ANTH 406",
+    "ANTH 451",
+    "ANTH 550",
+    "ARTH 160",
+    "HIST 142",
+    "HIST 145",
+    "HIST 240",
+    "HIST 315",
+    "HIST 526",
+    "WGST 576",
+    "LING 558",
+    "LING 560",
+    "LING 561",
+    "RELI 448",
+    "SPAN 344",
+    "SPAN 625",
+    "SPAN 683"
+   ]
   }
  ]
 }

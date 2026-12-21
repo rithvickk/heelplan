@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-chinese-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -35,13 +35,46 @@
    "id": "r1"
   },
   {
+   "id": "r2",
    "name": "Core Requirements: At least two culture courses (chosen from list below)",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "At least two culture courses (chosen from list below)"
-   },
-   "id": "r2"
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ASIA 52",
+    "ASIA 55",
+    "WGST 56",
+    "ASIA 65",
+    "ASIA 75",
+    "ASIA 76",
+    "CHIN 150",
+    "CMPL 238",
+    "CHIN 242",
+    "CHIN 244",
+    "CMPL 247",
+    "CHIN 252",
+    "CHIN 253",
+    "CHIN 255",
+    "HIST 265",
+    "CHIN 332",
+    "CHIN 333",
+    "CHIN 346",
+    "CHIN 356",
+    "CHIN 361",
+    "CHIN 367",
+    "WGST 418",
+    "HIST 439",
+    "ASIA 453",
+    "CHIN 463",
+    "CHIN 464",
+    "CHIN 475",
+    "CHIN 476",
+    "WGST 480",
+    "CMPL 545",
+    "CHIN 551",
+    "CHIN 552",
+    "CHIN 562",
+    "ASIA 692H"
+   ]
   },
   {
    "name": "Core Requirements: Two more courses that may be from either the language list or the culture list",
@@ -60,6 +93,228 @@
     "text": "Chinese through level 4"
    },
    "id": "r4"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "track",
+   "label": "Track",
+   "required": true,
+   "options": [
+    {
+     "id": "track-a-started-chinese-at-the-beginning",
+     "name": "Track A (started Chinese at the beginning level)",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements: At least four language courses above CHIN 204 , chosen from",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "CHIN 305",
+        "CHIN 306",
+        "CHIN 407",
+        "CHIN 408",
+        "CHIN 441",
+        "CHIN 443",
+        "CHIN 445",
+        "CHIN 490",
+        "CHIN 510",
+        "CHIN 520",
+        "CHIN 521",
+        "CHIN 525",
+        "CHIN 590",
+        "CHIN 624",
+        "CHIN 631",
+        "CHIN 204"
+       ],
+       "id": "track-track-a-started-chinese-at-the-beginning-0r1"
+      },
+      {
+       "id": "track-track-a-started-chinese-at-the-beginning-0r2",
+       "name": "Core Requirements: At least two culture courses (chosen from list below)",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ASIA 52",
+        "ASIA 55",
+        "WGST 56",
+        "ASIA 65",
+        "ASIA 75",
+        "ASIA 76",
+        "CHIN 150",
+        "CMPL 238",
+        "CHIN 242",
+        "CHIN 244",
+        "CMPL 247",
+        "CHIN 252",
+        "CHIN 253",
+        "CHIN 255",
+        "HIST 265",
+        "CHIN 332",
+        "CHIN 333",
+        "CHIN 346",
+        "CHIN 356",
+        "CHIN 361",
+        "CHIN 367",
+        "WGST 418",
+        "HIST 439",
+        "ASIA 453",
+        "CHIN 463",
+        "CHIN 464",
+        "CHIN 475",
+        "CHIN 476",
+        "WGST 480",
+        "CMPL 545",
+        "CHIN 551",
+        "CHIN 552",
+        "CHIN 562",
+        "ASIA 692H"
+       ]
+      },
+      {
+       "name": "Core Requirements: Two more courses that may be from either the language list or the culture list",
+       "kind": "credits",
+       "credits": 6,
+       "match": {
+        "text": "Two more courses that may be from either the language list or the culture list"
+       },
+       "id": "track-track-a-started-chinese-at-the-beginning-0r3"
+      },
+      {
+       "name": "Additional Requirements: Chinese through level 4",
+       "kind": "credits",
+       "credits": 4,
+       "match": {
+        "text": "Chinese through level 4"
+       },
+       "id": "track-track-a-started-chinese-at-the-beginning-0r4"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ],
+     "focus": [
+      "CHIN 305",
+      "CHIN 306",
+      "CHIN 407",
+      "CHIN 408",
+      "CHIN 441",
+      "CHIN 443",
+      "CHIN 445",
+      "CHIN 490",
+      "CHIN 510",
+      "CHIN 520",
+      "CHIN 521",
+      "CHIN 525",
+      "CHIN 590",
+      "CHIN 624",
+      "CHIN 631"
+     ]
+    },
+    {
+     "id": "track-b-heritage-or-advanced-placement",
+     "name": "Track B (heritage or advanced placement)",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements: At least four language courses above CHIN 212 , chosen from",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "CHIN 313",
+        "CHIN 441",
+        "CHIN 443",
+        "CHIN 445",
+        "CHIN 490",
+        "CHIN 510",
+        "CHIN 520",
+        "CHIN 521",
+        "CHIN 525",
+        "CHIN 590",
+        "CHIN 624",
+        "CHIN 631",
+        "CHIN 212"
+       ],
+       "id": "track-track-b-heritage-or-advanced-placement-0r1"
+      },
+      {
+       "id": "track-track-b-heritage-or-advanced-placement-0r2",
+       "name": "Core Requirements: At least two culture courses (chosen from list below)",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ASIA 52",
+        "ASIA 55",
+        "WGST 56",
+        "ASIA 65",
+        "ASIA 75",
+        "ASIA 76",
+        "CHIN 150",
+        "CMPL 238",
+        "CHIN 242",
+        "CHIN 244",
+        "CMPL 247",
+        "CHIN 252",
+        "CHIN 253",
+        "CHIN 255",
+        "HIST 265",
+        "CHIN 332",
+        "CHIN 333",
+        "CHIN 346",
+        "CHIN 356",
+        "CHIN 361",
+        "CHIN 367",
+        "WGST 418",
+        "HIST 439",
+        "ASIA 453",
+        "CHIN 463",
+        "CHIN 464",
+        "CHIN 475",
+        "CHIN 476",
+        "WGST 480",
+        "CMPL 545",
+        "CHIN 551",
+        "CHIN 552",
+        "CHIN 562",
+        "ASIA 692H"
+       ]
+      },
+      {
+       "name": "Core Requirements: Two more courses that may be from either the language list or the culture list",
+       "kind": "credits",
+       "credits": 6,
+       "match": {
+        "text": "Two more courses that may be from either the language list or the culture list"
+       },
+       "id": "track-track-b-heritage-or-advanced-placement-0r3"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+     ],
+     "focus": [
+      "CHIN 313",
+      "CHIN 441",
+      "CHIN 443",
+      "CHIN 445",
+      "CHIN 490",
+      "CHIN 510",
+      "CHIN 520",
+      "CHIN 521",
+      "CHIN 525",
+      "CHIN 590",
+      "CHIN 624",
+      "CHIN 631"
+     ]
+    }
+   ]
   }
  ]
 }

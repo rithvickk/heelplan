@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/human-org-leadership-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -26,13 +26,51 @@
    "id": "r1"
   },
   {
+   "id": "r2",
    "name": "Core Requirements: At least five elective courses from the list below.",
-   "kind": "credits",
-   "credits": 15,
-   "match": {
-    "text": "At least five elective courses from the list below."
-   },
-   "id": "r2"
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "AMST 248",
+    "EDUC 375",
+    "EDUC 410",
+    "EDUC 504",
+    "EDUC 506",
+    "EDUC 509",
+    "EDUC 510",
+    "EDUC 521",
+    "EDUC 522",
+    "EDUC 526",
+    "EDUC 529",
+    "EDUC 532",
+    "EDUC 533",
+    "EDUC 694H",
+    "BUSI 405",
+    "BUSI 524",
+    "COMM 120",
+    "COMM 325",
+    "COMM 525",
+    "ECON 327",
+    "HBEH 611",
+    "MEJO 332",
+    "MEJO 424",
+    "SOCI 131",
+    "NSCI 222",
+    "POLI 209",
+    "PLCY 210",
+    "PLCY 220",
+    "PLCY 340",
+    "PLCY 450",
+    "PSYC 101",
+    "PSYC 250",
+    "PSYC 260",
+    "SOCI 101",
+    "SOCI 112",
+    "SOCI 251",
+    "SOCI 252",
+    "SOCI 410",
+    "SOCI 415"
+   ]
   }
  ]
 }

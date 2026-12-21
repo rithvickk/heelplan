@@ -7,32 +7,23 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-korean-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
-  "Other major courses"
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
    "name": "Core Requirements: At least two Korean language courses beyond KOR 204 .",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "subject": "KOR",
-    "min_level": 205
-   },
-   "id": "r1"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 2,
    "courses": [
     "KOR 305",
     "KOR 306",
     "KOR 407",
     "KOR 408",
     "KOR 409",
-    "KOR 490"
+    "KOR 490",
+    "KOR 204"
    ],
-   "id": "r2"
+   "id": "r1"
   },
   {
    "name": "Core Requirements: At least one introductory-level course chosen from the following list",
@@ -44,7 +35,7 @@
     "KOR 151",
     "KOR 152"
    ],
-   "id": "r3"
+   "id": "r2"
   },
   {
    "name": "Core Requirements: At least two Korean literature and culture courses chosen from the following list",
@@ -63,11 +54,12 @@
     "KOR 447",
     "CMPL 547"
    ],
-   "id": "r4"
+   "id": "r3"
   },
   {
-   "name": "Core Requirements",
-   "kind": "all",
+   "name": "Core Requirements: Other major courses",
+   "kind": "choose",
+   "count": 1,
    "courses": [
     "IDST 123I",
     "ASIA 229",
@@ -76,7 +68,7 @@
     "ECON 469",
     "ASIA 692H"
    ],
-   "id": "r5"
+   "id": "r4"
   },
   {
    "name": "Additional Requirements: Korean through level 4",
@@ -85,7 +77,7 @@
    "match": {
     "text": "Korean through level 4"
    },
-   "id": "r6"
+   "id": "r5"
   }
  ]
 }

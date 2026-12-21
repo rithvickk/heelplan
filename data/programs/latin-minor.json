@@ -15,7 +15,8 @@
    "kind": "credits",
    "credits": 12,
    "match": {
-    "text": "Four (4) coures in Latin numbered LATN 221 or higher"
+    "subject": "LATN",
+    "min_level": 221
    },
    "id": "r1"
   }

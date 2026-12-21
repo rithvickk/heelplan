@@ -16,7 +16,7 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 10 | Simulated history is generated at startup | Demo data for insights | Replace when real data exists |
 | 11 | Course `offered` seasons default to fall + spring | Unknown for most courses | Fill from historical schedules |
 | 12 | Gen-ed model omits the Campus Life Experience and the B.A. disciplinary-distribution rule; overlap between IDEAs components is simplified (`overlaps` flag) | Not course-based, or rules not yet researched | Model them; verify double-counting rules with the IDEAs office |
-| 13 | Course credits are a single integer | Simplicity | Support ranges |
+| 13 | Course credits are a single number (decimals allowed, so 1.5 works) | Simplicity | Support ranges |
 | 14 | Schedule generator treats each component (LEC/LAB/REC) independently; any lab pairs with any lecture | Sample data has no linked sections | Model section links when real schedule data arrives |
 | 15 | Schedule ranking weights (`scheduling/generator.py`) are guesses | No user research yet | Ask students to pick between ranked options and tune |
 | 16 | Importer reads only each program's first requirements table (concentrations / emphasis tables skipped) | Later tables are usually optional tracks | Model concentrations as separate selectable options |
@@ -24,5 +24,8 @@ Every shortcut gets a line here, with *why* we took it and *when* it must be pai
 | 18 | Course credit ranges (`1-3 Credits`) import as the minimum | `Course.credits` is a single int (#13) | Support ranges |
 | 19 | Tar Heel Tracker import parses the PDF's text layout and wording | The PDF is a report, not a data format | Re-test against new Tracker PDFs each catalog year; ask for a structured export |
 | 20 | "Mark done" trusts the student; it isn't checked against anything | Covers what the catalog can't express | Keep it visible in the plan ("You marked this as done") |
-| 21 | Fractional credits (BUSI 1.5-hour courses) import as whole numbers | `Course.credits` is an int (#13) | Support decimal credits |
+| 21 | ~~Fractional credits import as whole numbers~~ Paid back in v0.5.0: credits are decimals | | |
 | 22 | Suggestions from mixed-department lists prefer the program's home department | Approximates "no more than two courses from other departments" | Model per-list department caps |
+| 23 | Catalog requirements written only in words are turned into rules by pattern matching ("19.5 credit hours of business electives" -> BUSI 300+; "15 hours outside Kenan-Flagler" -> any non-BUSI course) | Most such sentences name one subject and a level | Check each refined rule against the catalog page; add an advisor review flag |
+| 24 | IDEAs Reflection & Integration requirements are planned as zero-credit reminders to pick a course that double-counts | They are usually met by major or focus-capacity courses | Model which courses carry each attribute per term |
+| 25 | The heavier-load suggestion tries limits up to 18 credits | UNC's usual cap without a dean's approval | Read the limit from policy data |

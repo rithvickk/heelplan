@@ -1,6 +1,13 @@
 """Parser tests on small HTML snippets copied from catalog.unc.edu's markup."""
 
-from heelplan.ingest.unc_catalog import parse_course_page, parse_program_page, parse_requisites
+import pytest
+
+from heelplan.ingest.unc_catalog import (
+    parse_course_page,
+    parse_program_page,
+    parse_requisites,
+    refine_text_requirement,
+)
 
 
 def a(code: str, text: str | None = None) -> str:
@@ -237,3 +244,53 @@ def test_list_with_a_level_rule_and_exclusions() -> None:
         "exclude": ["COMP 495", "COMP 692H"],
     }
     assert req["count"] == 2  # not capped at the one listed course: the rule is open-ended
+
+
+SUBJECTS = {"BUSI", "COMP", "MATH", "SPAN", "CMPL", "ARAB"}
+
+
+def _text_rule(text: str, credits: float = 9) -> dict:
+    return {"id": "r", "name": "R", "kind": "credits", "credits": credits, "match": {"text": text}}
+
+
+@pytest.mark.parametrize(
+    ("text", "match"),
+    [
+        ("19.5 credit hours of business electives", {"subject": "BUSI", "min_level": 300}),
+        (
+            "Students must complete at least 15 hours in coursework taken outside the "
+            "Kenan-Flagler Business School.",
+            {"not_subjects": ["BUSI"]},
+        ),
+        ("Three language courses beyond ARAB 203", {"subject": "ARAB", "min_level": 204}),
+        (
+            "Three additional courses numbered between CMPL 200 and CMPL 699",
+            {"subject": "CMPL", "min_level": 200, "max_level": 699},
+        ),
+        (
+            "At least three more MATH courses numbered above 520, excluding MATH 528L",
+            {"subject": "MATH", "min_level": 521, "exclude": ["MATH 528L"]},
+        ),
+    ],
+)
+def test_text_requirements_become_rules(text: str, match: dict) -> None:
+    assert refine_text_requirement(_text_rule(text), "COMP", SUBJECTS)["match"] == match
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "SPAN 300",  # a bare course code
+        "Two elective courses chosen from the list below",
+        "At least three EMES and/or allied science electives (see chart)",
+        "Two courses in COMP or MATH",  # two subjects: can't tell which
+    ],
+)
+def test_text_requirements_left_alone_when_unclear(text: str) -> None:
+    requirement = _text_rule(text)
+    assert refine_text_requirement(requirement, "COMP", SUBJECTS) == requirement
+
+
+def test_fill_to_120_requirements_are_dropped() -> None:
+    text = "Remaining General Education requirements and enough free electives to accumulate 120"
+    assert refine_text_requirement(_text_rule(text, 61), "MATH", SUBJECTS) is None

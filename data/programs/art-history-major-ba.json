@@ -15,7 +15,9 @@
    "kind": "credits",
    "credits": 6,
    "match": {
-    "text": "Two art history foundation courses from ARTH 100 to ARTH 200"
+    "subject": "ARTH",
+    "min_level": 100,
+    "max_level": 200
    },
    "id": "r1"
   },

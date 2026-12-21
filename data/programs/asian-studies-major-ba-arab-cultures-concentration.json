@@ -23,7 +23,8 @@
    "kind": "credits",
    "credits": 6,
    "match": {
-    "text": "Two additional Arabic language courses beyond ARAB 204"
+    "subject": "ARAB",
+    "min_level": 205
    },
    "id": "r2"
   },

@@ -57,6 +57,7 @@ pre-filled steps are skipped, one click away if you want to review them.
 | 📚 | **Every UNC program and course**: 198 majors, minors and concentrations, ~7,100 courses | Polite importer parses catalog.unc.edu into JSON ([ADR 0006](docs/adr/0006-import-unc-catalog.md)) |
 | 📄 | **Import your Tar Heel Tracker**: programs, courses, grades, in-progress courses, gen eds and credits from the PDF | pdf.js extracts the text in the browser (the PDF is never uploaded); a pure-Python parser maps it onto the catalog ([ADR 0007](docs/adr/0007-tar-heel-tracker-import.md)) |
 | 🎓 | **Full IDEAs in Action gen eds**: first-year foundations, focus capacities, reflection and integration, FAD | Catalog gen-ed codes, a checklist for anything finished another way, and "Mark done" for rules HeelPlan can't check |
+| 🗓️ | **Your graduation goal**: pick when you want to finish; if the plan can't make it, HeelPlan finds the lightest credit load that does | The planner re-plans at heavier loads up to 18 credits and offers the fix as one button ([ADR 0008](docs/adr/0008-graduation-goal.md)) |
 | ☑️ | **Pick, don't type**: a step-by-step walkthrough with tap-to-choose pills, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)

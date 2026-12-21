@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +25,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from heelplan.ingest.json_loader import parse_course, parse_program  # noqa: E402
-from heelplan.ingest.unc_catalog import parse_course_page, parse_program_page  # noqa: E402
+from heelplan.ingest.unc_catalog import (  # noqa: E402
+    parse_course_page,
+    parse_program_page,
+    refine_text_requirement,
+)
 from heelplan.prerequisites.graph import DependencyGraph  # noqa: E402
 
 CACHE = ROOT / ".cache" / "unc-catalog"
@@ -122,7 +127,17 @@ def load_programs(known: set[str]) -> list[dict[str, Any]]:
             print(f"  skip program {slug}: no requirements table")
             continue
         requirements = []
-        for req in raw["requirements"]:
+        subjects = {c.split()[0] for c in known}
+        home = Counter(
+            c.split()[0]
+            for r in raw["requirements"]
+            if r.get("kind") == "all"
+            for c in r.get("courses", [])
+        ).most_common(1)
+        for original in raw["requirements"]:
+            req = refine_text_requirement(original, home[0][0] if home else None, subjects)
+            if req is None:
+                continue
             if "courses" in req:
                 req["courses"] = [c for c in req["courses"] if c in known]
                 # A list with a subject rule ("COMP 311 or COMP 420+") can't run out of options.

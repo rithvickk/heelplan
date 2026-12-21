@@ -50,6 +50,15 @@ def _first_int(text: str) -> int | None:
     return int(match.group()) if match else None
 
 
+def _first_number(text: str) -> float | None:
+    """First number in ``text``, keeping halves: "1.5 Credits." -> 1.5, "3 Credits." -> 3."""
+    match = re.search(r"\d+(?:\.\d+)?", text)
+    if match is None:
+        return None
+    value = float(match.group())
+    return int(value) if value.is_integer() else value
+
+
 # ------------------------------------------------------------------------------ courses
 
 
@@ -82,7 +91,7 @@ def _parse_course_block(block: str) -> dict[str, Any] | None:
     if not (code and title and hours):
         return None
     match = re.fullmatch(rf"({CODE})\.?", clean(code.group(1)))
-    credits = _first_int(clean(hours.group(1)))
+    credits = _first_number(clean(hours.group(1)))
     if match is None or credits is None or credits > 12:
         return None
     subject, number = match.group(1).split(" ")
@@ -190,7 +199,7 @@ class _Row:
     kind: str  # course | or | header | comment | indent | sum
     codes: list[str]
     text: str
-    hours: int | None
+    hours: float | None
 
 
 @dataclass
@@ -255,7 +264,7 @@ def _rows(table: str) -> list[_Row]:
         if "hidden" in classes or "<th" in body:
             continue  # the screen-reader-only "Code Title Hours" header
         hours_cell = re.search(r'<td class="hourscol">(.*?)</td>', body, re.S)
-        hours = _first_int(clean(hours_cell.group(1))) if hours_cell else None
+        hours = _first_number(clean(hours_cell.group(1))) if hours_cell else None
         without_notes = re.sub(
             r"<sup>.*?</sup>|<td class=\"hourscol\">.*?</td>", " ", body, flags=re.S
         )
@@ -373,7 +382,7 @@ _LIST_LEVEL_RULE = re.compile(
 )
 
 
-def _count_from(text: str, hours: int | None) -> int:
+def _count_from(text: str, hours: float | None) -> int:
     first = text.split()[0].lower() if text.split() else ""
     if first in _WORDS:
         return _WORDS[first]
@@ -382,7 +391,7 @@ def _count_from(text: str, hours: int | None) -> int:
     words = re.search(r"\b(one|two|three|four|five|six|seven|eight)\b", text, re.I)
     if words:
         return _WORDS[words.group(1).lower()]
-    return max(1, (hours or 3) // 3)
+    return max(1, int((hours or 3) // 3))
 
 
 def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
@@ -444,3 +453,85 @@ def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
     elif row.kind == "comment":
         b.notes.append(text)
     return i
+
+
+# ------------------------------------------------------------ free-text credit rules
+
+_TO_REACH_TOTAL = re.compile(r"\b(?:accumulate|reach|bring (?:the )?total)\b.*\b\d{3}\b", re.I)
+_OUTSIDE = re.compile(
+    r"\boutside (?:of )?(?:the )?(?:Kenan|major|department)|\bfrom other fields of study", re.I
+)
+_SUBJECT_WORDS = {"business": "BUSI"}  # "19.5 credit hours of business electives"
+_NUM = r"(?:[A-Z]{3,4} )?(\d{3})"
+_LEVEL_RULES: tuple[tuple[re.Pattern[str], int], ...] = (
+    # (pattern, how much to add to the first number to get the minimum level)
+    (re.compile(rf"\bbetween {_NUM} and {_NUM}", re.I), 0),
+    (re.compile(rf"\bfrom {_NUM} to {_NUM}", re.I), 0),
+    (re.compile(rf"{_NUM}\s*(?:[-–]|through|to)\s*{_NUM}", re.I), 0),
+    (re.compile(rf"\b(?:beyond|above|higher than) {_NUM}", re.I), 1),
+    (re.compile(rf"{_NUM},? (?:and|or) (?:higher|above)", re.I), 0),
+    (re.compile(r"\bat the (\d{3}) level or (?:higher|above)", re.I), 0),
+)
+# Wording that points at a list or chart on the page, or mixes in other subjects:
+# the text alone can't say which courses count, so it stays a placeholder.
+_NEEDS_LIST = re.compile(
+    r"\b(?:below|above list|list|chart|and/or|allied|theme|concentration|categor\w*|"
+    r"options|pathway|including two|with at least)\b",
+    re.I,
+)
+_EXCEPT = re.compile(r"\b(?:except|exclud\w*|not including)\b(?P<rest>.*)", re.I | re.S)
+
+
+def _levels(text: str) -> dict[str, int]:
+    for pattern, bump in _LEVEL_RULES:
+        if m := pattern.search(text):
+            levels = {"min_level": int(m.group(1)) + bump}
+            if m.lastindex and m.lastindex >= 2:
+                levels["max_level"] = int(m.group(2))
+            return levels
+    return {}
+
+
+def refine_text_requirement(
+    requirement: dict[str, Any], home_subject: str | None, subjects: set[str]
+) -> dict[str, Any] | None:
+    """Turn a "credits" requirement kept as catalog wording into a rule HeelPlan can check.
+
+    Returns the requirement (changed or not), or ``None`` to drop it:
+
+    - "...enough free electives to accumulate 120 academic hours": dropped, because the
+      planner already fills every plan to 120 credits (and gen eds are their own program).
+    - "15 hours ... outside the Kenan-Flagler Business School": any course outside BUSI.
+    - One subject named ("Three COMM electives", "POLI electives at the 100 level or
+      above", "business electives"): courses in that subject, with any level and
+      "except ..." courses the text gives.
+    """
+    text = requirement.get("match", {}).get("text", "")
+    if requirement.get("kind") != "credits" or not text:
+        return requirement
+    if _TO_REACH_TOTAL.search(text):
+        return None
+    if _OUTSIDE.search(text):
+        outside = "BUSI" if "kenan" in text.lower() else home_subject
+        if outside is None:
+            return requirement
+        return {**requirement, "match": {"not_subjects": [outside]}}
+
+    if re.fullmatch(r"\s*[A-Z]{3,4} \d{3}[A-Z]?\s*", text) or _NEEDS_LIST.search(text):
+        return requirement  # a bare course code, or a list we can't see
+    named = {code for code in re.findall(r"\b[A-Z]{3,4}\b", text) if code in subjects}
+    named |= {
+        code for word, code in _SUBJECT_WORDS.items() if re.search(rf"\b{word}\b", text, re.I)
+    }
+    if len(named) != 1:
+        return requirement
+    subject = named.pop()
+    exception = _EXCEPT.search(text)
+    main, rest = (text[: exception.start()], exception["rest"]) if exception else (text, "")
+    match: dict[str, Any] = {"subject": subject, **_levels(main)}
+    if subject == "BUSI" and "min_level" not in match:
+        match["min_level"] = 300  # business electives are upper-level; BUSI 100/200 are core
+    excluded = [f"{s} {n}" for s, n in re.findall(r"\b([A-Z]{3,4}) (\d{3}[A-Z]?)\b", rest)]
+    if excluded:
+        match["exclude"] = excluded
+    return {**requirement, "match": match}

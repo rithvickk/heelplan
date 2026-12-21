@@ -15,7 +15,9 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "One course from Great Books I (CMPL courses numbered between 120 and 129)"
+    "subject": "CMPL",
+    "min_level": 120,
+    "max_level": 129
    },
    "id": "r1"
   },
@@ -36,7 +38,9 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "One course from Great Books II (CMPL courses numbered between 130 and 142)"
+    "subject": "CMPL",
+    "min_level": 130,
+    "max_level": 142
    },
    "id": "r3"
   },
@@ -58,7 +62,9 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "Three additional courses numbered between CMPL 200 and CMPL 699"
+    "subject": "CMPL",
+    "min_level": 200,
+    "max_level": 699
    },
    "id": "r5"
   }

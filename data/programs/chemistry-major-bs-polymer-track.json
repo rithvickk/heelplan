@@ -98,7 +98,8 @@
    "kind": "credits",
    "credits": 3,
    "match": {
-    "text": "One advanced chemistry elective from CHEM 395 or any chemistry course numbered higher than CHEM 420 (at least three hours)"
+    "subject": "CHEM",
+    "min_level": 421
    },
    "id": "r9"
   },

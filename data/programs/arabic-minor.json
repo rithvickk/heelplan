@@ -15,7 +15,8 @@
    "kind": "credits",
    "credits": 9,
    "match": {
-    "text": "Three language courses beyond ARAB 203"
+    "subject": "ARAB",
+    "min_level": 204
    },
    "id": "r1"
   },

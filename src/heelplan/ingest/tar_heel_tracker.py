@@ -163,7 +163,7 @@ GEN_ED_HEADINGS: tuple[tuple[str, str], ...] = (
 class ImportedCourse:
     course_id: str
     grade: str  # a HeelPlan grade code: "A-", "TR", "IP", ...
-    credits: int
+    credits: float
     title: str
 
 
@@ -172,7 +172,7 @@ class TrackerImport:
     program_ids: tuple[str, ...]
     completed: tuple[ImportedCourse, ...]
     satisfied_requirements: tuple[str, ...]
-    credits_earned: int | None
+    credits_earned: float | None
     next_term: Term | None
     class_year: int | None
     in_progress: tuple[str, ...] = ()
@@ -300,7 +300,7 @@ def _academic_year(term: Term) -> int:
 
 
 def _class_year(
-    courses: Iterable[TrackerCourse], next_term: Term | None, credits: int | None
+    courses: Iterable[TrackerCourse], next_term: Term | None, credits: float | None
 ) -> int | None:
     """Year in school during ``next_term``, counted from the first term with UNC grades.
 
@@ -314,5 +314,5 @@ def _class_year(
         year = _academic_year(next_term) - _academic_year(min(enrolled)) + 1
         return max(1, min(5, year))
     if credits is not None:  # fall back on class standing by credit hours
-        return 1 + min(3, credits // 30)
+        return 1 + min(3, int(credits // 30))
     return None

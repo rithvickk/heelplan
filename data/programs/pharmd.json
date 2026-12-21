@@ -62,7 +62,7 @@
   {
    "name": "Requirements: Spring total credit hours",
    "kind": "credits",
-   "credits": 14,
+   "credits": 14.5,
    "match": {
     "text": "Spring total credit hours"
    },
@@ -90,7 +90,7 @@
   {
    "name": "Requirements: PY1 total credit hours",
    "kind": "credits",
-   "credits": 37,
+   "credits": 37.5,
    "match": {
     "text": "PY1 total credit hours"
    },

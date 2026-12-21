@@ -38,7 +38,7 @@ def generate_plan(body: StudentProfileIn, container: Container) -> PlanOut:
         raise HTTPException(status_code=404, detail=exc.args[0]) from exc
     except ValueError as exc:  # bad grade / term / course ID typed by the user
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    return PlanOut.from_domain(plan)
+    return PlanOut.from_domain(plan, container.catalog)
 
 
 @router.post("/validate", response_model=list[PlanIssueOut])

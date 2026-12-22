@@ -294,3 +294,32 @@ def test_text_requirements_left_alone_when_unclear(text: str) -> None:
 def test_fill_to_120_requirements_are_dropped() -> None:
     text = "Remaining General Education requirements and enough free electives to accumulate 120"
     assert refine_text_requirement(_text_rule(text, 61), "MATH", SUBJECTS) is None
+
+
+def test_at_least_two_of_a_list_means_any_pair() -> None:
+    tree, _ = parse_requisites(
+        "Requisites: Prerequisites, COMP 301 and 311; as well as at least two chosen from "
+        "COMP 421, 423, 426."
+    )
+    assert tree == {
+        "all": [
+            {"all": ["COMP 301", "COMP 311"]},
+            {
+                "any": [
+                    {"all": ["COMP 421", "COMP 423"]},
+                    {"all": ["COMP 421", "COMP 426"]},
+                    {"all": ["COMP 423", "COMP 426"]},
+                ]
+            },
+        ]
+    }
+
+
+def test_bare_numbers_after_comma_or_inherit_the_subject() -> None:
+    tree, _ = parse_requisites("Requisites: Prerequisites, MATH 231, 232, or 241.")
+    assert tree == {"any": ["MATH 231", "MATH 232", "MATH 241"]}
+    tree, _ = parse_requisites(
+        "Requisites: Prerequisites, ARTS 208 and any two of ARTS 238, 338, or 348."
+    )
+    assert tree["all"][0] == "ARTS 208"
+    assert len(tree["all"][1]["any"]) == 3  # three possible pairs

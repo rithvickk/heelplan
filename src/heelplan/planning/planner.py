@@ -250,6 +250,14 @@ class DegreePlanner:
 
         # 3. Close over prerequisites
         self._add_prerequisites(selection, grades, passed, warnings)
+        # Courses the student moved to a semester of their choosing (on the plan page)
+        for placement in profile.placements:
+            if placement.course_id in selection.reasons:
+                selection.pinned[placement.course_id] = placement.term
+            else:
+                warnings.append(
+                    f"{placement.course_id} is no longer in your plan, so it wasn't moved."
+                )
 
         # 4 + 5. Schedule and fill, trying to front-load gen eds (see module docstring)
         if profile.target_graduation is not None:
@@ -271,7 +279,7 @@ class DegreePlanner:
                 wanted = selection.pinned.get(item.course_id or "")
                 if wanted is not None and wanted != semester.term:
                     warnings.append(
-                        f"You picked {item.course_id} for {wanted}, but it fits only in "
+                        f"You asked for {item.course_id} in {wanted}, but it fits only in "
                         f"{semester.term} (it isn't offered then, its prerequisites come "
                         "first, or that semester is full)."
                     )

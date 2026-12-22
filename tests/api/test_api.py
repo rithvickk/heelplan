@@ -253,3 +253,16 @@ def test_plan_rejects_an_unknown_concentration(client: TestClient) -> None:
     )
     assert response.status_code == 422
     assert "mars" in response.json()["detail"]
+
+
+def test_plan_moves_a_course_to_the_semester_asked_for(client: TestClient) -> None:
+    body = {"programs": ["COMPUTER-SCIENCE-MAJOR-BS"], "class_year": 1, "next_term": "Fall 2027"}
+    plan = client.post("/plans/generate", json=body).json()
+    terms = [s["term"] for s in plan["semesters"]]
+    first = next(i["course_id"] for i in plan["semesters"][0]["items"] if i["course_id"])
+    target = terms[-2]
+    body["placements"] = {first: target}
+    moved = client.post("/plans/generate", json=body).json()
+    placed = {i["course_id"]: s["term"] for s in moved["semesters"] for i in s["items"]}
+    assert placed[first] == target
+    assert not any(first in w for w in moved["warnings"])

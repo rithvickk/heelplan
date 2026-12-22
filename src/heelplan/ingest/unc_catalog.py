@@ -22,6 +22,7 @@ Everything imported is marked ``draft`` with a note saying so.
 from __future__ import annotations
 
 import html
+import itertools
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -124,7 +125,10 @@ def parse_requisites(text: str) -> tuple[dict[str, Any] | str | None, list[str]]
     can't be checked from a transcript.
     """
     text = clean(text).removeprefix("Requisites:").strip()
-    text = re.sub(rf"({CODE})((?:\s*(?:,|or|and)\s*\d{{1,3}}[A-Z]?\b)+)", _expand_bare, text)
+    # ", or 348" and ", and 348" (two separators) as well as ", 348" and "or 348"
+    text = re.sub(
+        rf"({CODE})((?:\s*(?:,\s*(?:or|and)\b|,|or|and)\s*\d{{1,3}}[A-Z]?\b)+)", _expand_bare, text
+    )
     pre = re.search(
         r"\bPrerequisites?,(.*?)(?=\b(?:Corequisites?|Pre- or corequisites?)\b|$)", text
     )
@@ -150,7 +154,18 @@ def parse_requisites(text: str) -> tuple[dict[str, Any] | str | None, list[str]]
         ):
             continue
         is_alternative = re.match(r"\s*or\b", clause) is not None
-        node = _clause_tree(re.sub(r"^\s*or\b", " ", clause), codes)
+        clause = re.sub(r"^\s*or\b", " ", clause)
+        if (several := _AT_LEAST.search(clause)) is not None:
+            # "COMP 301 and 311; as well as at least two chosen from COMP 421, 423, ..."
+            head, tail = clause[: several.start()], clause[several.end() :]
+            listed = list(dict.fromkeys(_CODE_RE.findall(tail)))
+            count = _NUMBERS[several.group(1).lower()]
+            node = _n_of(listed, count)
+            head_codes = list(dict.fromkeys(_CODE_RE.findall(head)))
+            if head_codes:
+                node = {"all": [_clause_tree(head, head_codes), node]}
+        else:
+            node = _clause_tree(clause, codes)
         if is_alternative and clauses:
             previous = clauses.pop()  # "A and B; or C": an alternative to the clause before
             node = {"any": [previous, node]}
@@ -167,6 +182,23 @@ def parse_requisites(text: str) -> tuple[dict[str, Any] | str | None, list[str]]
     if not tree:
         return None, coreqs
     return (tree[0] if len(tree) == 1 else {"all": tree}), coreqs
+
+
+_AT_LEAST = re.compile(r"\b(?:at least|any)\s+(two|three|2|3)\b", re.I)
+_NUMBERS = {"two": 2, "2": 2, "three": 3, "3": 3}
+_MAX_COMBINATIONS = 200
+
+
+def _n_of(codes: list[str], count: int) -> dict[str, Any] | str:
+    """ "At least two of A, B, C" as "any one of the pairs": exact, and the planner's
+    cheapest-branch choice then picks the easiest pair. A list too long for that
+    becomes "any one of" (it asks for less than the catalog does)."""
+    if len(codes) <= count:
+        return codes[0] if len(codes) == 1 else {"all": codes}
+    groups = list(itertools.combinations(codes, count))
+    if len(groups) > _MAX_COMBINATIONS:
+        return {"any": codes}
+    return {"any": [{"all": list(g)} for g in groups]}
 
 
 def _clause_tree(clause: str, codes: list[str]) -> dict[str, Any] | str:

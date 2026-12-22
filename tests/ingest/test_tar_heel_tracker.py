@@ -7,6 +7,9 @@ column, then its right column. Wrapped course titles continue on the next line.
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 import pytest
 
 from heelplan.api.container import AppContainer, build_container
@@ -140,3 +143,21 @@ def test_not_a_tracker_says_so(container: AppContainer) -> None:
 )
 def test_match_program(container: AppContainer, tracker_name: str, expected: str | None) -> None:
     assert match_program(tracker_name, container.programs.values()) == expected
+
+
+def test_the_web_pages_sample_student_imports_cleanly(container: AppContainer) -> None:
+    """The start page's "Try it with a sample student" must keep working as data changes."""
+    html = (Path(__file__).parents[2] / "src/heelplan/web/index.html").read_text(encoding="utf-8")
+    match = re.search(r'<script type="text/plain" id="sample-tracker">(.*?)</script>', html, re.S)
+    assert match
+    result = to_import(
+        parse_tracker(match.group(1).strip()),
+        container.catalog,
+        container.programs,
+        "UNC-GENED-IDEAS-2025",
+    )
+    assert result.program_ids == ("DATA-SCIENCE-MAJOR-BA",)
+    assert result.next_term == Term(Season.SPRING, 2027)  # the term with real sections
+    assert result.class_year == 2
+    assert not result.notes and not result.other_credit
+    assert container.programs["DATA-SCIENCE-MAJOR-BA"].concentration_groups  # shows Focus

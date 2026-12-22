@@ -167,7 +167,8 @@
   details.ideas a { font-size: 12px; margin-right: 10px; }
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  /* start: import or manual */
+  /* start: import */
+  button.link { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
   .choice { background: white; border-radius: var(--radius); padding: 26px; border: 2px solid transparent; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); display: flex; flex-direction: column; gap: 10px; }
   .choice.picked { border-color: var(--blue); }
@@ -231,35 +232,30 @@
     <div class="hero">
       <p class="eyebrow">UNC-Chapel Hill course planner</p>
       <h1>Your path to graduation,<br><em>one step at a time.</em></h1>
-      <p class="lede">Answer a few quick questions: no typing, just choices. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
+      <p class="lede">Bring your Tar Heel Tracker: no typing, no checklists. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
       <button class="primary big" id="start-btn" type="button">Let's start →</button>
       <div class="how">
-        <div><strong>1 · Import or pick</strong>Drop in your Tar Heel Tracker PDF, or choose everything from menus.</div>
-        <div><strong>2 · Your programs</strong>Every UNC major and minor from the catalog.</div>
-        <div><strong>3 · Your progress</strong>Courses taken, gen eds done, and what's left.</div>
+        <div><strong>1 · Import</strong>Drop in your Tar Heel Tracker PDF: programs, courses, grades and gen eds in one go.</div>
+        <div><strong>2 · Your focus</strong>Choose your concentration, if your major has them.</div>
+        <div><strong>3 · Your progress</strong>What's done and what's left, matched to the UNC catalog.</div>
         <div><strong>4 · Your plan</strong>Semester by semester, plus next term's schedule.</div>
       </div>
       <p class="muted" style="margin-top:28px">Courses and requirements are imported from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a> and unverified. This is not an official degree audit.</p>
     </div>
   </section>
 
-  <!-- 1. Start: import a Tar Heel Tracker or enter by hand -->
+  <!-- 1. Start: import a Tar Heel Tracker -->
   <section class="step" id="step-start" data-name="start" data-label="Start">
     <p class="eyebrow">Step 1 · Get started</p>
-    <h2 class="title">How would you like to start?</h2>
-    <p class="lede">Your Tar Heel Tracker already knows your programs, courses, grades and gen eds. Import it to skip most questions, or fill everything in yourself. You can change anything afterwards.</p>
+    <h2 class="title">Import your Tar Heel Tracker</h2>
+    <p class="lede">Your Tracker already knows your programs, courses, grades and gen eds, so HeelPlan starts from it instead of asking.</p>
     <div class="choices">
       <div class="choice" id="choice-import">
         <span class="icon">📄</span>
-        <h3>Import my Tar Heel Tracker</h3>
+        <h3>Choose your Tracker PDF</h3>
         <p>In ConnectCarolina, open Tar Heel Tracker and save the PDF summary, then choose it here. The PDF is read inside your browser, and HeelPlan never stores it.</p>
         <span class="file-btn"><button class="primary" type="button" tabindex="-1">Choose PDF…</button><input type="file" id="tracker-file" accept="application/pdf,.pdf" aria-label="Tar Heel Tracker PDF"></span>
-      </div>
-      <div class="choice" id="choice-manual">
-        <span class="icon">☑️</span>
-        <h3>Enter it myself</h3>
-        <p>Pick your year, programs, completed courses and gen eds from menus and checklists. No typing needed.</p>
-        <button class="secondary" type="button" id="manual-btn" style="align-self:flex-start">Enter it myself →</button>
+        <p class="muted" style="font-size:14px;flex:0">No Tracker handy? <button class="link" type="button" id="sample-btn">Try it with a sample student</button> (made up: a Data Science sophomore).</p>
       </div>
     </div>
     <div id="import-result" style="margin-top:22px"></div>
@@ -425,7 +421,6 @@ const postJson = (path, body) => api(path, {
 
 const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"], ["C+", "C+"],
   ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"], ["IP", "In progress"]];
-const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
 // completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
 // satisfied: requirements the student marked done ("<program id>:<requirement id>");
 // imported: what came out of a Tar Heel Tracker PDF, if one was imported.
@@ -511,12 +506,12 @@ const STEPS = [...document.querySelectorAll(".step")].map(s => s.dataset.name);
 let current = -1;
 let reached = 0;  // furthest step (index into STEPS) unlocked so far
 
-// After a Tar Heel Tracker import these steps are already answered, so the walkthrough
-// jumps from Start to "Still need". They stay one click away for review.
+// Everything starts from a Tar Heel Tracker import, so these steps are never part of the
+// walkthrough: they are filled in from the Tracker and stay one click away for review.
+// Programs is asked only if the Tracker named none HeelPlan could match.
 function skippedByImport() {
-  if (!state.imported) return new Set();
   const skip = new Set(["about", "taken", "geneds"]);
-  if (state.chosen.length) skip.add("programs");  // no programs matched: still ask
+  if (!state.imported || state.chosen.length) skip.add("programs");
   return skip;
 }
 // The steps this student walks through, in order (welcome excluded). "Focus" is asked
@@ -544,6 +539,7 @@ function renderStepper() {
 }
 
 function validate(index) {
+  if (STEPS[index] === "start" && !state.imported) return "Import your Tar Heel Tracker PDF (or try the sample student) to continue.";
   if (STEPS[index] === "programs" && !state.chosen.length) return "Add at least one major or minor.";
   if (STEPS[index] === "focus") {
     for (const p of focusPrograms()) {
@@ -625,10 +621,6 @@ async function loadPrograms() {
     ...state.programs.filter(p => p.kind === kind).map(p => option(p.id, p.name)));
   fill($("major-pick"), "major", "Choose a major…");
   fill($("minor-pick"), "minor", "Choose a minor…");
-  if (state.programs.some(p => p.id === DEFAULT_PROGRAM)) {
-    state.chosen = [DEFAULT_PROGRAM];
-    state.open.add(DEFAULT_PROGRAM);
-  }
   renderPrograms();
 }
 function addProgram(select) {
@@ -1017,9 +1009,9 @@ async function trackerText(file) {
 async function importTracker(file) {
   const out = $("import-result");
   $("choice-import").classList.add("picked");
-  out.replaceChildren(el("p", { className: "muted", textContent: `Reading ${file.name}…` }));
+  out.replaceChildren(el("p", { className: "muted", textContent: file ? `Reading ${file.name}…` : "Loading the sample student…" }));
   try {
-    const text = await trackerText(file);
+    const text = file ? await trackerText(file) : $("sample-tracker").textContent.trim();
     const data = await postJson("/tracker/import", { text });
     if (!data.completed_courses.length && !data.programs.length) throw new Error(data.notes[0] || "Nothing found in that PDF.");
     applyImport(data);
@@ -1027,7 +1019,7 @@ async function importTracker(file) {
   } catch (err) {
     $("choice-import").classList.remove("picked");
     out.replaceChildren(el("p", { className: "error", textContent: `Couldn't read that PDF: ${err.message}` }),
-      el("p", { className: "muted", textContent: "You can still enter everything yourself." }));
+      el("p", { className: "muted", textContent: "Make sure it's the PDF summary saved from Tar Heel Tracker in ConnectCarolina, then try again." }));
   }
 }
 
@@ -1229,13 +1221,7 @@ async function showInsight() {
 fillStaticPickers();
 renderCompleted();
 $("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "start"; });
-$("manual-btn").addEventListener("click", () => {
-  // Switching to manual keeps anything already imported, but walks every step.
-  state.imported = null;
-  $("import-result").replaceChildren();
-  $("choice-import").classList.remove("picked");
-  go("about");
-});
+$("sample-btn").addEventListener("click", () => importTracker(null));
 $("tracker-file").addEventListener("change", e => { if (e.target.files[0]) importTracker(e.target.files[0]); e.target.value = ""; });
 $("next-btn").addEventListener("click", next);
 $("back-btn").addEventListener("click", back);
@@ -1256,6 +1242,49 @@ loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "err
 // Answers live in memory only, so a reload always starts at the welcome slide.
 if (location.hash && location.hash !== "#welcome") history.replaceState(null, "", location.pathname + location.search);
 show(0);
+</script>
+<!-- A made-up student (not a real person), laid out the way pdf.js reads a Tracker PDF. -->
+<script type="text/plain" id="sample-tracker">
+Tar Heel Tracker
+Sample Student 000000000
+01-DEC-26 10:00 AM Degree Requirement Stats
+Requirement Required Completed Remaining In Progress
+Program Requirement 2.000 3.400
+Term Minimum Degree Hours 120 31 89 15
+Undergraduate Career 2025 Fall
+Minimum 45 Hours at UNC 45 31 14 15
+AS Bachelor Program 2025 Fall
+Data Science (BA) Major 2025 Fall
+Catalog Year 2025-2026 (Expand for Important Advisement Report
+Satisfied: Global Limits
+∆ Not Satisfied : In-Progress Courses
+DATA 120 FOUNDATIONS OF DATA SCI 3.00 2026 Fall
+STOR 155 INTRO DATA MODELS 3.00 2026 Fall
+COMP 210 DATA STRUCTURES 3.00 2026 Fall
+ECON 101 INTRO TO ECONOMICS 4.00 2026 Fall
+COMM 120 INTRO INTERPERSONAL 2.00 2026 Fall
+Satisfied: First-Year Foundations
+∆ Satisfied: ENGL 105 or ENGL 105i
+· Courses: 1 required, 1 taken, 0 needed
+ENGL 105 ENG COMP & RHETORIC 3.00 2025 Fall A-
+∆ Satisfied: First Year Seminar or Launch
+ENEC 89 FYS: SPECIAL TOPICS 3.00 2025 Fall A
+∆ Satisfied: College Thriving
+IDST 101 COLLEGE THRIVING 1.00 2025 Fall A
+∆ Satisfied: Quantitative Reasoning
+MATH 231 CALC FUNC ONE VAR I 4.00 2025 Fall B+
+∆ Satisfied: Aesthetic and Interpretive Analysis
+ARTH 151 HIST WEST ART I 3.00 2026 Spr A-
+∆ Not Satisfied : Research and Discovery
+· Courses: 1 required, 0 taken, 1 needed
+Page 1 of 2
+Tar Heel Tracker
+∆ Satisfied: Ways of Knowing
+COMP 110 INTRO PROGRAMMING 3.00 2025 Fall A
+∆ Satisfied: Power, Difference, and Inequality
+SOCI 101 SOCIOLOGICAL PERSPECTIVES 3.00 2026 Spr B
+MATH 232 CALC FUNC ONE VAR II 4.00 2026 Spr B
+DATA 110 INTRO TO DATA SCIENCE 3.00 2026 Spr A-
 </script>
 </body>
 </html>

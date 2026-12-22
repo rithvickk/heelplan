@@ -24,8 +24,8 @@ everything happens locally and nothing you enter leaves your device
 
 The planner is a short walkthrough, one screen at a time: **import your Tar Heel Tracker →
 choose your concentration (only if your major has them) → what you still need → choose your
-electives → your plan, where any course can be moved to another semester → next semester's
-schedule**. Your year, programs, courses and gen eds come from the Tracker;
+electives → your plan, one tab per school year, where any course can be swapped or moved →
+next semester's schedule**. Your year, programs, courses and gen eds come from the Tracker;
 they are one click away if something needs correcting
 ([why Tracker-only](docs/adr/0012-tracker-only-start.md)).
 
@@ -37,9 +37,6 @@ they are one click away if something needs correcting
 <tr>
 <td width="50%"><img src="docs/images/needs.png" alt="Step 3: every requirement still to complete, with the courses left and a Mark done button"></td>
 <td width="50%"><img src="docs/images/electives.png" alt="Step 4: for each elective requirement, choose the courses you want"></td>
-</tr>
-<tr>
-<td colspan="2"><img src="docs/images/pick.png" alt="Your plan: every course has a semester menu to move it; open slots have a course menu"></td>
 </tr>
 </table>
 
@@ -66,7 +63,7 @@ they are one click away if something needs correcting
 | 🎯 | **Concentrations and your own picks**: choose your concentration, track or pathway (34 majors, 175 options), then choose your electives and move any course to the semester you want; a pathway that can cover your electives narrows them to its own courses | Hand-reviewed spec of every catalog table; the planner schedules your picks first ([ADR 0011](docs/adr/0011-concentrations-and-course-picks.md)) |
 | ☑️ | **No typing**: everything starts from the Tracker; the rest is tap-to-choose pills and drop-downs | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
-![Generated plan with a what-if delay analysis](docs/images/plan.png)
+![Your plan: a tab per school year, each course with a Swap or Move menu, colour-coded by what it counts for](docs/images/plan.png)
 
 <table>
 <tr>

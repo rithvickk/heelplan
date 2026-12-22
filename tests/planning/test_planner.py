@@ -10,6 +10,7 @@ from heelplan.planning.models import (
     CompletedCourse,
     ConcentrationChoice,
     CoursePick,
+    CoursePlacement,
     ItemKind,
     Plan,
     PlannedItem,
@@ -645,7 +646,7 @@ def test_pick_too_early_for_its_prerequisites_moves_later_with_a_warning(
         )
     )
     assert _term_of(plan)["COMP 421"] > FALL_2027  # needs COMP 301 first
-    assert any("You picked COMP 421 for Fall 2027" in w for w in plan.warnings)
+    assert any("You asked for COMP 421 in Fall 2027" in w for w in plan.warnings)
 
 
 def test_a_pathway_that_can_fill_a_requirement_is_the_only_choice(
@@ -711,3 +712,22 @@ def test_a_listed_prerequisite_counts_toward_the_requirement() -> None:
     # Already taken: nothing moves.
     order = _prerequisites_first([advanced, other], [advanced, other], {"MATH 521"})
     assert [c.course_id for c in order] == ["MATH 522", "MATH 578"]
+
+
+def test_moving_a_required_course_keeps_what_it_counts_for(planner: DegreePlanner) -> None:
+    base = planner.generate(StudentProfile(("MINI",), 1, FALL_2027))
+    before = _term_of(base)["COMP 211"]
+    later = Term(Season.SPRING, 2030)
+    assert later > before
+    moved = planner.generate(
+        StudentProfile(("MINI",), 1, FALL_2027, placements=(CoursePlacement("COMP 211", later),))
+    )
+    assert _term_of(moved)["COMP 211"] == later
+    item = next(i for s in moved.semesters for i in s.items if i.course_id == "COMP 211")
+    original = next(i for s in base.semesters for i in s.items if i.course_id == "COMP 211")
+    assert (item.requirement, item.reasons) == (original.requirement, original.reasons)
+
+    gone = planner.generate(
+        StudentProfile(("MINI",), 1, FALL_2027, placements=(CoursePlacement("ART 101", later),))
+    )
+    assert any("ART 101 is no longer in your plan" in w for w in gone.warnings)

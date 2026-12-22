@@ -42,6 +42,18 @@ class ConcentrationChoice:
 
 
 @dataclass(frozen=True)
+class CoursePlacement:
+    """The semester the student wants a course in, for a course already in their plan
+    (required or chosen). Unlike a pick, it doesn't change what the course counts for."""
+
+    course_id: str
+    term: Term
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "course_id", normalize_course_id(self.course_id))
+
+
+@dataclass(frozen=True)
 class CoursePick:
     """A course the student chose for a slot in their plan.
 
@@ -81,6 +93,7 @@ class StudentProfile:
     target_graduation: Term | None = None
     concentrations: tuple[ConcentrationChoice, ...] = ()
     picks: tuple[CoursePick, ...] = ()
+    placements: tuple[CoursePlacement, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.program_ids:

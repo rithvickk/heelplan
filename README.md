@@ -24,7 +24,8 @@ everything happens locally and nothing you enter leaves your device
 
 The planner is a short walkthrough, one screen at a time: **import your Tar Heel Tracker →
 choose your concentration (only if your major has them) → what you still need → choose your
-electives and when to take them → your plan → next semester's schedule**. Your year, programs, courses and gen eds come from the Tracker;
+electives → your plan, where any course can be moved to another semester → next semester's
+schedule**. Your year, programs, courses and gen eds come from the Tracker;
 they are one click away if something needs correcting
 ([why Tracker-only](docs/adr/0012-tracker-only-start.md)).
 
@@ -35,10 +36,10 @@ they are one click away if something needs correcting
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/needs.png" alt="Step 3: every requirement still to complete, with the courses left and a Mark done button"></td>
-<td width="50%"><img src="docs/images/electives.png" alt="Step 4: for each elective requirement, choose the course and the semester"></td>
+<td width="50%"><img src="docs/images/electives.png" alt="Step 4: for each elective requirement, choose the courses you want"></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/pick.png" alt="Your plan: a drop-down on every open slot to swap the course"></td>
+<td colspan="2"><img src="docs/images/pick.png" alt="Your plan: every course has a semester menu to move it; open slots have a course menu"></td>
 </tr>
 </table>
 
@@ -62,7 +63,7 @@ they are one click away if something needs correcting
 | 🗓️ | **Your graduation goal**: pick when you want to finish; if the plan can't make it, HeelPlan finds the lightest credit load that does | The planner re-plans at heavier loads up to 18 credits and offers the fix as one button ([ADR 0008](docs/adr/0008-graduation-goal.md)) |
 | 💡 | **Course ideas for every open slot**: gen eds, electives and fillers come with real courses you could take, best double-dippers first, each with a Rate My Professors search and catalog link | Planner step 6 ranks takeable courses per slot ([ADR 0009](docs/adr/0009-course-ideas-and-rmp-links.md)) |
 | 🗓️ | **Real Spring 2027 sections**: every course's sections, times and open seats from UNC's public Class Search, in the schedule builder and in course ideas | A polite importer that never reads what UNC chose not to publish ([ADR 0010](docs/adr/0010-public-class-search.md)) |
-| 🎯 | **Concentrations and your own picks**: choose your concentration, track or pathway (34 majors, 175 options), then choose each elective and the semester you'll take it; a pathway that can cover your electives narrows them to its own courses | Hand-reviewed spec of every catalog table; the planner schedules your picks first ([ADR 0011](docs/adr/0011-concentrations-and-course-picks.md)) |
+| 🎯 | **Concentrations and your own picks**: choose your concentration, track or pathway (34 majors, 175 options), then choose your electives and move any course to the semester you want; a pathway that can cover your electives narrows them to its own courses | Hand-reviewed spec of every catalog table; the planner schedules your picks first ([ADR 0011](docs/adr/0011-concentrations-and-course-picks.md)) |
 | ☑️ | **No typing**: everything starts from the Tracker; the rest is tap-to-choose pills and drop-downs | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)

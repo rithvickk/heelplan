@@ -168,12 +168,13 @@
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
   /* electives: one row per slot, course + semester */
-  .slot-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--soft); }
-  .slot-row > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .slot-row:first-of-type { border-top: 0; }
-  .slot-row select { width: 100%; max-width: none; min-width: 0; }
-  .slot-row .mine { margin-left: 6px; }
-  @media (max-width: 640px) { .slot-row { grid-template-columns: 1fr; } }
+  .slot-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+  .slot-row select { flex: 1; max-width: none; min-width: 0; }
+  .slot-row .mine { white-space: nowrap; }
+  /* plan: move a course to another semester */
+  .sem li .when { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .sem li .when select { width: auto; padding: 3px 8px; font-size: 12px; border-radius: 10px; }
+  .sem li .moved { color: var(--navy); font-weight: 600; }
 
   /* start: import */
   button.link { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
@@ -349,7 +350,7 @@
   <section class="step" id="step-electives" data-name="electives" data-label="Electives">
     <p class="eyebrow">Step 7 · Your electives</p>
     <h2 class="title">Choose your electives.</h2>
-    <p class="lede">Every slot where your major or minor lets you choose. Pick the course and the semester; HeelPlan fills in anything you leave alone.</p>
+    <p class="lede">Every place your major or minor lets you choose. Pick the courses you want; HeelPlan fills in anything you leave alone. You'll arrange the semesters on the next page.</p>
     <div id="elective-notes"></div>
     <div id="electives"></div>
   </section>
@@ -445,7 +446,7 @@ const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"]
 // picks: courses the student chose for slots on the plan ({course_id, requirement, term}).
 const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null,
   target: null,  // target: chosen graduation term, or null for "on schedule"
-  concentrations: {}, picks: [] };
+  concentrations: {}, picks: [], placements: {} };
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
@@ -645,7 +646,7 @@ function addProgram(select) {
   if (select.value && !state.chosen.includes(select.value)) {
     state.chosen.push(select.value);
     state.open.add(select.value);
-    state.picks = [];
+    state.picks = []; state.placements = {};
   }
   select.value = "";
   renderPrograms();
@@ -656,7 +657,7 @@ function renderPrograms() {
   $("chosen-programs").replaceChildren(...(state.chosen.length ? state.chosen.map(id => el("span", { className: "chip program" },
     byId.get(id)?.name ?? id,
     el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => {
-      state.chosen = state.chosen.filter(x => x !== id); state.picks = []; renderPrograms(); refreshChrome();
+      state.chosen = state.chosen.filter(x => x !== id); state.picks = []; state.placements = {}; renderPrograms(); refreshChrome();
     } }))) : [el("span", { className: "muted", textContent: "Nothing yet: choose a major above." })]));
   $("taken-programs").replaceChildren(...state.chosen.map(id => {
     const p = byId.get(id);
@@ -693,12 +694,12 @@ function choosePrograms(oldId, newId) {
   state.chosen = state.chosen.map(id => id === oldId ? newId : id);
   delete state.concentrations[oldId];
   state.open.delete(oldId); state.open.add(newId);
-  state.picks = [];
+  state.picks = []; state.placements = {};
   renderPrograms(); renderFocus();
 }
 function answer(programId, groupId, optionId) {
   state.concentrations[programId] = { ...(state.concentrations[programId] ?? {}), [groupId]: optionId };
-  state.picks = [];  // slots change with the concentration
+  state.picks = []; state.placements = {};  // slots change with the concentration
   $("nav-msg").textContent = "";
   renderPrograms(); renderFocus();
 }
@@ -814,6 +815,7 @@ function planRequest() {
     target_graduation: state.target,
     concentrations: concentrationAnswers(),
     picks: state.picks,
+    placements: state.placements,
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -928,11 +930,12 @@ function renderPlan(plan) {
         onclick: () => { choosePill("max", "max", String(plan.suggested_max_credits)); ensurePlan(); } })]
     : [];
   $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })), ...fix);
+  const terms = plan.semesters.map(s => s.term);
   $("semesters").replaceChildren(...plan.semesters.map(s => {
     const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
       `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}`,
       ...(isPick(i) ? [" ", el("span", { className: "mine", textContent: "✓ your pick" })] : []),
-      el("small", { textContent: i.reasons.join("; ") }), ...picker(i, s.term), ...ideas(i)));
+      el("small", { textContent: i.reasons.join("; ") }), ...mover(i, s.term, terms), ...picker(i, s.term), ...ideas(i)));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
       el("ul", {}, ...items));
@@ -945,46 +948,55 @@ function renderPlan(plan) {
 function renderElectives(plan) {
   const names = new Map(plan.progress.flatMap(p => p.requirements.map(r => [`${p.program_id}:${r.id}`, [p.name, r.name]])));
   const genEd = state.genEd?.id;
-  // Requirements with a choice (a course has alternatives, or the student picked one);
-  // every course planned for them gets a row, so each can be moved to another semester.
-  const items = plan.semesters.flatMap(sem => sem.items.map(item => ({ item, term: sem.term })));
-  const choosable = new Set(items.filter(({ item }) => item.requirement && item.requirement !== "free-elective"
-    && !item.requirement.startsWith(`${genEd}:`) && (item.alternatives?.length || isPick(item) || (item.flexible && item.course_id)))
-    .map(({ item }) => item.requirement));
+  // Every major/minor slot where the student has a choice: a course menu each. The
+  // semester is arranged on the plan page, next to everything else.
   const groups = new Map();
-  for (const slot of items) {
-    if (!choosable.has(slot.item.requirement)) continue;
-    if (!groups.has(slot.item.requirement)) groups.set(slot.item.requirement, []);
-    groups.get(slot.item.requirement).push(slot);
+  for (const sem of plan.semesters) for (const item of sem.items) {
+    const req = item.requirement;
+    if (!req || req === "free-elective" || req.startsWith(`${genEd}:`)) continue;
+    if (!item.alternatives?.length && !isPick(item)) continue;
+    if (!groups.has(req)) groups.set(req, []);
+    groups.get(req).push(item);
   }
-  const terms = plan.semesters.map(s => s.term);
-  $("elective-notes").replaceChildren(...plan.warnings.filter(w => w.startsWith("You picked") || w.includes("doesn't count toward"))
+  $("elective-notes").replaceChildren(...plan.warnings.filter(w => w.includes("doesn't count toward"))
     .map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
   if (!groups.size) {
     $("electives").replaceChildren(el("div", { className: "card" }, el("p", { className: "muted",
       textContent: "Nothing to choose: every course left in your programs is required, so the plan already has them all." })));
     return;
   }
-  $("electives").replaceChildren(...[...groups].map(([req, slots]) => el("div", { className: "card" },
+  $("electives").replaceChildren(...[...groups].map(([req, items]) => el("div", { className: "card" },
     el("h3", { textContent: names.get(req)?.[1] ?? req }),
-    el("p", { className: "muted", style: "margin-top:-4px", textContent: `${names.get(req)?.[0] ?? ""} · ` + (slots.some(x => x.item.alternatives?.length || isPick(x.item))
-      ? `${slots.length} to choose` : "set by your concentration; choose when to take each") }),
-    ...slots.map(({ item, term }) => slotRow(item, term, terms)))));
+    el("p", { className: "muted", style: "margin-top:-4px", textContent: `${names.get(req)?.[0] ?? ""} · ${items.length} to choose` }),
+    ...items.map(electiveRow))));
 }
-function slotRow(item, term, terms) {
-  const course = el("select", { ariaLabel: `Course for ${item.label}`, disabled: !item.alternatives?.length && !isPick(item),
-    title: item.alternatives?.length ? "" : "The only course that fits here; you can still choose the semester" },
-    item.course_id ? option(item.course_id, `${shorten(item.label, 70)} · ${item.credits} cr`) : option("", "Choose a course…"),
+function electiveRow(item) {
+  const course = el("select", { ariaLabel: `Course for ${item.label}` },
+    item.course_id ? option(item.course_id, `${shorten(item.label, 80)} · ${item.credits} cr`) : option("", "Choose a course…"),
     ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
-    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 56)} · ${a.credits} cr`)));
-  const when = el("select", { ariaLabel: `Semester for ${item.label}`, disabled: !item.course_id },
-    ...terms.map(t => option(t, t)));
-  when.value = term;
-  course.addEventListener("change", () => course.value && chooseForSlot(item, when.value, course.value === "@auto" ? null : course.value));
-  when.addEventListener("change", () => chooseForSlot(item, when.value, item.course_id));
+    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 64)} · ${a.credits} cr`)));
+  // No semester here: HeelPlan places the course, and the plan page can move it.
+  course.addEventListener("change", () => course.value && chooseForSlot(item, null, course.value === "@auto" ? null : course.value, false));
   return el("div", { className: "slot-row" },
-    el("div", {}, course, ...(isPick(item) ? [el("span", { className: "mine", textContent: "✓ your pick" })] : [])),
-    when);
+    course, ...(isPick(item) ? [el("span", { className: "mine", textContent: "✓ your pick" })] : []));
+}
+
+// "Semester: [Fall 2027 v]" under every course: move it, and the plan rebuilds around it
+// (courses that depend on it move too; a semester it can't fit in gets a warning).
+function mover(item, term, terms) {
+  if (!item.course_id) return [];
+  const moved = item.course_id in state.placements;
+  const select = el("select", { className: "no-print", ariaLabel: `Semester for ${item.course_id}` },
+    ...terms.map(t => option(t, t)), ...(moved ? [option("@auto", "↺ Let HeelPlan place it")] : []));
+  select.value = term;
+  select.addEventListener("change", async () => {
+    if (select.value === "@auto") delete state.placements[item.course_id];
+    else state.placements[item.course_id] = select.value;
+    const y = window.scrollY;
+    await ensurePlan();
+    window.scrollTo({ top: y });
+  });
+  return [el("div", { className: "when" }, el("span", { className: moved ? "moved" : "", textContent: moved ? "Semester ✓" : "Semester" }), select)];
 }
 
 // A dropdown on every slot with a choice: an elective, a gen ed, a free elective.
@@ -999,17 +1011,20 @@ function picker(item, term) {
   select.addEventListener("change", () => select.value && chooseForSlot(item, term, select.value === "@auto" ? null : select.value));
   return [select];
 }
-async function chooseForSlot(item, term, courseId) {
+async function chooseForSlot(item, term, courseId, pinTerms = true) {
   const requirement = !item.requirement || item.requirement === "free-elective" ? null : item.requirement;
   if (requirement) {
     // Keep the slot's other courses where they are, so only this one changes.
     for (const sem of lastPlan.semesters) for (const other of sem.items) {
       if (other !== item && other.course_id && other.requirement === requirement && !isPick(other)) {
-        state.picks.push({ course_id: other.course_id, requirement, term: sem.term });
+        state.picks.push({ course_id: other.course_id, requirement, term: pinTerms ? sem.term : null });
       }
     }
   }
-  if (item.course_id) state.picks = state.picks.filter(p => p.course_id !== item.course_id);
+  if (item.course_id) {
+    state.picks = state.picks.filter(p => p.course_id !== item.course_id);
+    delete state.placements[item.course_id];
+  }
   if (courseId) state.picks.push({ course_id: courseId, requirement, term });
   const y = window.scrollY;
   await ensurePlan();

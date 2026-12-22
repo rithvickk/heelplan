@@ -34,8 +34,13 @@ which course fills a slot, and in which semester, instead of only accepting sugg
   required question must be answered ("Not sure yet" is allowed and keeps placeholders,
   with a warning in the plan).
 - **An Electives step** after "Still need" lists every major or minor requirement with a
-  choice, one row per course: a course menu and a semester menu. Courses fixed by the
-  concentration still get a semester menu.
+  choice, one course menu per slot. It asks only *which* courses; HeelPlan places them.
+- **Semesters are arranged on the plan page**, where every course (required ones too)
+  has a semester menu. A move is a `CoursePlacement`, separate from a pick: it pins a
+  course already in the plan to a semester without changing what it counts for.
+  Courses that depend on it move with it; one that can't fit gets a warning.
+  (v0.8.1: the first version put semester menus on the Electives step, which felt
+  clunky away from the rest of the schedule.)
 - **Course picks.** Every open slot carries up to 40 ranked `alternatives`: courses you
   could take that semester first, then ones that need prerequisites (the planner adds
   those). "Choose N courses" slots accept any size of course; credit-counted slots only

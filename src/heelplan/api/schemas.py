@@ -27,6 +27,7 @@ from heelplan.planning.models import (
     ConcentrationChoice,
     CourseOption,
     CoursePick,
+    CoursePlacement,
     Plan,
     PlanIssue,
     StudentProfile,
@@ -297,6 +298,12 @@ class StudentProfileIn(BaseModel):
         max_length=150,
         description="Courses the student chose for slots in the plan",
     )
+    placements: dict[str, str] = Field(
+        default_factory=dict,
+        max_length=150,
+        examples=[{"COMP 211": "Spring 2028"}],
+        description="Course id -> the semester to put it in (courses already in the plan)",
+    )
 
     def to_domain(self) -> StudentProfile:
         return StudentProfile(
@@ -316,6 +323,10 @@ class StudentProfileIn(BaseModel):
                 for group_id, option_id in answers.items()
             ),
             picks=tuple(p.to_domain() for p in self.picks),
+            placements=tuple(
+                CoursePlacement(course_id, Term.parse(term))
+                for course_id, term in self.placements.items()
+            ),
         )
 
 

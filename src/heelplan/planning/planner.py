@@ -60,7 +60,11 @@ from heelplan.planning.models import (
 )
 from heelplan.prerequisites.expressions import courses_to_satisfy, describe, is_satisfied, unmet
 from heelplan.prerequisites.graph import CycleError, DependencyGraph
-from heelplan.requirements.evaluator import ProgramProgress, evaluate_program, requirement_key
+from heelplan.requirements.evaluator import (
+    ProgramProgress,
+    evaluate_program,
+    requirement_key,
+)
 from heelplan.requirements.models import Program, ProgramKind, Requirement, RequirementKind
 
 GRADUATION_CREDITS = 120
@@ -472,10 +476,29 @@ class DegreePlanner:
                     ),
                 )
 
+            # A chosen concentration or pathway narrows the choice to its own courses,
+            # as long as they can complete the requirement on their own.
+            if program.focus and suggestions:
+                own = [c for c in suggestions if c.course_id in program.focus]
+                picked_courses = [self._catalog.require(p.course_id) for p in chosen]
+                ahead = picked_courses + [c for c in already_planned if c not in picked_courses]
+                if not _still_needed(
+                    req.kind,
+                    need_count - len(ahead) - len(own),
+                    need_credits - sum(c.credits for c in ahead + own),
+                ):
+                    suggestions = own
+
             picked = [self._catalog.require(p.course_id) for p in chosen]
-            for course in picked + [c for c in already_planned if c not in picked] + suggestions:
+            for course in _prerequisites_first(
+                picked + [c for c in already_planned if c not in picked] + suggestions,
+                suggestions,
+                have,
+            ):
                 if not _still_needed(req.kind, need_count, need_credits):
                     break
+                if course.course_id in used:
+                    continue
                 selection.add(
                     course.course_id,
                     reason,
@@ -580,13 +603,26 @@ class DegreePlanner:
             if pp.program.kind is not ProgramKind.GEN_ED
             for rp in pp.requirements
         }
-        # The chosen concentration's courses go first in its program's slots.
+        # The chosen concentration's courses go first in its program's slots, or are
+        # the only choices when they can complete the requirement by themselves.
         focus = {
             requirement_key(pp.program.id, rp.requirement.id): pp.program.focus
             for pp in progress
             for rp in pp.requirements
         }
         done = dict(best_grades(profile.completed))
+        # Step 2 narrowed a requirement to the concentration's courses when they could
+        # complete it: then everything planned for it is one of them, with no open slot.
+        planned_for: dict[str, list[str | None]] = {}
+        for s in semesters:
+            for i in s.items:
+                if i.requirement:
+                    planned_for.setdefault(i.requirement, []).append(i.course_id)
+        focus_only = {
+            k: focus[k]
+            for k, ids in planned_for.items()
+            if focus.get(k) and all(c in focus[k] for c in ids)
+        }
         planned = {i.course_id for s in semesters for i in s.items if i.course_id}
         # Work out once which courses are worth suggesting at all, and which open
         # requirements each one would satisfy; ~7,000 courses x placeholders adds up.
@@ -627,6 +663,8 @@ class DegreePlanner:
         for k, r in open_reqs.items():
             if not r.matcher.is_rule_based:  # explicit lists aren't in ``hits``
                 candidates[k] = [c for c in self._courses_matching(r) if c.course_id in in_pool]
+        for k, own in focus_only.items():
+            candidates[k] = [c for c in candidates.get(k, []) if c.course_id in own]
         # For terms with real section data, only suggest courses actually offered.
         offered = {t: self._catalog.offered_in(t) for t in self._catalog.section_terms()}
         shown: Counter[str] = Counter()
@@ -643,7 +681,9 @@ class DegreePlanner:
                         pick = candidates.get(key, [])
                         if key is None and not swappable:  # a 2-credit hole: 1-2 cr courses
                             pick = [c for c in pick if c.credits <= item.credits]
-                        if swappable:  # alternatives that fit the same slot
+                        if swappable and (req is None or req.kind is not RequirementKind.CHOOSE):
+                            # Credit-counted slots: alternatives of the same size, so the
+                            # requirement stays met. "Choose N courses" takes any of them.
                             pick = [c for c in pick if c.credits == item.credits]
                         if semester.term in offered:
                             pick = [c for c in pick if c.course_id in offered[semester.term]]
@@ -657,14 +697,18 @@ class DegreePlanner:
                             homes.get(key or ""),
                             focus.get(key or "", frozenset()),
                         )
-                        options = _top_options(ranked, varied=key not in homes)
+                        # Ideas only name courses you could take that term; the drop-down
+                        # also offers ones that need prerequisites first (the planner adds
+                        # them, or moves the course later and says so).
+                        ready = [(o, subj) for o, subj, now in ranked if now]
+                        options = _top_options(ready, varied=key not in homes)
                         shown.update(o.course_id for o in options)
                         item = replace(
                             item,
                             options=options,
                             alternatives=tuple(
                                 o.course_id
-                                for o, _ in ranked[:ALTERNATIVES_PER_SLOT]
+                                for o, _, _ in ranked[:ALTERNATIVES_PER_SLOT]
                                 if o.course_id != item.course_id
                             ),
                         )
@@ -935,22 +979,23 @@ def _rank(
     shown: Counter[str],
     home: str | None = None,
     focus: frozenset[str] = frozenset(),
-) -> list[tuple[CourseOption, str]]:
-    """Every candidate that can be taken in ``term``, best first, with its subject.
+) -> list[tuple[CourseOption, str, bool]]:
+    """Every candidate offered in ``term``'s season, best first, with its subject and
+    whether its prerequisites are done by then.
 
-    Order: ordinary courses before research or labs, the chosen concentration's courses,
-    the program's ``home`` department, double-dippers, courses not suggested elsewhere
-    yet, then lower levels.
+    Order: courses you could take that term, ordinary courses before research or labs,
+    the chosen concentration's courses, the program's ``home`` department, double-dippers,
+    courses not suggested elsewhere yet, then lower levels.
     """
     scored = []
     for c in candidates:
         if not c.is_offered_in(term.season):
             continue
-        if c.prerequisites is not None and not is_satisfied(c.prerequisites, done):
-            continue
+        ready = c.prerequisites is None or is_satisfied(c.prerequisites, done)
         also = tuple(dict.fromkeys(name for k, name in hits[c.course_id] if k != key))
         scored.append(
             (
+                not ready,
                 _unlikely_suggestion(c),  # research, internships, labs: last resort
                 c.course_id not in focus,
                 home is not None and c.subject != home,
@@ -960,10 +1005,11 @@ def _rank(
                 zlib.crc32(c.course_id.encode()),  # stable variety, not A-Z order
                 CourseOption(c.course_id, also),
                 c.subject,
+                ready,
             )
         )
-    scored.sort(key=lambda t: t[:7])
-    return [(option, subject) for *_, option, subject in scored]
+    scored.sort(key=lambda t: t[:8])
+    return [(option, subject, ready) for *_, option, subject, ready in scored]
 
 
 def _top_options(
@@ -984,6 +1030,23 @@ def _top_options(
         if option not in options:
             options.append(option)
     return tuple(options)
+
+
+def _prerequisites_first(
+    courses: list[Course], suggestions: list[Course], have: set[str]
+) -> list[Course]:
+    """``courses`` in order, except that a suggested course's prerequisites that are
+    suggestions too come just before it, so they count toward the requirement instead
+    of being added later as plain prerequisites (MATH 521 before MATH 522)."""
+    suggested = {c.course_id: c for c in suggestions}
+    grades = dict.fromkeys(have, Grade.A)
+    out: list[Course] = []
+    for course in courses:
+        if course.course_id in suggested and course.prerequisites is not None:
+            needed = courses_to_satisfy(course.prerequisites, grades)
+            out.extend(suggested[c] for c in sorted(needed) if c in suggested)
+        out.append(course)
+    return list(dict.fromkeys(out))
 
 
 def _home_subject(program: Program) -> str | None:

@@ -167,6 +167,14 @@
   details.ideas a { font-size: 12px; margin-right: 10px; }
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
+  /* electives: one row per slot, course + semester */
+  .slot-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--soft); }
+  .slot-row > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .slot-row:first-of-type { border-top: 0; }
+  .slot-row select { width: 100%; max-width: none; min-width: 0; }
+  .slot-row .mine { margin-left: 6px; }
+  @media (max-width: 640px) { .slot-row { grid-template-columns: 1fr; } }
+
   /* start: import */
   button.link { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
@@ -335,6 +343,15 @@
     <div class="from-tracker" id="needs-review" hidden></div>
     <div class="summary" id="needs-summary"></div>
     <div id="progress"></div>
+  </section>
+
+  <!-- Electives: choose the course for every open choice, and when to take it -->
+  <section class="step" id="step-electives" data-name="electives" data-label="Electives">
+    <p class="eyebrow">Step 7 · Your electives</p>
+    <h2 class="title">Choose your electives.</h2>
+    <p class="lede">Every slot where your major or minor lets you choose. Pick the course and the semester; HeelPlan fills in anything you leave alone.</p>
+    <div id="elective-notes"></div>
+    <div id="electives"></div>
   </section>
 
   <!-- 5. The plan -->
@@ -565,7 +582,7 @@ async function show(index) {
   window.scrollTo({ top: 0 });
   if (name === "about" || name === "taken" || name === "needs") renderFromTracker();
   if (name === "about") renderGrad("grad");  // the import card may have changed the goal
-  if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
+  if (["geneds", "needs", "electives", "plan"].includes(name)) await ensurePlan();
   if (name === "next") renderScheduleCourses();
   if (name === "focus") renderFocus();
 }
@@ -583,6 +600,7 @@ function refreshChrome() {
   $("next-btn").hidden = position === steps.length;
   $("next-btn").textContent = reviewing() ? "Done ✓"
     : following === "plan" ? "Build my plan →"
+    : following === "electives" ? "Choose my electives →"
     : name === "start" && state.imported && following === "needs" ? "See what I still need →" : "Next →";
   $("step-count").textContent = reviewing() ? "Reviewing imported details" : `Step ${position} of ${steps.length}`;
   $("nav-msg").textContent = "";
@@ -705,7 +723,7 @@ function renderFocus() {
       nodes.push(el("div", { className: "q" },
         el("span", { className: "label", textContent: `${g.label}${g.required ? "" : " (optional)"}` }),
         el("span", { className: "hint", textContent: steersOnly
-          ? "Suggested courses only: HeelPlan offers these first for your electives."
+          ? "Your electives come from this list when it has enough courses that count; otherwise its courses go first."
           : g.required ? "Required by the catalog. Not sure yet? The plan keeps those courses as open slots." : "" }),
         el("div", { className: "pills", id }),
         ...(picked?.description ? [el("p", { className: "muted desc", textContent: picked.description })] : [])));
@@ -813,6 +831,7 @@ async function ensurePlan() {
     renderGenEds(plan);
     renderNeeds(plan);
     renderPlan(plan);
+    renderElectives(plan);
   } catch (err) {
     lastPlan = null;
     for (const id of ["needs-lede", "warnings", "geneds"]) $(id).replaceChildren(el("span", { className: "error", textContent: err.message }));
@@ -920,10 +939,58 @@ function renderPlan(plan) {
   }));
 }
 
+// The Electives step: every major/minor slot with a choice, grouped by requirement, each
+// with a course menu and a semester menu. Gen eds and free electives keep their menus
+// in the plan itself.
+function renderElectives(plan) {
+  const names = new Map(plan.progress.flatMap(p => p.requirements.map(r => [`${p.program_id}:${r.id}`, [p.name, r.name]])));
+  const genEd = state.genEd?.id;
+  // Requirements with a choice (a course has alternatives, or the student picked one);
+  // every course planned for them gets a row, so each can be moved to another semester.
+  const items = plan.semesters.flatMap(sem => sem.items.map(item => ({ item, term: sem.term })));
+  const choosable = new Set(items.filter(({ item }) => item.requirement && item.requirement !== "free-elective"
+    && !item.requirement.startsWith(`${genEd}:`) && (item.alternatives?.length || isPick(item) || (item.flexible && item.course_id)))
+    .map(({ item }) => item.requirement));
+  const groups = new Map();
+  for (const slot of items) {
+    if (!choosable.has(slot.item.requirement)) continue;
+    if (!groups.has(slot.item.requirement)) groups.set(slot.item.requirement, []);
+    groups.get(slot.item.requirement).push(slot);
+  }
+  const terms = plan.semesters.map(s => s.term);
+  $("elective-notes").replaceChildren(...plan.warnings.filter(w => w.startsWith("You picked") || w.includes("doesn't count toward"))
+    .map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
+  if (!groups.size) {
+    $("electives").replaceChildren(el("div", { className: "card" }, el("p", { className: "muted",
+      textContent: "Nothing to choose: every course left in your programs is required, so the plan already has them all." })));
+    return;
+  }
+  $("electives").replaceChildren(...[...groups].map(([req, slots]) => el("div", { className: "card" },
+    el("h3", { textContent: names.get(req)?.[1] ?? req }),
+    el("p", { className: "muted", style: "margin-top:-4px", textContent: `${names.get(req)?.[0] ?? ""} · ` + (slots.some(x => x.item.alternatives?.length || isPick(x.item))
+      ? `${slots.length} to choose` : "set by your concentration; choose when to take each") }),
+    ...slots.map(({ item, term }) => slotRow(item, term, terms)))));
+}
+function slotRow(item, term, terms) {
+  const course = el("select", { ariaLabel: `Course for ${item.label}`, disabled: !item.alternatives?.length && !isPick(item),
+    title: item.alternatives?.length ? "" : "The only course that fits here; you can still choose the semester" },
+    item.course_id ? option(item.course_id, `${shorten(item.label, 70)} · ${item.credits} cr`) : option("", "Choose a course…"),
+    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
+    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 56)} · ${a.credits} cr`)));
+  const when = el("select", { ariaLabel: `Semester for ${item.label}`, disabled: !item.course_id },
+    ...terms.map(t => option(t, t)));
+  when.value = term;
+  course.addEventListener("change", () => course.value && chooseForSlot(item, when.value, course.value === "@auto" ? null : course.value));
+  when.addEventListener("change", () => chooseForSlot(item, when.value, item.course_id));
+  return el("div", { className: "slot-row" },
+    el("div", {}, course, ...(isPick(item) ? [el("span", { className: "mine", textContent: "✓ your pick" })] : [])),
+    when);
+}
+
 // A dropdown on every slot with a choice: an elective, a gen ed, a free elective.
 const isPick = (item) => item.course_id && state.picks.some(p => p.course_id === item.course_id);
 function picker(item, term) {
-  if (!item.alternatives?.length) return [];
+  if (!item.alternatives?.length && !isPick(item)) return [];
   const label = item.kind === "course" ? `Swap ${item.course_id} for…` : "Choose a course for this slot…";
   const select = el("select", { className: "pick no-print", title: label, ariaLabel: `${label} (${term})` },
     option("", label),

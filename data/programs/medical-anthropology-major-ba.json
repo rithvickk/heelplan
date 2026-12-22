@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/medical-anthropology-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -25,13 +25,29 @@
    "id": "r1"
   },
   {
+   "id": "r2",
    "name": "Core Requirements: Select one research methods and experience courses (see list below)",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "Select one research methods and experience courses (see list below)"
-   },
-   "id": "r2"
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "ANTH 204",
+    "ANTH 248",
+    "ANTH 318",
+    "ANTH 341",
+    "ANTH 389",
+    "ANTH 393",
+    "ANTH 395",
+    "ANTH 396",
+    "ANTH 414",
+    "ANTH 419",
+    "ANTH 430",
+    "ANTH 450",
+    "ANTH 582",
+    "ANTH 625",
+    "ANTH 675",
+    "ANTH 676",
+    "ANTH 691H"
+   ]
   },
   {
    "name": "Core Requirements: Select six elective courses, apportioned in the following ways:",

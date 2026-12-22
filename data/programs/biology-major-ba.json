@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/biology-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor.",
   "Students must fulfill all General Education requirements, including Supplemental General Education, and enough electives to complete 120 hours required for graduation."
  ],
  "requirements": [
@@ -93,13 +93,66 @@
    "id": "r6"
   },
   {
+   "id": "r7",
    "name": "Additional Requirements: Four additional allied science electives chosen from the course list below (some courses are more than 3 credits)",
-   "kind": "credits",
-   "credits": 12,
-   "match": {
-    "text": "Four additional allied science electives chosen from the course list below (some courses are more than 3 credits)"
-   },
-   "id": "r7"
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "ANTH 143",
+    "ANTH 148",
+    "ANTH 298",
+    "ANTH 315",
+    "ANTH 318",
+    "ANTH 412",
+    "ANTH 414",
+    "ANTH 415",
+    "ANTH 416",
+    "ANTH 470",
+    "ANTH 623",
+    "BIOC 107",
+    "BIOC 108",
+    "BIOL 213",
+    "BIOL 291",
+    "BIOL 292",
+    "BIOL 294",
+    "BIOL 295",
+    "BIOL 296",
+    "BIOL 495",
+    "BMME 335",
+    "CLAS 260",
+    "COMP 380",
+    "ENEC 202I",
+    "ENEC 256",
+    "ENEC 324",
+    "ENEC 403",
+    "ENEC 406",
+    "ENEC 410",
+    "ENEC 411",
+    "ENEC 415",
+    "ENEC 471",
+    "ENEC 489",
+    "EPID 600",
+    "EXSS 155",
+    "EXSS 256",
+    "GEOG 110",
+    "GEOG 111",
+    "GEOG 212",
+    "GEOG 222",
+    "GEOG 253",
+    "MATH 129P",
+    "MCRO 251",
+    "NSCI 175",
+    "NSCI 222",
+    "NSCI 225",
+    "NUTR 240",
+    "PHIL 155",
+    "PSYC 101",
+    "PSYC 210",
+    "PSYC 220",
+    "PSYC 230",
+    "STOR 120",
+    "SPHS 570"
+   ]
   }
  ]
 }

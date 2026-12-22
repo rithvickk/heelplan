@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/clinical-laboratory-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -51,6 +51,41 @@
     "STOR 151"
    ],
    "id": "r4"
+  },
+  {
+   "name": "Core Requirements",
+   "kind": "all",
+   "courses": [
+    "CLSC 410",
+    "CLSC 410L",
+    "CLSC 420",
+    "CLSC 420L",
+    "CLSC 430",
+    "CLSC 440",
+    "CLSC 440L",
+    "CLSC 442",
+    "CLSC 442L",
+    "CLSC 450",
+    "CLSC 460",
+    "CLSC 460L",
+    "CLSC 462",
+    "CLSC 462L",
+    "CLSC 470",
+    "CLSC 470L",
+    "CLSC 480",
+    "CLSC 480L",
+    "CLSC 540L",
+    "CLSC 542L",
+    "CLSC 550L",
+    "CLSC 560L",
+    "CLSC 570L",
+    "CLSC 580L",
+    "CLSC 582L",
+    "CLSC 620",
+    "CLSC 630",
+    "CLSC 670"
+   ],
+   "id": "t1-r1"
   }
  ]
 }

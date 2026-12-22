@@ -187,3 +187,69 @@ def test_subjects_and_program_course_lists(client: TestClient) -> None:
     assert listed["COMP 210"]["title"] == "Data Structures and Analysis"
     assert listed["COMP 210"]["credits"] == 3
     assert any(p["kind"] == "minor" for p in programs.values())
+
+
+def test_programs_list_concentrations_and_families(client: TestClient) -> None:
+    programs = {p["id"]: p for p in client.get("/programs").json()}
+    data = programs["DATA-SCIENCE-MAJOR-BA"]
+    (group,) = data["concentrations"]
+    assert (group["id"], group["label"], group["required"]) == (
+        "concentration",
+        "Concentration",
+        True,
+    )
+    names = [o["name"] for o in group["options"]]
+    assert "Data Journalism" in names and len(names) == 7
+    assert all(o["changes_requirements"] for o in group["options"])
+
+    pathways = programs["COMPUTER-SCIENCE-MAJOR-BS"]["concentrations"][0]
+    assert not pathways["required"]
+    assert not any(o["changes_requirements"] for o in pathways["options"])  # suggestions only
+
+    chinese = programs["ASIAN-STUDIES-MAJOR-BA-CHINESE-CONCENTRATION"]
+    assert chinese["family"] == "Asian Studies Major, B.A."
+    assert chinese["variant"] == "Chinese Concentration"
+    assert programs["BIOLOGY-MAJOR-BS"]["variant"] == "Standard"
+    assert programs["ECONOMICS-MAJOR-BA"]["family"] is None
+
+
+def test_plan_with_a_concentration_and_picks(client: TestClient) -> None:
+    body = {
+        "programs": ["DATA-SCIENCE-MAJOR-BA"],
+        "class_year": 1,
+        "next_term": "Fall 2027",
+        "concentrations": {"DATA-SCIENCE-MAJOR-BA": {"concentration": "data-journalism"}},
+    }
+    plan = client.post("/plans/generate", json=body).json()
+    assert plan["progress"][0]["name"] == "Data Science Major, B.A. (Data Journalism)"
+    slots = [
+        (s["term"], i)
+        for s in plan["semesters"]
+        for i in s["items"]
+        if i["alternatives"] and i["kind"] == "placeholder"
+    ]
+    assert slots, "open slots offer courses to pick from"
+    term, slot = slots[0]
+    choice = slot["alternatives"][0]
+    assert set(choice) == {"course_id", "title", "credits"}
+
+    body["picks"] = [
+        {"course_id": choice["course_id"], "requirement": slot["requirement"], "term": term}
+    ]
+    picked = client.post("/plans/generate", json=body).json()
+    placed = {i["course_id"]: s["term"] for s in picked["semesters"] for i in s["items"]}
+    assert placed[choice["course_id"]] == term
+
+
+def test_plan_rejects_an_unknown_concentration(client: TestClient) -> None:
+    response = client.post(
+        "/plans/generate",
+        json={
+            "programs": ["HISTORY-MAJOR-BA"],
+            "class_year": 1,
+            "next_term": "Fall 2027",
+            "concentrations": {"HISTORY-MAJOR-BA": {"concentration": "mars"}},
+        },
+    )
+    assert response.status_code == 422
+    assert "mars" in response.json()["detail"]

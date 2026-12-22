@@ -247,13 +247,72 @@ def parse_program_page(page: str, slug: str) -> dict[str, Any] | None:
         "status": "draft",
         "source_url": f"https://catalog.unc.edu/undergraduate/programs-study/{slug}/",
         "notes": [
-            "Imported automatically from the UNC catalog and not verified. Optional "
-            "concentration or emphasis tables are not included. Confirm every "
+            "Imported automatically from the UNC catalog and not verified. Confirm every "
             "requirement with the catalog and your advisor.",
             *builder.notes,
         ],
         "requirements": builder.requirements,
     }
+
+
+@dataclass(frozen=True)
+class PageSection:
+    """One course table in a program page's requirements tab."""
+
+    index: int  # position on the page; 0 is the main requirements table
+    heading: str  # the nearest heading above it ("Data Journalism", "Track A", ...)
+    table: str  # the table's HTML
+    intro: str  # the catalog's prose between that heading and the table
+
+
+def page_sections(page: str) -> list[PageSection]:
+    """Every course table in the requirements tab, with its heading and intro text.
+
+    Pages put concentrations, tracks and "see list below" course lists in tables after
+    the main one; ``parse_program_page`` reads only the main table.
+    """
+    container = page.find('id="requirementstextcontainer"')
+    if container < 0:
+        return []
+    body = page[container:]
+    end = re.search(r'<div id="[a-z]+textcontainer"', body[40:])
+    body = body[: end.start() + 40] if end else body
+    sections: list[PageSection] = []
+    heading, intro_from = "", 0
+    for m in re.finditer(
+        r'<h([2-5])[^>]*>(.*?)</h\1>|<table class="sc_courselist".*?</table>', body, re.S
+    ):
+        if m.group(1):
+            heading, intro_from = clean(m.group(2)), m.end()
+            continue
+        prose = re.sub(
+            r'<dl class="sc_footnotes".*?</dl>', " ", body[intro_from : m.start()], flags=re.S
+        )
+        sections.append(PageSection(len(sections), heading, m.group(0), clean(prose)))
+        intro_from = m.end()
+    return sections
+
+
+def parse_table(table: str, section: str, prefix: str = "") -> list[dict[str, Any]]:
+    """The requirements in one course table, with ids ``<prefix>r1``, ``<prefix>r2``, ..."""
+    builder = _Builder(section=section)
+    _build_requirements(_rows(table), builder)
+    for requirement in builder.requirements:
+        requirement["id"] = prefix + requirement["id"]
+    return builder.requirements
+
+
+def table_courses(table: str, area: str | None = None) -> list[str]:
+    """Every course code listed in a table, in order; with ``area`` (a regex), only those
+    under a matching area header ("Tier II Studio Art Courses")."""
+    codes: list[str] = []
+    inside = area is None
+    for row in _rows(table):
+        if row.kind == "header" and area is not None:
+            inside = re.search(area, row.text, re.I) is not None
+        elif inside and row.kind in ("course", "or", "indent"):
+            codes.extend(c for c in row.codes if c not in codes)
+    return codes
 
 
 def _rows(table: str) -> list[_Row]:
@@ -398,14 +457,25 @@ def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
     """Handle a comment row starting at ``rows[i]``; return the last row index consumed."""
     row = rows[i]
     text = row.text
-    if text.rstrip().endswith(":") or re.search(
+    # "Pre-1800 course (select one)" with hours, then course rows without hours: a list
+    # to choose from. (Required courses carry their own hours.)
+    options_follow = (
+        row.hours is not None
+        and i + 1 < len(rows)
+        and rows[i + 1].kind == "course"
+        and rows[i + 1].hours is None
+    )
+    worded_as_list = text.rstrip().endswith(":") or re.search(
         r"chosen from|from the following|from:|from the list below|selected from|listed below", text
-    ):
+    )
+    if options_follow or worded_as_list:
         options: list[str] = []
         excluded: list[str] = []
         level_rule: dict[str, Any] = {}
         j = i + 1
         while j < len(rows) and rows[j].kind in ("course", "or", "indent"):
+            if not worded_as_list and rows[j].kind == "course" and rows[j].hours is not None:
+                break  # a required course after the list, not one of its options
             # A rule row inside the list: "COMP courses numbered 420 - 599 (excluding COMP 496)".
             # Its courses after "exclud..." are exceptions, not options.
             cut = rows[j].text.lower().find("exclud")

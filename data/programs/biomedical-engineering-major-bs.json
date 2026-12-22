@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/biomedical-engineering-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -36,35 +36,12 @@
   },
   {
    "name": "Core Requirements: Take three gateway electives to prepare for specialty electives in one or two areas",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "Take three gateway electives to prepare for specialty electives in one or two areas"
-   },
-   "id": "r3"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
-   "courses": [
-    "BMME 315"
-   ],
-   "id": "r4"
-  },
-  {
-   "name": "Core Requirements: one of BMME 325, CHEM 430",
    "kind": "choose",
-   "count": 1,
+   "count": 3,
    "courses": [
+    "BMME 315",
     "BMME 325",
-    "CHEM 430"
-   ],
-   "id": "r5"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
-   "courses": [
+    "CHEM 430",
     "BMME 335",
     "BMME 345",
     "BMME 355",
@@ -72,16 +49,28 @@
     "BMME 375",
     "BMME 385"
    ],
-   "id": "r6"
+   "id": "r3"
   },
   {
+   "id": "r4",
    "name": "Core Requirements: STEM elective - see requirements below",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "STEM elective - see requirements below"
-   },
-   "id": "r7"
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "APPL 465",
+    "BIOL 220",
+    "BIOL 443",
+    "BIOL 451",
+    "CHEM 430",
+    "ENVR 451",
+    "EXSS 380",
+    "EXSS 385",
+    "MATH 347",
+    "MATH 381",
+    "PHYS 331",
+    "PHYS 381",
+    "PHYS 461"
+   ]
   },
   {
    "name": "Core Requirements: Students should take the following courses, preferably in their final year",
@@ -91,7 +80,7 @@
     "BMME 697",
     "BMME 698"
    ],
-   "id": "r8"
+   "id": "r5"
   },
   {
    "name": "Core Requirements: Four specialty electives - see requirements below",
@@ -100,7 +89,7 @@
    "match": {
     "text": "Four specialty electives - see requirements below"
    },
-   "id": "r9"
+   "id": "r6"
   },
   {
    "name": "Additional Requirements: Students should take the following courses, preferably in their first two years",
@@ -123,7 +112,168 @@
     "PHYS 118",
     "PHYS 119"
    ],
-   "id": "r10"
+   "id": "r7"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "area",
+   "label": "Specialty area",
+   "required": false,
+   "options": [
+    {
+     "id": "pharmacoengineering",
+     "name": "Pharmacoengineering",
+     "description": "",
+     "requirements": [
+      {
+       "id": "area-pharmacoengineering-r1",
+       "name": "Pharmacoengineering: Four specialty electives - see requirements below",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "BMME 495",
+        "BMME 511",
+        "BMME 523",
+        "BMME 524",
+        "BMME 527",
+        "BMME 585"
+       ]
+      }
+     ],
+     "replaces": [
+      "r6"
+     ],
+     "focus": [
+      "BMME 495",
+      "BMME 511",
+      "BMME 523",
+      "BMME 524",
+      "BMME 527",
+      "BMME 585"
+     ]
+    },
+    {
+     "id": "regenerative-medicine",
+     "name": "Regenerative Medicine",
+     "description": "",
+     "requirements": [
+      {
+       "id": "area-regenerative-medicine-r1",
+       "name": "Regenerative Medicine: Four specialty electives - see requirements below",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "BMME 435",
+        "PHYS 405",
+        "BIOL 431",
+        "PHYS 441",
+        "BMME 495",
+        "BMME 511",
+        "BMME 521",
+        "BMME 555",
+        "BMME 572"
+       ]
+      }
+     ],
+     "replaces": [
+      "r6"
+     ],
+     "focus": [
+      "BMME 435",
+      "PHYS 405",
+      "BIOL 431",
+      "PHYS 441",
+      "BMME 495",
+      "BMME 511",
+      "BMME 521",
+      "BMME 555",
+      "BMME 572"
+     ]
+    },
+    {
+     "id": "rehabilitation-engineering",
+     "name": "Rehabilitation Engineering",
+     "description": "",
+     "requirements": [
+      {
+       "id": "area-rehabilitation-engineering-r1",
+       "name": "Rehabilitation Engineering: Four specialty electives - see requirements below",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "BMME 495",
+        "BMME 543"
+       ]
+      }
+     ],
+     "replaces": [
+      "r6"
+     ],
+     "focus": [
+      "BMME 495",
+      "BMME 543"
+     ]
+    },
+    {
+     "id": "biosignals-and-imaging",
+     "name": "Biosignals and Imaging",
+     "description": "",
+     "requirements": [
+      {
+       "id": "area-biosignals-and-imaging-r1",
+       "name": "Biosignals and Imaging: Four specialty electives - see requirements below",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "BMME 495",
+        "BMME 561",
+        "BMME 568",
+        "BMME 575",
+        "MATH 528"
+       ]
+      }
+     ],
+     "replaces": [
+      "r6"
+     ],
+     "focus": [
+      "BMME 495",
+      "BMME 561",
+      "BMME 568",
+      "BMME 575",
+      "MATH 528"
+     ]
+    },
+    {
+     "id": "medical-microdevices",
+     "name": "Medical Microdevices",
+     "description": "",
+     "requirements": [
+      {
+       "id": "area-medical-microdevices-r1",
+       "name": "Medical Microdevices: Four specialty electives - see requirements below",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "PHYS 441",
+        "BMME 495",
+        "BMME 555",
+        "BMME 575"
+       ]
+      }
+     ],
+     "replaces": [
+      "r6"
+     ],
+     "focus": [
+      "PHYS 441",
+      "BMME 495",
+      "BMME 555",
+      "BMME 575"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/community-global-public-health-major-bsph/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -36,13 +36,32 @@
    "id": "r2"
   },
   {
+   "id": "r3",
    "name": "Core Requirements: Three additional elective courses chosen from the list below.",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "Three additional elective courses chosen from the list below."
-   },
-   "id": "r3"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "ANTH 142",
+    "BUSI 405",
+    "BUSI 406",
+    "BUSI 510",
+    "BUSI 521",
+    "BUSI 529",
+    "BUSI 555",
+    "COMM 223",
+    "GEOG 130",
+    "GEOG 141",
+    "GLBL 483",
+    "NUTR 245",
+    "NUTR 250",
+    "NUTR 405",
+    "PLAN 101",
+    "PWAD 110",
+    "SOCI 172",
+    "SOCI 180",
+    "SOCI 422",
+    "SOCI 469"
+   ]
   },
   {
    "name": "Additional Requirements",

@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/anthropology-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor.",
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor.",
   "No more than three courses used to fulfill the major can be numbered below 200.",
   "No more than six hours of field-oriented coursework can be counted toward the major."
  ],
@@ -84,20 +84,12 @@
   },
   {
    "name": "Core Requirements: Capstone Seminar in Anthropology",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "Capstone Seminar in Anthropology"
-   },
-   "id": "r5"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 1,
    "courses": [
     "ANTH 490"
    ],
-   "id": "r6"
+   "id": "r5"
   },
   {
    "name": "Core Requirements: Four additional three-hour courses in anthropology",
@@ -106,7 +98,7 @@
    "match": {
     "text": "Four additional three-hour courses in anthropology"
    },
-   "id": "r7"
+   "id": "r6"
   },
   {
    "name": "Additional Requirements",
@@ -117,7 +109,7 @@
     "ANTH 451",
     "ANTH 453"
    ],
-   "id": "r8"
+   "id": "r7"
   },
   {
    "name": "Additional Requirements: No more than three hours of coursework from the following list may be counted toward the major",
@@ -133,7 +125,7 @@
     "ANTH 691H",
     "ANTH 692H"
    ],
-   "id": "r9"
+   "id": "r8"
   }
  ]
 }

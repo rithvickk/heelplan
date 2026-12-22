@@ -21,6 +21,12 @@ and caches every page so re-running the importer never re-downloads. Parsing liv
 `src/heelplan/ingest/unc_catalog.py` (pure functions, tested on HTML snippets in
 `tests/ingest/`). Rerun both scripts when a new catalog year is published.
 
+Tables after the first (concentrations, tracks, pathways, "see list below" lists) are
+described by hand in `src/heelplan/ingest/unc_concentrations.py`, one entry per major,
+after reading each catalog page ([ADR 0011](adr/0011-concentrations-and-course-picks.md)).
+The importer prints any entry that no longer matches the page; fix those after a new
+catalog year.
+
 ## How the class-schedule import works
 
 ```

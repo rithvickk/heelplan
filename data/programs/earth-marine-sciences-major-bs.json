@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/earth-marine-sciences-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -22,16 +22,8 @@
   },
   {
    "name": "Core Requirements: Select four fundamentals courses (at least one with a lab)",
-   "kind": "credits",
-   "credits": 13,
-   "match": {
-    "text": "Select four fundamentals courses (at least one with a lab)"
-   },
-   "id": "r2"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
+   "kind": "choose",
+   "count": 4,
    "courses": [
     "EMES 301",
     "EMES 302",
@@ -43,7 +35,7 @@
     "EMES 417",
     "EMES 435"
    ],
-   "id": "r3"
+   "id": "r2"
   },
   {
    "name": "Core Requirements: Select three EMES specialization courses numbered 300 and higher",
@@ -53,7 +45,7 @@
     "subject": "EMES",
     "min_level": 300
    },
-   "id": "r4"
+   "id": "r3"
   },
   {
    "name": "Core Requirements: Six credits of a capstone experience",
@@ -66,7 +58,7 @@
     "EMES 691H",
     "EMES 692H"
    ],
-   "id": "r5"
+   "id": "r4"
   },
   {
    "name": "Additional Requirements",
@@ -79,7 +71,7 @@
     "MATH 231",
     "MATH 232"
    ],
-   "id": "r6"
+   "id": "r5"
   },
   {
    "name": "Additional Requirements: one of PHYS 114, PHYS 118",
@@ -89,7 +81,7 @@
     "PHYS 114",
     "PHYS 118"
    ],
-   "id": "r7"
+   "id": "r6"
   },
   {
    "name": "Additional Requirements: Select two of the following options",
@@ -109,7 +101,355 @@
     "PHYS 115",
     "PHYS 119"
    ],
-   "id": "r8"
+   "id": "r7"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "geoscience-concentration",
+     "name": "Geoscience Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "EMES 200",
+        "EMES 201",
+        "EMES 203"
+       ],
+       "id": "concentration-geoscience-concentration-0r1"
+      },
+      {
+       "name": "Core Requirements: Select four fundamentals courses (at least one with a lab)",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "EMES 301",
+        "EMES 302",
+        "EMES 303",
+        "EMES 304",
+        "EMES 306",
+        "EMES 405",
+        "EMES 406",
+        "EMES 417",
+        "EMES 435"
+       ],
+       "id": "concentration-geoscience-concentration-0r2"
+      },
+      {
+       "name": "Core Requirements: Select three EMES specialization courses numbered 300 and higher",
+       "kind": "credits",
+       "credits": 9,
+       "match": {
+        "subject": "EMES",
+        "min_level": 300
+       },
+       "id": "concentration-geoscience-concentration-0r3"
+      },
+      {
+       "name": "Core Requirements: Six credits of a capstone experience",
+       "kind": "choose",
+       "count": 5,
+       "courses": [
+        "EMES 395",
+        "EMES 485",
+        "EMES 486",
+        "EMES 691H",
+        "EMES 692H"
+       ],
+       "id": "concentration-geoscience-concentration-0r4"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "CHEM 102L",
+        "MATH 231",
+        "MATH 232"
+       ],
+       "id": "concentration-geoscience-concentration-0r5"
+      },
+      {
+       "name": "Additional Requirements: one of PHYS 114, PHYS 118",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 114",
+        "PHYS 118"
+       ],
+       "id": "concentration-geoscience-concentration-0r6"
+      },
+      {
+       "name": "Additional Requirements: Select two of the following options",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "BIOL 101",
+        "BIOL 101L",
+        "BIOL 102L",
+        "COMP 110",
+        "COMP 116",
+        "MATH 232",
+        "MATH 210",
+        "STOR 120",
+        "STOR 151",
+        "STOR 155",
+        "PHYS 115",
+        "PHYS 119"
+       ],
+       "id": "concentration-geoscience-concentration-0r7"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7"
+     ],
+     "focus": [
+      "EMES 200",
+      "EMES 201",
+      "EMES 203",
+      "EMES 301",
+      "EMES 302",
+      "EMES 303",
+      "EMES 304",
+      "EMES 306",
+      "EMES 405",
+      "EMES 406",
+      "EMES 417",
+      "EMES 435",
+      "EMES 395",
+      "EMES 485",
+      "EMES 486",
+      "EMES 691H",
+      "EMES 692H",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "CHEM 102L",
+      "MATH 231",
+      "MATH 232",
+      "PHYS 114",
+      "PHYS 118",
+      "BIOL 101",
+      "BIOL 101L",
+      "BIOL 102L",
+      "COMP 110",
+      "COMP 116",
+      "MATH 210",
+      "STOR 120",
+      "STOR 151",
+      "STOR 155",
+      "PHYS 115",
+      "PHYS 119"
+     ]
+    },
+    {
+     "id": "marine-biology-and-ecology-concentration",
+     "name": "Marine Biology and Ecology Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Core Requirements: one of EMES 103, EMES 103L, EMES 202",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "EMES 103",
+        "EMES 103L",
+        "EMES 202"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r1"
+      },
+      {
+       "name": "Core Requirements",
+       "kind": "all",
+       "courses": [
+        "EMES 203"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r2"
+      },
+      {
+       "name": "Core Requirements: one of EMES 204, BIOL 250, BIOL 260",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "EMES 204",
+        "BIOL 250",
+        "BIOL 260"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r3"
+      },
+      {
+       "name": "Core Requirements: Select four fundamentals courses (at least one with a lab)",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "EMES 320",
+        "EMES 320L",
+        "EMES 352",
+        "EMES 441",
+        "EMES 442",
+        "EMES 442L",
+        "EMES 446",
+        "EMES 447",
+        "EMES 448",
+        "EMES 450",
+        "EMES 471",
+        "BIOL 462",
+        "EMES 440",
+        "EMES 507",
+        "EMES 515"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r4"
+      },
+      {
+       "name": "Core Requirements: Select four EMES specialization courses numbered 300 and higher",
+       "kind": "credits",
+       "credits": 12,
+       "match": {
+        "subject": "EMES",
+        "min_level": 300
+       },
+       "id": "concentration-marine-biology-and-ecology-concentration-0r5"
+      },
+      {
+       "name": "Core Requirements: Three credits of a Applied Learning Experience",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "EMES 395",
+        "EMES 396",
+        "EMES 412",
+        "EMES 441",
+        "EMES 442",
+        "EMES 442L",
+        "EMES 447",
+        "EMES 515",
+        "ENEC 304",
+        "EMES 691H",
+        "EMES 692H",
+        "ENEC 698"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r6"
+      },
+      {
+       "name": "Additional Requirements",
+       "kind": "all",
+       "courses": [
+        "CHEM 101",
+        "CHEM 101L",
+        "CHEM 102",
+        "CHEM 102L",
+        "MATH 231",
+        "MATH 232"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r7"
+      },
+      {
+       "name": "Additional Requirements: one of PHYS 114, PHYS 118",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PHYS 114",
+        "PHYS 118"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r8"
+      },
+      {
+       "name": "Additional Requirements: Select two of the following options",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "BIOL 101",
+        "BIOL 101L",
+        "BIOL 102L",
+        "COMP 110",
+        "COMP 116",
+        "MATH 232",
+        "MATH 210",
+        "STOR 120",
+        "STOR 151",
+        "STOR 155",
+        "PHYS 115",
+        "PHYS 119"
+       ],
+       "id": "concentration-marine-biology-and-ecology-concentration-0r9"
+      }
+     ],
+     "replaces": [
+      "r1",
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+      "r6",
+      "r7"
+     ],
+     "focus": [
+      "EMES 103",
+      "EMES 103L",
+      "EMES 202",
+      "EMES 203",
+      "EMES 204",
+      "BIOL 250",
+      "BIOL 260",
+      "EMES 320",
+      "EMES 320L",
+      "EMES 352",
+      "EMES 441",
+      "EMES 442",
+      "EMES 442L",
+      "EMES 446",
+      "EMES 447",
+      "EMES 448",
+      "EMES 450",
+      "EMES 471",
+      "BIOL 462",
+      "EMES 440",
+      "EMES 507",
+      "EMES 515",
+      "EMES 395",
+      "EMES 396",
+      "EMES 412",
+      "ENEC 304",
+      "EMES 691H",
+      "EMES 692H",
+      "ENEC 698",
+      "CHEM 101",
+      "CHEM 101L",
+      "CHEM 102",
+      "CHEM 102L",
+      "MATH 231",
+      "MATH 232",
+      "PHYS 114",
+      "PHYS 118",
+      "BIOL 101",
+      "BIOL 101L",
+      "BIOL 102L",
+      "COMP 110",
+      "COMP 116",
+      "MATH 210",
+      "STOR 120",
+      "STOR 151",
+      "STOR 155",
+      "PHYS 115",
+      "PHYS 119"
+     ]
+    }
+   ]
   }
  ]
 }

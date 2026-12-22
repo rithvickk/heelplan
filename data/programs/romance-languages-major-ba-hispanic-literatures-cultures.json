@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/romance-languages-major-ba-hispanic-literatures-cultures/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -48,6 +48,137 @@
     ]
    },
    "id": "r3"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "hispanic-literatures-and-cultures",
+     "name": "Hispanic Literatures and Cultures",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-hispanic-literatures-and-cultures-r1",
+       "name": "Hispanic Literatures and Cultures: Three courses from one of the following concentrations (see course lists below):",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "SPAN 338",
+        "SPAN 340",
+        "SPAN 344",
+        "SPAN 371",
+        "SPAN 373"
+       ]
+      }
+     ],
+     "replaces": [
+      "r2"
+     ],
+     "focus": [
+      "SPAN 338",
+      "SPAN 340",
+      "SPAN 344",
+      "SPAN 371",
+      "SPAN 373"
+     ]
+    },
+    {
+     "id": "spanish-for-the-professions",
+     "name": "Spanish for the Professions",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-spanish-for-the-professions-r1",
+       "name": "Spanish for the Professions: Three courses from one of the following concentrations (see course lists below):",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "SPAN 320",
+        "SPAN 325",
+        "SPAN 321",
+        "SPAN 328",
+        "SPAN 323",
+        "SPAN 324",
+        "SPAN 329"
+       ]
+      }
+     ],
+     "replaces": [
+      "r2"
+     ],
+     "focus": [
+      "SPAN 320",
+      "SPAN 325",
+      "SPAN 321",
+      "SPAN 328",
+      "SPAN 323",
+      "SPAN 324",
+      "SPAN 329"
+     ]
+    },
+    {
+     "id": "translation-and-interpreting",
+     "name": "Translation and Interpreting",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-translation-and-interpreting-r1",
+       "name": "Translation and Interpreting: Three courses from one of the following concentrations (see course lists below):",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "SPAN 351",
+        "SPAN 352",
+        "SPAN 369",
+        "SPAN 370"
+       ]
+      }
+     ],
+     "replaces": [
+      "r2"
+     ],
+     "focus": [
+      "SPAN 351",
+      "SPAN 352",
+      "SPAN 369",
+      "SPAN 370"
+     ]
+    },
+    {
+     "id": "hispanic-linguistics",
+     "name": "Hispanic Linguistics",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-hispanic-linguistics-r1",
+       "name": "Hispanic Linguistics: Three courses from one of the following concentrations (see course lists below):",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "SPAN 360",
+        "SPAN 376",
+        "SPAN 375",
+        "SPAN 378",
+        "SPAN 397"
+       ]
+      }
+     ],
+     "replaces": [
+      "r2"
+     ],
+     "focus": [
+      "SPAN 360",
+      "SPAN 376",
+      "SPAN 375",
+      "SPAN 378",
+      "SPAN 397"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -6,7 +6,10 @@ from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course, Section
 from heelplan.common import Grade, Season, Term
 from heelplan.planning.models import (
+    FREE_ELECTIVE,
     CompletedCourse,
+    ConcentrationChoice,
+    CoursePick,
     ItemKind,
     Plan,
     PlannedItem,
@@ -21,6 +24,8 @@ from heelplan.planning.planner import (
 )
 from heelplan.prerequisites.expressions import AnyOf, CourseReq
 from heelplan.requirements.models import (
+    Concentration,
+    ConcentrationGroup,
     CourseMatcher,
     Program,
     ProgramKind,
@@ -340,7 +345,7 @@ def test_gen_ed_placeholders_suggest_takeable_double_dippers() -> None:
     assert "MUSC 101" not in ids  # its prerequisite isn't done or planned
 
 
-def test_swappable_electives_offer_same_size_alternatives() -> None:
+def test_swappable_elective_alternatives_fit_the_requirement() -> None:
     courses = [
         make_course("COMP 410"),
         make_course("COMP 420"),
@@ -357,8 +362,23 @@ def test_swappable_electives_offer_same_size_alternatives() -> None:
     plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 4, FALL_2027))
     picked = next(i for i in _items(plan) if i.course_id)
     assert picked.flexible and picked.requirement == "P:el"
-    alternatives = {o.course_id for o in picked.options}
-    assert alternatives == {"COMP 410", "COMP 420", "COMP 440"} - {picked.course_id}
+    # "Choose one course": any of them, whatever its size (swapping re-plans the load).
+    every = {"COMP 410", "COMP 420", "COMP 430", "COMP 440"} - {picked.course_id}
+    assert set(picked.alternatives) == every
+
+    # "3 credits of electives": same-size courses only, so a swap can't leave it short.
+    courses.append(make_course("COMP 450", 4))
+    by_credits = Requirement(
+        "el",
+        "Elective",
+        RequirementKind.CREDITS,
+        CourseMatcher(subject="COMP", min_level=400),
+        credits=3,
+    )
+    plan = _one_program_planner(courses, by_credits).generate(StudentProfile(("P",), 4, FALL_2027))
+    picked = next(i for i in _items(plan) if i.course_id)
+    assert picked.credits == 4
+    assert set(picked.alternatives) == {"COMP 430", "COMP 450"} - {picked.course_id}
 
 
 def test_free_elective_ideas_fit_the_gap() -> None:
@@ -432,3 +452,262 @@ def test_ideas_only_offered_courses_when_the_term_has_sections() -> None:
     plan = planner.generate(StudentProfile(("P",), 4, spring))
     aesth = next(i for i in _items(plan) if i.requirement == "GE:aesth")
     assert [o.course_id for o in aesth.options] == ["ARTS 101"]
+
+
+# ------------------------------------------------- concentrations and course picks
+
+
+def _with_groups(program: Program, *groups: ConcentrationGroup) -> Program:
+    return replace(program, concentration_groups=groups)
+
+
+@pytest.fixture
+def conc_major(mini_major: Program) -> Program:
+    """Mini CS plus a required concentration and an optional pathway."""
+    placeholder = Requirement(
+        "conc",
+        "Two concentration courses",
+        RequirementKind.CREDITS,
+        CourseMatcher(text="Two courses from a concentration (see below)"),
+        credits=6,
+    )
+    theory = Concentration(
+        "theory",
+        "Theory",
+        requirements=(
+            Requirement(
+                "concentration-theory-r1",
+                "Theory: algorithms",
+                RequirementKind.ALL,
+                CourseMatcher(courses=frozenset({"COMP 455"})),
+            ),
+        ),
+        replaces=frozenset({"conc"}),
+        focus=frozenset({"COMP 455"}),
+    )
+    systems = Concentration(
+        "systems",
+        "Systems",
+        requirements=(
+            Requirement(
+                "concentration-systems-r1",
+                "Systems: one of",
+                RequirementKind.CHOOSE,
+                CourseMatcher(courses=frozenset({"COMP 421", "COMP 426"})),
+                count=1,
+            ),
+        ),
+        replaces=frozenset({"conc"}),
+    )
+    web = Concentration("web", "Web", focus=frozenset({"COMP 426"}))
+    return _with_groups(
+        replace(mini_major, requirements=(*mini_major.requirements, placeholder)),
+        ConcentrationGroup("concentration", "Concentration", True, (theory, systems)),
+        ConcentrationGroup("pathway", "Pathway", False, (web,)),
+    )
+
+
+def test_with_concentrations_swaps_requirements(conc_major: Program) -> None:
+    chosen = conc_major.with_concentrations({"concentration": "theory", "pathway": "web"})
+    assert chosen.name == "Mini CS (Theory, Web)"
+    ids = [r.id for r in chosen.requirements]
+    assert "conc" not in ids and "concentration-theory-r1" in ids
+    assert chosen.focus == {"COMP 455", "COMP 426"}
+    assert conc_major.with_concentrations({}) is conc_major
+    with pytest.raises(ValueError, match="no concentration option"):
+        conc_major.with_concentrations({"concentration": "nope"})
+
+
+def _planner_for(catalog: Catalog, program: Program, mini_gen_ed: Program) -> DegreePlanner:
+    return DegreePlanner(catalog, {program.id: program, "GE": mini_gen_ed}, default_gen_ed_id="GE")
+
+
+def test_plan_uses_the_chosen_concentration(
+    catalog: Catalog, conc_major: Program, mini_gen_ed: Program
+) -> None:
+    planner = _planner_for(catalog, conc_major, mini_gen_ed)
+    undecided = planner.generate(StudentProfile(("MINI",), 1, FALL_2027))
+    assert any("choose your concentration" in w for w in undecided.warnings)
+    assert any("concentration courses" in i.label for s in undecided.semesters for i in s.items)
+
+    theory = planner.generate(
+        StudentProfile(
+            ("MINI",),
+            1,
+            FALL_2027,
+            concentrations=(ConcentrationChoice("MINI", "concentration", "theory"),),
+        )
+    )
+    assert not any("choose your concentration" in w for w in theory.warnings)
+    assert "COMP 455" in _term_of(theory)
+    assert theory.progress[0].program.name == "Mini CS (Theory)"
+    assert not any("concentration courses" in i.label for s in theory.semesters for i in s.items)
+
+
+def test_pathway_courses_are_suggested_first(
+    catalog: Catalog, conc_major: Program, mini_gen_ed: Program
+) -> None:
+    planner = _planner_for(catalog, conc_major, mini_gen_ed)
+    profile = StudentProfile(
+        ("MINI",),
+        1,
+        FALL_2027,
+        concentrations=(
+            ConcentrationChoice("MINI", "concentration", "systems"),
+            ConcentrationChoice("MINI", "pathway", "web"),
+        ),
+    )
+    plan = planner.generate(profile)
+    electives = [
+        i.course_id for s in plan.semesters for i in s.items if i.requirement == "MINI:electives"
+    ]
+    assert "COMP 426" in electives
+
+
+def test_picked_course_fills_its_slot_in_the_chosen_term(planner: DegreePlanner) -> None:
+    spring_2030 = Term(Season.SPRING, 2030)
+    plan = planner.generate(
+        StudentProfile(
+            ("MINI",), 1, FALL_2027, picks=(CoursePick("COMP 421", "MINI:electives", spring_2030),)
+        )
+    )
+    when = _term_of(plan)
+    assert when["COMP 421"] == spring_2030
+    item = next(i for s in plan.semesters for i in s.items if i.course_id == "COMP 421")
+    assert item.requirement == "MINI:electives"  # still swappable
+
+
+def test_pick_for_a_gen_ed_placeholder_and_a_free_elective(
+    courses: list[Course], sections: list[Section], mini_major: Program, mini_gen_ed: Program
+) -> None:
+    catalog = Catalog(
+        [
+            *courses,
+            make_course("ARTH 151", gen_eds=["FC-AESTH"]),
+            make_course("MUSC 121", gen_eds=["FC-AESTH"]),
+            make_course("DRAM 120"),
+        ],
+        sections,
+    )
+    planner = _planner_for(catalog, mini_major, mini_gen_ed)
+    before = planner.generate(StudentProfile(("MINI",), 1, FALL_2027))
+    slot = next(i for s in before.semesters for i in s.items if i.requirement == "GE:aesth")
+    assert slot.kind is ItemKind.PLACEHOLDER
+    assert set(slot.alternatives) == {"ARTH 151", "MUSC 121"}
+
+    after = planner.generate(
+        StudentProfile(
+            ("MINI",),
+            1,
+            FALL_2027,
+            picks=(
+                CoursePick("MUSC 121", "GE:aesth", Term(Season.SPRING, 2028)),
+                CoursePick("DRAM 120", None, Term(Season.FALL, 2028)),
+            ),
+        )
+    )
+    when = _term_of(after)
+    assert when["MUSC 121"] == Term(Season.SPRING, 2028)
+    assert when["DRAM 120"] == Term(Season.FALL, 2028)
+    assert not any(
+        i.requirement == "GE:aesth" and i.kind is ItemKind.PLACEHOLDER
+        for s in after.semesters
+        for i in s.items
+    )
+    free = next(i for s in after.semesters for i in s.items if i.course_id == "DRAM 120")
+    assert free.requirement == FREE_ELECTIVE
+    assert after.projected_total_credits == before.projected_total_credits  # it replaced a filler
+
+
+def test_picks_that_cannot_count_are_reported(planner: DegreePlanner) -> None:
+    plan = planner.generate(
+        StudentProfile(
+            ("MINI",),
+            1,
+            FALL_2027,
+            completed=(CompletedCourse("COMP 110", Grade.A),),
+            picks=(
+                CoursePick("MATH 231", "MINI:electives"),  # not a COMP 400+ course
+                CoursePick("XYZ 999", "MINI:electives"),
+            ),
+        )
+    )
+    assert any("MATH 231 doesn't count toward 'Upper electives'" in w for w in plan.warnings)
+    assert any("XYZ 999, which isn't in the catalog" in w for w in plan.warnings)
+
+
+def test_pick_too_early_for_its_prerequisites_moves_later_with_a_warning(
+    planner: DegreePlanner,
+) -> None:
+    plan = planner.generate(
+        StudentProfile(
+            ("MINI",), 1, FALL_2027, picks=(CoursePick("COMP 421", "MINI:electives", FALL_2027),)
+        )
+    )
+    assert _term_of(plan)["COMP 421"] > FALL_2027  # needs COMP 301 first
+    assert any("You picked COMP 421 for Fall 2027" in w for w in plan.warnings)
+
+
+def test_a_pathway_that_can_fill_a_requirement_is_the_only_choice(
+    catalog: Catalog, mini_major: Program, mini_gen_ed: Program
+) -> None:
+    def plan_for(focus: frozenset[str]) -> list[PlannedItem]:
+        pathway = Concentration("p", "Pathway", focus=focus)
+        program = _with_groups(
+            mini_major, ConcentrationGroup("pathway", "Pathway", False, (pathway,))
+        )
+        profile = StudentProfile(
+            ("MINI",), 1, FALL_2027, concentrations=(ConcentrationChoice("MINI", "pathway", "p"),)
+        )
+        plan = _planner_for(catalog, program, mini_gen_ed).generate(profile)
+        return [i for s in plan.semesters for i in s.items if i.requirement == "MINI:electives"]
+
+    # Two pathway courses cover "two upper electives": nothing else is offered.
+    narrowed = plan_for(frozenset({"COMP 421", "COMP 426"}))
+    assert {i.course_id for i in narrowed} == {"COMP 421", "COMP 426"}
+    for item in narrowed:
+        assert set(item.alternatives) <= {"COMP 421", "COMP 426"}
+
+    # One pathway course can't cover two: it goes first, the rest stay open.
+    partial = plan_for(frozenset({"COMP 426"}))
+    assert "COMP 426" in {i.course_id for i in partial}
+    assert len({i.course_id for i in partial}) == 2
+
+
+def test_dropdowns_also_offer_courses_that_need_prerequisites_first(
+    courses: list[Course], sections: list[Section], mini_major: Program, mini_gen_ed: Program
+) -> None:
+    catalog = Catalog(
+        [
+            *courses,
+            make_course("ARTH 151", gen_eds=["FC-AESTH"]),
+            make_course("ARTH 351", gen_eds=["FC-AESTH"], prereq=CourseReq("ARTH 151")),
+        ],
+        sections,
+    )
+    plan = _planner_for(catalog, mini_major, mini_gen_ed).generate(
+        StudentProfile(("MINI",), 1, FALL_2027)
+    )
+    slot = next(i for s in plan.semesters for i in s.items if i.requirement == "GE:aesth")
+    assert slot.alternatives == ("ARTH 151", "ARTH 351")  # ready first
+    assert [o.course_id for o in slot.options] == ["ARTH 151"]  # ideas: ready only
+
+    # Picking it adds the prerequisite.
+    picked = _planner_for(catalog, mini_major, mini_gen_ed).generate(
+        StudentProfile(("MINI",), 1, FALL_2027, picks=(CoursePick("ARTH 351", "GE:aesth"),))
+    )
+    when = _term_of(picked)
+    assert when["ARTH 151"] < when["ARTH 351"]
+
+
+def test_a_listed_prerequisite_counts_toward_the_requirement() -> None:
+    from heelplan.planning.planner import _prerequisites_first
+
+    basic = make_course("MATH 521")
+    advanced = make_course("MATH 522", prereq=CourseReq("MATH 521"))
+    other = make_course("MATH 578")
+    order = _prerequisites_first([advanced, other, basic], [advanced, other, basic], set())
+    assert [c.course_id for c in order] == ["MATH 521", "MATH 522", "MATH 578"]
+    # Already taken: nothing moves.
+    order = _prerequisites_first([advanced, other], [advanced, other], {"MATH 521"})
+    assert [c.course_id for c in order] == ["MATH 522", "MATH 578"]

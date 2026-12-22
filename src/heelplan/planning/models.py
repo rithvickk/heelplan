@@ -33,6 +33,32 @@ class CompletedCourse:
 
 
 @dataclass(frozen=True)
+class ConcentrationChoice:
+    """The student's answer to one of a program's questions ("Which concentration?")."""
+
+    program_id: str
+    group_id: str  # e.g. "concentration", "track", "option"
+    option_id: str
+
+
+@dataclass(frozen=True)
+class CoursePick:
+    """A course the student chose for a slot in their plan.
+
+    ``requirement`` is the slot's "<program id>:<requirement id>", or None for a free
+    elective. ``term`` is the semester they want it in; the plan honors it when the
+    course is offered then and its prerequisites are done by then.
+    """
+
+    course_id: str
+    requirement: str | None = None
+    term: Term | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "course_id", normalize_course_id(self.course_id))
+
+
+@dataclass(frozen=True)
 class StudentProfile:
     """Everything the student tells us.
 
@@ -53,6 +79,8 @@ class StudentProfile:
     satisfied_requirements: frozenset[str] = frozenset()
     # When the student wants to graduate; None means the usual four-year timeline
     target_graduation: Term | None = None
+    concentrations: tuple[ConcentrationChoice, ...] = ()
+    picks: tuple[CoursePick, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.program_ids:
@@ -79,6 +107,10 @@ def format_credits(credits: float) -> str:
     return f"{credits:g}"
 
 
+# ``PlannedItem.requirement`` of a course the student picked as a free elective
+FREE_ELECTIVE = "free-elective"
+
+
 class ItemKind(Enum):
     COURSE = "course"  # a specific catalog course
     PLACEHOLDER = "placeholder"  # "any FC-AESTH course", "free elective"
@@ -100,10 +132,13 @@ class PlannedItem:
     course_id: str | None = None
     reasons: tuple[str, ...] = ()
     flexible: bool = False  # True = a suggestion the student can swap freely
-    # Placeholders only: the requirement it stands for ("<program id>:<requirement id>";
-    # None for a free elective) and real courses that would fill it, best first.
+    # The requirement a choosable slot stands for ("<program id>:<requirement id>"), or
+    # FREE_ELECTIVE; None for a fixed course. ``options`` are the best few courses that
+    # would fill it, with reasons; ``alternatives`` is the longer list a student can pick
+    # from (every course that fits that semester, best first).
     requirement: str | None = None
     options: tuple[CourseOption, ...] = ()
+    alternatives: tuple[str, ...] = ()
 
 
 @dataclass

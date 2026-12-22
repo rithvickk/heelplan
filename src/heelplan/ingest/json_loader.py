@@ -18,6 +18,8 @@ from heelplan.common import Season, Term
 from heelplan.enrollment.sources import SectionSeed
 from heelplan.prerequisites.expressions import parse_prereq
 from heelplan.requirements.models import (
+    Concentration,
+    ConcentrationGroup,
     CourseMatcher,
     Program,
     ProgramKind,
@@ -74,42 +76,63 @@ def parse_section(raw: dict[str, Any], term: Term, as_of: str = "") -> Section:
     )
 
 
-def parse_program(raw: dict[str, Any]) -> Program:
-    requirements = []
-    for r in raw["requirements"]:
-        m = r.get("match", {})
-        matcher = CourseMatcher(
-            courses=frozenset(r.get("courses", [])),
-            subject=m.get("subject"),
-            min_level=m.get("min_level"),
-            max_level=m.get("max_level"),
-            attribute=m.get("attribute"),
-            exclude=frozenset(m.get("exclude", [])),
-            not_subjects=frozenset(m.get("not_subjects", [])),
-            text=m.get("text", ""),
-        )
-        requirements.append(
-            Requirement(
-                id=r["id"],
-                name=r["name"],
-                kind=RequirementKind(r["kind"]),
-                matcher=matcher,
-                count=r.get("count", 0),
-                credits=r.get("credits", 0),
-                notes=r.get("notes", ""),
-                overlaps=bool(r.get("overlaps", False)),
+def parse_requirement(r: dict[str, Any]) -> Requirement:
+    m = r.get("match", {})
+    matcher = CourseMatcher(
+        courses=frozenset(r.get("courses", [])),
+        subject=m.get("subject"),
+        min_level=m.get("min_level"),
+        max_level=m.get("max_level"),
+        attribute=m.get("attribute"),
+        exclude=frozenset(m.get("exclude", [])),
+        not_subjects=frozenset(m.get("not_subjects", [])),
+        text=m.get("text", ""),
+    )
+    return Requirement(
+        id=r["id"],
+        name=r["name"],
+        kind=RequirementKind(r["kind"]),
+        matcher=matcher,
+        count=r.get("count", 0),
+        credits=r.get("credits", 0),
+        notes=r.get("notes", ""),
+        overlaps=bool(r.get("overlaps", False)),
+    )
+
+
+def parse_concentration_group(raw: dict[str, Any]) -> ConcentrationGroup:
+    return ConcentrationGroup(
+        id=raw["id"],
+        label=raw["label"],
+        required=bool(raw.get("required", False)),
+        options=tuple(
+            Concentration(
+                id=o["id"],
+                name=o["name"],
+                requirements=tuple(parse_requirement(r) for r in o.get("requirements", [])),
+                replaces=frozenset(o.get("replaces", [])),
+                focus=frozenset(o.get("focus", [])),
+                description=o.get("description", ""),
             )
-        )
+            for o in raw["options"]
+        ),
+    )
+
+
+def parse_program(raw: dict[str, Any]) -> Program:
     return Program(
         id=raw["id"],
         name=raw["name"],
         kind=ProgramKind(raw["kind"]),
         catalog_year=raw["catalog_year"],
-        requirements=tuple(requirements),
+        requirements=tuple(parse_requirement(r) for r in raw["requirements"]),
         degree=raw.get("degree"),
         status=raw.get("status", "draft"),
         source_url=raw.get("source_url", ""),
         notes=tuple(raw.get("notes", [])),
+        concentration_groups=tuple(
+            parse_concentration_group(g) for g in raw.get("concentrations", [])
+        ),
     )
 
 

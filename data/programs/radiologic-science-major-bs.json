@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/radiologic-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -51,6 +51,121 @@
     "PSYC 101"
    ],
    "id": "r4"
+  },
+  {
+   "name": "Summer Session II (Junior Year)",
+   "kind": "all",
+   "courses": [
+    "RADI 440",
+    "RADI 442"
+   ],
+   "id": "t1-r1"
+  },
+  {
+   "name": "Junior Year Fall Semester: one of RADI 461, RADI 466",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RADI 461",
+    "RADI 466"
+   ],
+   "id": "t1-r2"
+  },
+  {
+   "name": "Junior Year Fall Semester: one of RADI 462, RADI 467",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RADI 462",
+    "RADI 467"
+   ],
+   "id": "t1-r3"
+  },
+  {
+   "name": "Junior Year Fall Semester",
+   "kind": "all",
+   "courses": [
+    "RADI 463",
+    "RADI 660"
+   ],
+   "id": "t1-r4"
+  },
+  {
+   "name": "Junior Year Spring Semester: one of RADI 471, RADI 474",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RADI 471",
+    "RADI 474"
+   ],
+   "id": "t1-r5"
+  },
+  {
+   "name": "Junior Year Spring Semester: one of RADI 472, RADI 478",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RADI 472",
+    "RADI 478"
+   ],
+   "id": "t1-r6"
+  },
+  {
+   "name": "Junior Year Spring Semester",
+   "kind": "all",
+   "courses": [
+    "RADI 473",
+    "RADI 670"
+   ],
+   "id": "t1-r7"
+  },
+  {
+   "name": "Summer Session I and II (Senior Year)",
+   "kind": "all",
+   "courses": [
+    "RADI 574",
+    "RADI 575"
+   ],
+   "id": "t1-r8"
+  },
+  {
+   "name": "Senior Year Fall Semester",
+   "kind": "all",
+   "courses": [
+    "RADI 583"
+   ],
+   "id": "t1-r9"
+  },
+  {
+   "name": "Senior Year Fall Semester: one of RADI 585, RADI 479",
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "RADI 585",
+    "RADI 479"
+   ],
+   "id": "t1-r10"
+  },
+  {
+   "name": "Senior Year Fall Semester",
+   "kind": "all",
+   "courses": [
+    "RADI 586",
+    "RADI 594",
+    "RADI 694"
+   ],
+   "id": "t1-r11"
+  },
+  {
+   "name": "Senior Year Spring Semester",
+   "kind": "all",
+   "courses": [
+    "RADI 584",
+    "RADI 597",
+    "RADI 681",
+    "RADI 686"
+   ],
+   "id": "t1-r12"
   }
  ]
 }

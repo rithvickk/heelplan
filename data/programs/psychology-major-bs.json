@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/psychology-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -53,13 +53,30 @@
    "id": "r4"
   },
   {
+   "id": "r5",
    "name": "Core Requirements: One upper-level course chosen from \"Special Requirement Courses\" (see list below)",
-   "kind": "credits",
-   "credits": 3,
-   "match": {
-    "text": "One upper-level course chosen from \"Special Requirement Courses\" (see list below)"
-   },
-   "id": "r5"
+   "kind": "choose",
+   "count": 1,
+   "courses": [
+    "PSYC 395",
+    "PSYC 404",
+    "PSYC 430",
+    "PSYC 433",
+    "PSYC 438",
+    "PSYC 469",
+    "PSYC 504",
+    "PSYC 517",
+    "PSYC 525",
+    "PSYC 528",
+    "PSYC 530",
+    "PSYC 531",
+    "PSYC 532",
+    "PSYC 533",
+    "PSYC 534",
+    "PSYC 559",
+    "PSYC 693H",
+    "PSYC 694H"
+   ]
   },
   {
    "name": "Core Requirements: One upper-level PSYC and/or NSCI course numbered between 395 and 699. May not include PSYC 493 or NSCI 493 .",

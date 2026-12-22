@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/data-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -139,6 +139,791 @@
     "COMP 116"
    ],
    "id": "r12"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "concentration",
+   "label": "Concentration",
+   "required": true,
+   "options": [
+    {
+     "id": "no-concentration-four-upper-division-ele",
+     "name": "No concentration (four upper-division electives)",
+     "description": "",
+     "requirements": [
+      {
+       "id": "concentration-no-concentration-four-upper-division-ele-r1",
+       "name": "No concentration (four upper-division electives): Choose four upper-division electives (see list below) OR a four-course concentration.",
+       "kind": "choose",
+       "count": 4,
+       "courses": [
+        "BIOS 645",
+        "BIOS 664",
+        "COMP 421",
+        "COMP 488",
+        "COMP 550",
+        "COMP 560",
+        "COMP 562",
+        "COMP 586",
+        "COMP 664",
+        "COMP 683",
+        "DATA 440",
+        "DATA 441",
+        "DATA 442",
+        "DATA 481",
+        "DATA 493",
+        "DATA 495",
+        "DATA 496",
+        "DATA 510",
+        "DATA 543",
+        "DATA 520",
+        "DATA 521",
+        "DATA 522",
+        "DATA 523",
+        "DATA 590",
+        "DATA 593",
+        "DATA 693H",
+        "DATA 694H",
+        "DATA 890",
+        "ENGL 411",
+        "GEOG 415",
+        "INLS 541",
+        "MATH 521",
+        "MATH 522",
+        "MATH 524",
+        "MATH 528",
+        "MATH 529",
+        "MATH 550",
+        "MATH 560",
+        "MATH 566",
+        "MATH 577",
+        "MATH 590",
+        "MATH 594",
+        "MATH 661",
+        "MATH 662",
+        "STOR 415",
+        "STOR 435",
+        "MATH 535",
+        "STOR 445",
+        "STOR 455",
+        "STOR 512",
+        "STOR 520",
+        "STOR 535",
+        "STOR 538",
+        "STOR 543",
+        "STOR 545",
+        "STOR 555",
+        "STOR 556",
+        "STOR 557",
+        "STOR 565",
+        "STOR 566",
+        "STOR 572",
+        "STOR 590",
+        "STOR 612",
+        "STOR 634",
+        "STOR 712",
+        "STOR 893"
+       ]
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "BIOS 645",
+      "BIOS 664",
+      "COMP 421",
+      "COMP 488",
+      "COMP 550",
+      "COMP 560",
+      "COMP 562",
+      "COMP 586",
+      "COMP 664",
+      "COMP 683",
+      "DATA 440",
+      "DATA 441",
+      "DATA 442",
+      "DATA 481",
+      "DATA 493",
+      "DATA 495",
+      "DATA 496",
+      "DATA 510",
+      "DATA 543",
+      "DATA 520",
+      "DATA 521",
+      "DATA 522",
+      "DATA 523",
+      "DATA 590",
+      "DATA 593",
+      "DATA 693H",
+      "DATA 694H",
+      "DATA 890",
+      "ENGL 411",
+      "GEOG 415",
+      "INLS 541",
+      "MATH 521",
+      "MATH 522",
+      "MATH 524",
+      "MATH 528",
+      "MATH 529",
+      "MATH 550",
+      "MATH 560",
+      "MATH 566",
+      "MATH 577",
+      "MATH 590",
+      "MATH 594",
+      "MATH 661",
+      "MATH 662",
+      "STOR 415",
+      "STOR 435",
+      "MATH 535",
+      "STOR 445",
+      "STOR 455",
+      "STOR 512",
+      "STOR 520",
+      "STOR 535",
+      "STOR 538",
+      "STOR 543",
+      "STOR 545",
+      "STOR 555",
+      "STOR 556",
+      "STOR 557",
+      "STOR 565",
+      "STOR 566",
+      "STOR 572",
+      "STOR 590",
+      "STOR 612",
+      "STOR 634",
+      "STOR 712",
+      "STOR 893"
+     ]
+    },
+    {
+     "id": "economic-analysis-concentration",
+     "name": "Economic Analysis Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Economic Analysis Concentration",
+       "kind": "all",
+       "courses": [
+        "ECON 400",
+        "ECON 470"
+       ],
+       "id": "concentration-economic-analysis-concentration-0r1"
+      },
+      {
+       "name": "Economic Analysis Concentration: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ECON 571",
+        "ECON 573I",
+        "ECON 575"
+       ],
+       "id": "concentration-economic-analysis-concentration-0r2"
+      },
+      {
+       "name": "Economic Analysis Concentration: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ECON 522",
+        "ECON 525",
+        "ECON 545",
+        "ECON 550",
+        "ECON 551",
+        "ECON 552",
+        "ECON 580"
+       ],
+       "id": "concentration-economic-analysis-concentration-0r3"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "ECON 400",
+      "ECON 470",
+      "ECON 571",
+      "ECON 573I",
+      "ECON 575",
+      "ECON 522",
+      "ECON 525",
+      "ECON 545",
+      "ECON 550",
+      "ECON 551",
+      "ECON 552",
+      "ECON 580"
+     ]
+    },
+    {
+     "id": "data-science-in-politics-concentration",
+     "name": "Data Science in Politics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Data Science in Politics Concentration",
+       "kind": "all",
+       "courses": [
+        "POLI 381",
+        "POLI 480"
+       ],
+       "id": "concentration-data-science-in-politics-concentration-0r1"
+      },
+      {
+       "name": "Data Science in Politics Concentration: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "POLI 209",
+        "POLI 350",
+        "POLI 487",
+        "POLI 488"
+       ],
+       "id": "concentration-data-science-in-politics-concentration-0r2"
+      },
+      {
+       "name": "Data Science in Politics Concentration: Select one of the following options",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "POLI 193",
+        "POLI 395"
+       ],
+       "id": "concentration-data-science-in-politics-concentration-0r3"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "POLI 381",
+      "POLI 480",
+      "POLI 209",
+      "POLI 350",
+      "POLI 487",
+      "POLI 488",
+      "POLI 193",
+      "POLI 395"
+     ]
+    },
+    {
+     "id": "urban-analytics-concentration",
+     "name": "Urban Analytics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Urban Analytics Concentration: Select one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 246",
+        "PLAN 247",
+        "PLAN 256",
+        "PLAN 257",
+        "PLAN 714"
+       ],
+       "id": "concentration-urban-analytics-concentration-0r1"
+      },
+      {
+       "name": "Urban Analytics Concentration: Select one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 562"
+       ],
+       "id": "concentration-urban-analytics-concentration-0r2"
+      },
+      {
+       "name": "Urban Analytics Concentration: Select one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 672"
+       ],
+       "id": "concentration-urban-analytics-concentration-0r3"
+      },
+      {
+       "name": "Urban Analytics Concentration: Select one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "PLAN 591",
+        "PLAN 635",
+        "PLAN 636",
+        "PLAN 637",
+        "PLAN 671",
+        "PLAN 720",
+        "PLAN 745",
+        "PLAN 739"
+       ],
+       "id": "concentration-urban-analytics-concentration-0r4"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "PLAN 246",
+      "PLAN 247",
+      "PLAN 256",
+      "PLAN 257",
+      "PLAN 714",
+      "PLAN 562",
+      "PLAN 672",
+      "PLAN 591",
+      "PLAN 635",
+      "PLAN 636",
+      "PLAN 637",
+      "PLAN 671",
+      "PLAN 720",
+      "PLAN 745",
+      "PLAN 739"
+     ]
+    },
+    {
+     "id": "sports-analytics-concentration",
+     "name": "Sports Analytics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Sports Analytics Concentration",
+       "kind": "all",
+       "courses": [
+        "STOR 538",
+        "STOR 590"
+       ],
+       "id": "concentration-sports-analytics-concentration-0r1"
+      },
+      {
+       "name": "Sports Analytics Concentration: Select two of the following",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "EXSS 221",
+        "EXSS 324",
+        "EXSS 327",
+        "STOR 455",
+        "STOR 475",
+        "STOR 543",
+        "STOR 555",
+        "STOR 556",
+        "STOR 557",
+        "STOR 565",
+        "STOR 572"
+       ],
+       "id": "concentration-sports-analytics-concentration-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "STOR 538",
+      "STOR 590",
+      "EXSS 221",
+      "EXSS 324",
+      "EXSS 327",
+      "STOR 455",
+      "STOR 475",
+      "STOR 543",
+      "STOR 555",
+      "STOR 556",
+      "STOR 557",
+      "STOR 565",
+      "STOR 572"
+     ]
+    },
+    {
+     "id": "quantitative-language-science-concentrat",
+     "name": "Quantitative Language Science Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Quantitative Language Science Concentration",
+       "kind": "all",
+       "courses": [
+        "COMP 586",
+        "LING 401",
+        "LING 460",
+        "LING 540"
+       ],
+       "id": "concentration-quantitative-language-science-concentrat-0r1"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "COMP 586",
+      "LING 401",
+      "LING 460",
+      "LING 540"
+     ]
+    },
+    {
+     "id": "operations-research-concentration",
+     "name": "Operations Research Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Operations Research Concentration",
+       "kind": "all",
+       "courses": [
+        "STOR 415",
+        "STOR 445"
+       ],
+       "id": "concentration-operations-research-concentration-0r1"
+      },
+      {
+       "name": "Operations Research Concentration: Choose two of the following",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "STOR 512",
+        "STOR 543",
+        "STOR 545",
+        "STOR 572",
+        "STOR 641",
+        "STOR 642"
+       ],
+       "id": "concentration-operations-research-concentration-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "STOR 415",
+      "STOR 445",
+      "STOR 512",
+      "STOR 543",
+      "STOR 545",
+      "STOR 572",
+      "STOR 641",
+      "STOR 642"
+     ]
+    },
+    {
+     "id": "mathematical-foundations-concentration",
+     "name": "Mathematical Foundations Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Mathematical Foundations Concentration: Analytical Methods. Choose one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "MATH 524",
+        "MATH 528",
+        "MATH 560",
+        "STOR 512"
+       ],
+       "id": "concentration-mathematical-foundations-concentration-0r1"
+      },
+      {
+       "name": "Mathematical Foundations Concentration: Algebraic and Computational Techniques. Choose one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "MATH 533",
+        "MATH 577",
+        "MATH 661",
+        "MATH 662"
+       ],
+       "id": "concentration-mathematical-foundations-concentration-0r2"
+      },
+      {
+       "name": "Mathematical Foundations Concentration: Statistical Methods. Choose one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "STOR 555",
+        "STOR 556",
+        "STOR 557",
+        "STOR 654"
+       ],
+       "id": "concentration-mathematical-foundations-concentration-0r3"
+      },
+      {
+       "name": "Mathematical Foundations Concentration: Computational and Stochastic Modeling. Choose one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "MATH 564",
+        "STOR 445",
+        "STOR 543",
+        "STOR 545"
+       ],
+       "id": "concentration-mathematical-foundations-concentration-0r4"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "MATH 524",
+      "MATH 528",
+      "MATH 560",
+      "STOR 512",
+      "MATH 533",
+      "MATH 577",
+      "MATH 661",
+      "MATH 662",
+      "STOR 555",
+      "STOR 556",
+      "STOR 557",
+      "STOR 654",
+      "MATH 564",
+      "STOR 445",
+      "STOR 543",
+      "STOR 545"
+     ]
+    },
+    {
+     "id": "decision-analytics-concentration",
+     "name": "Decision Analytics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Decision Analytics Concentration",
+       "kind": "all",
+       "courses": [
+        "STOR 445",
+        "STOR 572"
+       ],
+       "id": "concentration-decision-analytics-concentration-0r1"
+      },
+      {
+       "name": "Decision Analytics Concentration: Choose two of the following",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "COMP 562",
+        "STOR 455",
+        "STOR 475",
+        "STOR 512",
+        "STOR 543",
+        "STOR 545",
+        "STOR 555",
+        "STOR 565"
+       ],
+       "id": "concentration-decision-analytics-concentration-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "STOR 445",
+      "STOR 572",
+      "COMP 562",
+      "STOR 455",
+      "STOR 475",
+      "STOR 512",
+      "STOR 543",
+      "STOR 545",
+      "STOR 555",
+      "STOR 565"
+     ]
+    },
+    {
+     "id": "statistical-learning-and-data-analysis-c",
+     "name": "Statistical Learning and Data Analysis Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Statistical Learning and Data Analysis Concentration",
+       "kind": "all",
+       "courses": [
+        "STOR 555",
+        "STOR 565"
+       ],
+       "id": "concentration-statistical-learning-and-data-analysis-c-0r1"
+      },
+      {
+       "name": "Statistical Learning and Data Analysis Concentration: Choose two of the following",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "STOR 512",
+        "STOR 556",
+        "STOR 557",
+        "STOR 566",
+        "STOR 654",
+        "STOR 655",
+        "STOR 664",
+        "STOR 665"
+       ],
+       "id": "concentration-statistical-learning-and-data-analysis-c-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "STOR 555",
+      "STOR 565",
+      "STOR 512",
+      "STOR 556",
+      "STOR 557",
+      "STOR 566",
+      "STOR 654",
+      "STOR 655",
+      "STOR 664",
+      "STOR 665"
+     ]
+    },
+    {
+     "id": "advanced-artificial-intelligence-and-mac",
+     "name": "Advanced Artificial Intelligence and Machine Learning Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Advanced Artificial Intelligence and Machine Learning Concentration",
+       "kind": "all",
+       "courses": [
+        "DATA 520"
+       ],
+       "id": "concentration-advanced-artificial-intelligence-and-mac-0r1"
+      },
+      {
+       "name": "Advanced Artificial Intelligence and Machine Learning Concentration: Selection one of the following",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "DATA 521",
+        "COMP 560"
+       ],
+       "id": "concentration-advanced-artificial-intelligence-and-mac-0r2"
+      },
+      {
+       "name": "Advanced Artificial Intelligence and Machine Learning Concentration: Selection two of the following courses",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "DATA 522",
+        "DATA 523",
+        "BIOS 635",
+        "COMP 562",
+        "MATH 560",
+        "STOR 565",
+        "STOR 566"
+       ],
+       "id": "concentration-advanced-artificial-intelligence-and-mac-0r3"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "DATA 520",
+      "DATA 521",
+      "COMP 560",
+      "DATA 522",
+      "DATA 523",
+      "BIOS 635",
+      "COMP 562",
+      "MATH 560",
+      "STOR 565",
+      "STOR 566"
+     ]
+    },
+    {
+     "id": "health-informatics-concentration",
+     "name": "Health Informatics Concentration",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Health Informatics Concentration",
+       "kind": "all",
+       "courses": [
+        "CHIP 708",
+        "CHIP 710",
+        "CHIP 725"
+       ],
+       "id": "concentration-health-informatics-concentration-0r1"
+      },
+      {
+       "name": "Health Informatics Concentration: Select one of the following elective courses",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "CHIP 690",
+        "CHIP 721",
+        "CHIP 732",
+        "CHIP 793",
+        "DATA 510",
+        "STOR 475"
+       ],
+       "id": "concentration-health-informatics-concentration-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "CHIP 708",
+      "CHIP 710",
+      "CHIP 725",
+      "CHIP 690",
+      "CHIP 721",
+      "CHIP 732",
+      "CHIP 793",
+      "DATA 510",
+      "STOR 475"
+     ]
+    },
+    {
+     "id": "computational-sociology-and-data-science",
+     "name": "Computational Sociology and Data Science",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Computational Sociology and Data Science",
+       "kind": "all",
+       "courses": [
+        "SOCI 251",
+        "SOCI 318"
+       ],
+       "id": "concentration-computational-sociology-and-data-science-0r1"
+      },
+      {
+       "name": "Computational Sociology and Data Science: Take two of the following, with one being at the 400-level",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "SOCI 121",
+        "SOCI 172",
+        "SOCI 180",
+        "SOCI 277",
+        "SOCI 412",
+        "SOCI 421",
+        "SOCI 468",
+        "SOCI 469"
+       ],
+       "id": "concentration-computational-sociology-and-data-science-0r2"
+      }
+     ],
+     "replaces": [
+      "r7"
+     ],
+     "focus": [
+      "SOCI 251",
+      "SOCI 318",
+      "SOCI 121",
+      "SOCI 172",
+      "SOCI 180",
+      "SOCI 277",
+      "SOCI 412",
+      "SOCI 421",
+      "SOCI 468",
+      "SOCI 469"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -18,7 +18,8 @@ writing a new JSON file, not new code. That is the extensibility requirement.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
 from enum import Enum
 
 from heelplan.catalog.models import Course
@@ -144,6 +145,43 @@ class Requirement:
 
 
 @dataclass(frozen=True)
+class Concentration:
+    """One answer to a program's question such as "Which concentration?".
+
+    Choosing it changes the program's requirements: ``replaces`` names base requirements
+    it takes the place of (a placeholder like "Four courses from a concentration area",
+    or every base requirement for a whole separate option), and ``requirements`` are
+    added. ``focus`` holds the courses it's about; the planner suggests them first for
+    the program's open slots. A "suggested pathway" changes no requirement at all, only
+    ``focus``.
+    """
+
+    id: str
+    name: str
+    requirements: tuple[Requirement, ...] = ()
+    replaces: frozenset[str] = frozenset()
+    focus: frozenset[str] = frozenset()
+    description: str = ""
+
+
+@dataclass(frozen=True)
+class ConcentrationGroup:
+    """A question with one answer: "Which concentration?", "Which option?", ...
+
+    ``required`` = the catalog says every student picks one (otherwise it's optional,
+    like an area of emphasis).
+    """
+
+    id: str
+    label: str  # "Concentration", "Track", "Option", "Pathway", ...
+    required: bool
+    options: tuple[Concentration, ...]
+
+    def option(self, option_id: str) -> Concentration | None:
+        return next((o for o in self.options if o.id == option_id), None)
+
+
+@dataclass(frozen=True)
 class Program:
     id: str
     name: str
@@ -154,8 +192,43 @@ class Program:
     status: str = "draft"
     source_url: str = ""
     notes: tuple[str, ...] = field(default_factory=tuple)
+    concentration_groups: tuple[ConcentrationGroup, ...] = ()
+    # Courses the chosen concentration(s) are about (see ``with_concentrations``)
+    focus: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         ids = [r.id for r in self.requirements]
         if len(ids) != len(set(ids)):
             raise ValueError(f"{self.id}: requirement IDs must be unique")
+        groups = [g.id for g in self.concentration_groups]
+        if len(groups) != len(set(groups)):
+            raise ValueError(f"{self.id}: concentration group IDs must be unique")
+
+    def group(self, group_id: str) -> ConcentrationGroup | None:
+        return next((g for g in self.concentration_groups if g.id == group_id), None)
+
+    def with_concentrations(self, chosen: Mapping[str, str]) -> Program:
+        """This program as planned for a student who picked ``chosen`` (group id -> option
+        id). Unknown groups or options raise ``ValueError``; unanswered groups keep the
+        base requirements."""
+        replaced: set[str] = set()
+        added: list[Requirement] = []
+        focus: set[str] = set()
+        names: list[str] = []
+        for group_id, option_id in chosen.items():
+            group = self.group(group_id)
+            option = group.option(option_id) if group else None
+            if group is None or option is None:
+                raise ValueError(f"{self.name} has no {group_id} option {option_id!r}")
+            replaced |= option.replaces
+            added.extend(option.requirements)
+            focus |= option.focus
+            names.append(option.name)
+        if not names:
+            return self
+        return replace(
+            self,
+            name=f"{self.name} ({', '.join(names)})",
+            requirements=(*(r for r in self.requirements if r.id not in replaced), *added),
+            focus=frozenset(focus),
+        )

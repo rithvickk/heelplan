@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/applied-sciences-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -57,6 +57,121 @@
     "PHYS 119"
    ],
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "track",
+   "label": "Track",
+   "required": true,
+   "options": [
+    {
+     "id": "environmental-engineering-track",
+     "name": "Environmental Engineering Track",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Environmental Engineering Track",
+       "kind": "all",
+       "courses": [
+        "ENVR 205",
+        "ENVR 205L"
+       ],
+       "id": "track-environmental-engineering-track-0r1"
+      },
+      {
+       "name": "Environmental Engineering Track: Choose one foundational environmental engineering course",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENVR 419",
+        "ENVR 421",
+        "ENVR 548",
+        "ENVR 675"
+       ],
+       "id": "track-environmental-engineering-track-0r2"
+      },
+      {
+       "name": "Environmental Engineering Track: Choose one modelling course",
+       "kind": "choose",
+       "count": 1,
+       "courses": [
+        "ENVR 451",
+        "ENVR 453",
+        "ENVR 468",
+        "ENVR 635",
+        "ENVR 730"
+       ],
+       "id": "track-environmental-engineering-track-0r3"
+      },
+      {
+       "name": "Environmental Engineering Track: Choose two process engineering courses",
+       "kind": "choose",
+       "count": 2,
+       "courses": [
+        "ENVR 656",
+        "ENVR 710",
+        "ENVR 755"
+       ],
+       "id": "track-environmental-engineering-track-0r4"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "ENVR 205",
+      "ENVR 205L",
+      "ENVR 419",
+      "ENVR 421",
+      "ENVR 548",
+      "ENVR 675",
+      "ENVR 451",
+      "ENVR 453",
+      "ENVR 468",
+      "ENVR 635",
+      "ENVR 730",
+      "ENVR 656",
+      "ENVR 710",
+      "ENVR 755"
+     ]
+    },
+    {
+     "id": "materials-engineering-track",
+     "name": "Materials Engineering Track",
+     "description": "",
+     "requirements": [
+      {
+       "name": "Materials Engineering Track",
+       "kind": "all",
+       "courses": [
+        "APPL 462",
+        "APPL 472"
+       ],
+       "id": "track-materials-engineering-track-0r1"
+      },
+      {
+       "name": "Materials Engineering Track: Choose three advanced materials engineering courses. These courses can come from a combination of one or both categories",
+       "kind": "choose",
+       "count": 3,
+       "courses": [
+        "APPL 430",
+        "APPL 463",
+        "APPL 465",
+        "APPL 467"
+       ],
+       "id": "track-materials-engineering-track-0r2"
+      }
+     ],
+     "replaces": [],
+     "focus": [
+      "APPL 462",
+      "APPL 472",
+      "APPL 430",
+      "APPL 463",
+      "APPL 465",
+      "APPL 467"
+     ]
+    }
+   ]
   }
  ]
 }

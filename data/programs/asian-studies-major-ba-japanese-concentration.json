@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-japanese-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -20,22 +20,52 @@
    "id": "r1"
   },
   {
+   "id": "r2",
    "name": "Core Requirements: At least three advanced Japanese courses from the list below",
-   "kind": "credits",
-   "credits": 9,
-   "match": {
-    "text": "At least three advanced Japanese courses from the list below"
-   },
-   "id": "r2"
+   "kind": "choose",
+   "count": 3,
+   "courses": [
+    "JAPN 401",
+    "JAPN 408",
+    "JAPN 410",
+    "JAPN 411",
+    "JAPN 412",
+    "JAPN 414",
+    "JAPN 415",
+    "JAPN 416",
+    "JAPN 417",
+    "JAPN 418",
+    "JAPN 490",
+    "JAPN 590"
+   ]
   },
   {
+   "id": "r3",
    "name": "Core Requirements: At least two culture courses from the list below",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "At least two culture courses from the list below"
-   },
-   "id": "r3"
+   "kind": "choose",
+   "count": 2,
+   "courses": [
+    "ASIA 50",
+    "JAPN 160",
+    "JAPN 162",
+    "ASIA 233",
+    "JAPN 246",
+    "HIST 247",
+    "HIST 271",
+    "JAPN 231",
+    "JAPN 277",
+    "COMM 288",
+    "ASIA 342",
+    "JAPN 375",
+    "CMPL 379",
+    "WGST 380",
+    "JAPN 444",
+    "JAPN 482",
+    "CMPL 483",
+    "WGST 489",
+    "LING 563",
+    "ASIA 692H"
+   ]
   },
   {
    "name": "Core Requirements: One more course that may be from either the advanced Japanese list or the culture list",

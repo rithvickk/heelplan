@@ -155,6 +155,10 @@
   .sem li { padding: 8px 10px; border-radius: 12px; background: #eef6fc; font-size: 14px; border-left: 4px solid var(--blue); }
   .sem li.placeholder { background: #faf6f2; border-left-color: #e0c9b8; color: #5b6675; }
   .sem li small { display: block; color: var(--muted); font-size: 12px; }
+  .sem select.pick { margin-top: 6px; width: 100%; max-width: none; font-size: 13px; padding: 6px 8px; border-radius: 10px; }
+  .sem li .mine { color: var(--ok); font-weight: 600; font-size: 12px; }
+  .focus-card .q { margin-bottom: 18px; }
+  .focus-card .desc { margin: 10px 0 0; }
   details.ideas { margin-top: 6px; font-size: 13px; }
   details.ideas summary { cursor: pointer; color: var(--navy); font-weight: 600; }
   details.ideas ol { margin: 6px 0 2px; padding-left: 20px; display: grid; gap: 6px; }
@@ -163,7 +167,16 @@
   details.ideas a { font-size: 12px; margin-right: 10px; }
   .days { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  /* start: import or manual */
+  /* electives: one row per slot, course + semester */
+  .slot-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--soft); }
+  .slot-row > div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .slot-row:first-of-type { border-top: 0; }
+  .slot-row select { width: 100%; max-width: none; min-width: 0; }
+  .slot-row .mine { margin-left: 6px; }
+  @media (max-width: 640px) { .slot-row { grid-template-columns: 1fr; } }
+
+  /* start: import */
+  button.link { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
   .choice { background: white; border-radius: var(--radius); padding: 26px; border: 2px solid transparent; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); display: flex; flex-direction: column; gap: 10px; }
   .choice.picked { border-color: var(--blue); }
@@ -227,35 +240,30 @@
     <div class="hero">
       <p class="eyebrow">UNC-Chapel Hill course planner</p>
       <h1>Your path to graduation,<br><em>one step at a time.</em></h1>
-      <p class="lede">Answer a few quick questions: no typing, just choices. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
+      <p class="lede">Bring your Tar Heel Tracker: no typing, no checklists. HeelPlan maps every semester you have left, then helps you build next term's schedule.</p>
       <button class="primary big" id="start-btn" type="button">Let's start →</button>
       <div class="how">
-        <div><strong>1 · Import or pick</strong>Drop in your Tar Heel Tracker PDF, or choose everything from menus.</div>
-        <div><strong>2 · Your programs</strong>Every UNC major and minor from the catalog.</div>
-        <div><strong>3 · Your progress</strong>Courses taken, gen eds done, and what's left.</div>
+        <div><strong>1 · Import</strong>Drop in your Tar Heel Tracker PDF: programs, courses, grades and gen eds in one go.</div>
+        <div><strong>2 · Your focus</strong>Choose your concentration, if your major has them.</div>
+        <div><strong>3 · Your progress</strong>What's done and what's left, matched to the UNC catalog.</div>
         <div><strong>4 · Your plan</strong>Semester by semester, plus next term's schedule.</div>
       </div>
       <p class="muted" style="margin-top:28px">Courses and requirements are imported from the <a href="https://catalog.unc.edu/undergraduate/programs-study/" target="_blank" rel="noopener">UNC undergraduate catalog</a> and unverified. This is not an official degree audit.</p>
     </div>
   </section>
 
-  <!-- 1. Start: import a Tar Heel Tracker or enter by hand -->
+  <!-- 1. Start: import a Tar Heel Tracker -->
   <section class="step" id="step-start" data-name="start" data-label="Start">
     <p class="eyebrow">Step 1 · Get started</p>
-    <h2 class="title">How would you like to start?</h2>
-    <p class="lede">Your Tar Heel Tracker already knows your programs, courses, grades and gen eds. Import it to skip most questions, or fill everything in yourself. You can change anything afterwards.</p>
+    <h2 class="title">Import your Tar Heel Tracker</h2>
+    <p class="lede">Your Tracker already knows your programs, courses, grades and gen eds, so HeelPlan starts from it instead of asking.</p>
     <div class="choices">
       <div class="choice" id="choice-import">
         <span class="icon">📄</span>
-        <h3>Import my Tar Heel Tracker</h3>
+        <h3>Choose your Tracker PDF</h3>
         <p>In ConnectCarolina, open Tar Heel Tracker and save the PDF summary, then choose it here. The PDF is read inside your browser, and HeelPlan never stores it.</p>
         <span class="file-btn"><button class="primary" type="button" tabindex="-1">Choose PDF…</button><input type="file" id="tracker-file" accept="application/pdf,.pdf" aria-label="Tar Heel Tracker PDF"></span>
-      </div>
-      <div class="choice" id="choice-manual">
-        <span class="icon">☑️</span>
-        <h3>Enter it myself</h3>
-        <p>Pick your year, programs, completed courses and gen eds from menus and checklists. No typing needed.</p>
-        <button class="secondary" type="button" id="manual-btn" style="align-self:flex-start">Enter it myself →</button>
+        <p class="muted" style="font-size:14px;flex:0">No Tracker handy? <button class="link" type="button" id="sample-btn">Try it with a sample student</button> (made up: a Data Science sophomore).</p>
       </div>
     </div>
     <div id="import-result" style="margin-top:22px"></div>
@@ -289,6 +297,14 @@
     </div>
     <span class="label" style="font-weight:600;color:var(--navy)">Your programs</span>
     <div id="chosen-programs" class="chips"></div>
+  </section>
+
+  <!-- 3b. Concentrations, tracks, options -->
+  <section class="step" id="step-focus" data-name="focus" data-label="Focus">
+    <p class="eyebrow">Step 4 · Your focus</p>
+    <h2 class="title">Which concentration?</h2>
+    <p class="lede">Your major splits into concentrations, tracks or options. Pick yours and the plan uses its courses. Optional pathways only change which electives HeelPlan suggests first.</p>
+    <div id="focus-questions"></div>
   </section>
 
   <!-- 3. Completed courses -->
@@ -327,6 +343,15 @@
     <div class="from-tracker" id="needs-review" hidden></div>
     <div class="summary" id="needs-summary"></div>
     <div id="progress"></div>
+  </section>
+
+  <!-- Electives: choose the course for every open choice, and when to take it -->
+  <section class="step" id="step-electives" data-name="electives" data-label="Electives">
+    <p class="eyebrow">Step 7 · Your electives</p>
+    <h2 class="title">Choose your electives.</h2>
+    <p class="lede">Every slot where your major or minor lets you choose. Pick the course and the semester; HeelPlan fills in anything you leave alone.</p>
+    <div id="elective-notes"></div>
+    <div id="electives"></div>
   </section>
 
   <!-- 5. The plan -->
@@ -413,12 +438,14 @@ const postJson = (path, body) => api(path, {
 
 const GRADES = [["A", "A"], ["A-", "A-"], ["B+", "B+"], ["B", "B"], ["B-", "B-"], ["C+", "C+"],
   ["C", "C"], ["C-", "C-"], ["D+", "D+"], ["D", "D"], ["F", "F"], ["P", "Pass"], ["TR", "AP / transfer / placement"], ["IP", "In progress"]];
-const DEFAULT_PROGRAM = "COMPUTER-SCIENCE-MAJOR-BS";
 // completed: course id -> {grade, credits, title}; open: programs whose course lists are expanded;
 // satisfied: requirements the student marked done ("<program id>:<requirement id>");
 // imported: what came out of a Tar Heel Tracker PDF, if one was imported.
+// concentrations: program id -> {question id: option id, or "" for "not sure yet"};
+// picks: courses the student chose for slots on the plan ({course_id, requirement, term}).
 const state = { programs: [], genEd: null, chosen: [], completed: new Map(), open: new Set(), satisfied: new Set(), imported: null,
-  target: null };  // target: chosen graduation term, or null for "on schedule"
+  target: null,  // target: chosen graduation term, or null for "on schedule"
+  concentrations: {}, picks: [] };
 
 function option(value, text, selected = false) {
   return el("option", { value, textContent: text, selected });
@@ -496,16 +523,17 @@ const STEPS = [...document.querySelectorAll(".step")].map(s => s.dataset.name);
 let current = -1;
 let reached = 0;  // furthest step (index into STEPS) unlocked so far
 
-// After a Tar Heel Tracker import these steps are already answered, so the walkthrough
-// jumps from Start to "Still need". They stay one click away for review.
+// Everything starts from a Tar Heel Tracker import, so these steps are never part of the
+// walkthrough: they are filled in from the Tracker and stay one click away for review.
+// Programs is asked only if the Tracker named none HeelPlan could match.
 function skippedByImport() {
-  if (!state.imported) return new Set();
   const skip = new Set(["about", "taken", "geneds"]);
-  if (state.chosen.length) skip.add("programs");  // no programs matched: still ask
+  if (!state.imported || state.chosen.length) skip.add("programs");
   return skip;
 }
-// The steps this student walks through, in order (welcome excluded).
-const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name));
+// The steps this student walks through, in order (welcome excluded). "Focus" is asked
+// only when a chosen major has concentrations, tracks or options.
+const flow = () => STEPS.slice(1).filter(name => !skippedByImport().has(name) && (name !== "focus" || focusPrograms().length));
 const reviewing = () => current > 0 && skippedByImport().has(STEPS[current]);
 
 function renderStepper() {
@@ -528,7 +556,14 @@ function renderStepper() {
 }
 
 function validate(index) {
+  if (STEPS[index] === "start" && !state.imported) return "Import your Tar Heel Tracker PDF (or try the sample student) to continue.";
   if (STEPS[index] === "programs" && !state.chosen.length) return "Add at least one major or minor.";
+  if (STEPS[index] === "focus") {
+    for (const p of focusPrograms()) {
+      const missing = p.concentrations.find(g => g.required && !(g.id in (state.concentrations[p.id] ?? {})));
+      if (missing) return `Choose a ${missing.label.toLowerCase()} for ${p.name} (or "Not sure yet").`;
+    }
+  }
   return "";
 }
 
@@ -547,8 +582,9 @@ async function show(index) {
   window.scrollTo({ top: 0 });
   if (name === "about" || name === "taken" || name === "needs") renderFromTracker();
   if (name === "about") renderGrad("grad");  // the import card may have changed the goal
-  if (["geneds", "needs", "plan"].includes(name)) await ensurePlan();
+  if (["geneds", "needs", "electives", "plan"].includes(name)) await ensurePlan();
   if (name === "next") renderScheduleCourses();
+  if (name === "focus") renderFocus();
 }
 
 // Step numbers, nav buttons and the stepper, which depend on the current flow.
@@ -564,7 +600,8 @@ function refreshChrome() {
   $("next-btn").hidden = position === steps.length;
   $("next-btn").textContent = reviewing() ? "Done ✓"
     : following === "plan" ? "Build my plan →"
-    : name === "start" && state.imported ? "See what I still need →" : "Next →";
+    : following === "electives" ? "Choose my electives →"
+    : name === "start" && state.imported && following === "needs" ? "See what I still need →" : "Next →";
   $("step-count").textContent = reviewing() ? "Reviewing imported details" : `Step ${position} of ${steps.length}`;
   $("nav-msg").textContent = "";
   renderStepper();
@@ -602,44 +639,116 @@ async function loadPrograms() {
     ...state.programs.filter(p => p.kind === kind).map(p => option(p.id, p.name)));
   fill($("major-pick"), "major", "Choose a major…");
   fill($("minor-pick"), "minor", "Choose a minor…");
-  if (state.programs.some(p => p.id === DEFAULT_PROGRAM)) {
-    state.chosen = [DEFAULT_PROGRAM];
-    state.open.add(DEFAULT_PROGRAM);
-  }
   renderPrograms();
 }
 function addProgram(select) {
   if (select.value && !state.chosen.includes(select.value)) {
     state.chosen.push(select.value);
     state.open.add(select.value);
+    state.picks = [];
   }
   select.value = "";
-  $("nav-msg").textContent = "";
   renderPrograms();
+  refreshChrome();  // a major with concentrations adds the "Focus" step
 }
 function renderPrograms() {
   const byId = new Map(state.programs.map(p => [p.id, p]));
   $("chosen-programs").replaceChildren(...(state.chosen.length ? state.chosen.map(id => el("span", { className: "chip program" },
     byId.get(id)?.name ?? id,
     el("button", { type: "button", title: "Remove", textContent: "×", onclick: () => {
-      state.chosen = state.chosen.filter(x => x !== id); renderPrograms();
+      state.chosen = state.chosen.filter(x => x !== id); state.picks = []; renderPrograms(); refreshChrome();
     } }))) : [el("span", { className: "muted", textContent: "Nothing yet: choose a major above." })]));
   $("taken-programs").replaceChildren(...state.chosen.map(id => {
     const p = byId.get(id);
-    const groups = p.requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
+    // The chosen concentration's courses are part of the checklist too.
+    const chosen = p.concentrations.flatMap(g => g.options.filter(o => o.id === state.concentrations[id]?.[g.id]));
+    const requirements = [...p.requirements, ...chosen.flatMap(o => o.requirements)];
+    const groups = requirements.filter(r => r.courses.length).map(r => el("div", { className: "req-group" },
       el("strong", { textContent: r.name }),
       el("div", { className: "course-checks" }, ...r.courses.map(c => {
         const box = el("input", { type: "checkbox", checked: state.completed.has(c.course_id) });
         box.addEventListener("change", () => toggleCourse(c, box.checked));
         return el("label", {}, box, `${c.course_id}: ${c.title}`);
       }))));
+    const focus = chosen.length ? ` · ${chosen.map(o => o.name).join(", ")}` : "";
     const details = el("details", { className: "program", open: state.open.has(id) },
-      el("summary", { textContent: `${p.name} (${p.catalog_year} catalog)` }), ...groups);
+      el("summary", { textContent: `${p.name}${focus} (${p.catalog_year} catalog)` }), ...groups);
     details.addEventListener("toggle", () => {
       if (details.open) state.open.add(id); else state.open.delete(id);
     });
     return details;
   }));
+}
+
+/* ------------------------------------------- concentrations, tracks, options */
+// Majors the catalog splits into separate programs ("Asian Studies Major, B.A.–Chinese
+// Concentration") share a family; the others list their questions in p.concentrations.
+const familyOf = (p) => p.family ? state.programs.filter(q => q.family === p.family) : [];
+function focusPrograms() {
+  const byId = new Map(state.programs.map(p => [p.id, p]));
+  return state.chosen.map(id => byId.get(id))
+    .filter(p => p && p.kind === "major" && (p.concentrations.length || familyOf(p).length > 1));
+}
+function choosePrograms(oldId, newId) {
+  state.chosen = state.chosen.map(id => id === oldId ? newId : id);
+  delete state.concentrations[oldId];
+  state.open.delete(oldId); state.open.add(newId);
+  state.picks = [];
+  renderPrograms(); renderFocus();
+}
+function answer(programId, groupId, optionId) {
+  state.concentrations[programId] = { ...(state.concentrations[programId] ?? {}), [groupId]: optionId };
+  state.picks = [];  // slots change with the concentration
+  $("nav-msg").textContent = "";
+  renderPrograms(); renderFocus();
+}
+function renderFocus() {
+  $("focus-questions").replaceChildren(...focusPrograms().map(p => {
+    const nodes = [el("h3", { textContent: p.family ?? p.name })];
+    const family = familyOf(p);
+    if (family.length > 1) {
+      const name = `fam-${p.id}`;
+      nodes.push(el("div", { className: "q" },
+        el("span", { className: "label", textContent: "Which one are you in?" }),
+        el("span", { className: "hint", textContent: "The catalog lists these as separate programs of this major." }),
+        el("div", { className: "pills", id: name })));
+    }
+    for (const g of p.concentrations) {
+      const chosen = state.concentrations[p.id]?.[g.id];
+      const steersOnly = g.options.every(o => !o.changes_requirements);
+      const choices = g.options.map(o => [o.id, o.name]);
+      choices.push(["", g.required ? "Not sure yet" : "None"]);
+      const id = `conc-${p.id}-${g.id}`;
+      const picked = g.options.find(o => o.id === chosen);
+      nodes.push(el("div", { className: "q" },
+        el("span", { className: "label", textContent: `${g.label}${g.required ? "" : " (optional)"}` }),
+        el("span", { className: "hint", textContent: steersOnly
+          ? "Your electives come from this list when it has enough courses that count; otherwise its courses go first."
+          : g.required ? "Required by the catalog. Not sure yet? The plan keeps those courses as open slots." : "" }),
+        el("div", { className: "pills", id }),
+        ...(picked?.description ? [el("p", { className: "muted desc", textContent: picked.description })] : [])));
+      queueMicrotask(() => {
+        pills(id, id, choices, chosen ?? (g.required ? null : ""));  // optional: starts at "None"
+        $(id).onchange = (e) => answer(p.id, g.id, e.target.value);
+      });
+    }
+    if (family.length > 1) {
+      queueMicrotask(() => {
+        pills(`fam-${p.id}`, `fam-${p.id}`, family.map(q => [q.id, q.variant]), p.id);
+        $(`fam-${p.id}`).onchange = (e) => choosePrograms(p.id, e.target.value);
+      });
+    }
+    return el("div", { className: "card focus-card" }, ...nodes);
+  }));
+}
+// What the planner gets: only real answers ("Not sure yet" is left out).
+function concentrationAnswers() {
+  const out = {};
+  for (const id of state.chosen) {
+    const answers = Object.entries(state.concentrations[id] ?? {}).filter(([, v]) => v);
+    if (answers.length) out[id] = Object.fromEntries(answers);
+  }
+  return out;
 }
 
 /* ------------------------------------------------------- completed courses */
@@ -703,6 +812,8 @@ function planRequest() {
     completed_courses: completedCourses(),
     satisfied_requirements: [...state.satisfied],
     target_graduation: state.target,
+    concentrations: concentrationAnswers(),
+    picks: state.picks,
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -720,6 +831,7 @@ async function ensurePlan() {
     renderGenEds(plan);
     renderNeeds(plan);
     renderPlan(plan);
+    renderElectives(plan);
   } catch (err) {
     lastPlan = null;
     for (const id of ["needs-lede", "warnings", "geneds"]) $(id).replaceChildren(el("span", { className: "error", textContent: err.message }));
@@ -818,12 +930,90 @@ function renderPlan(plan) {
   $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })), ...fix);
   $("semesters").replaceChildren(...plan.semesters.map(s => {
     const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
-      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}${i.flexible && i.credits ? " (swappable)" : ""}`,
-      el("small", { textContent: i.reasons.join("; ") }), ...ideas(i)));
+      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}`,
+      ...(isPick(i) ? [" ", el("span", { className: "mine", textContent: "✓ your pick" })] : []),
+      el("small", { textContent: i.reasons.join("; ") }), ...picker(i, s.term), ...ideas(i)));
     return el("div", { className: "sem" },
       el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
       el("ul", {}, ...items));
   }));
+}
+
+// The Electives step: every major/minor slot with a choice, grouped by requirement, each
+// with a course menu and a semester menu. Gen eds and free electives keep their menus
+// in the plan itself.
+function renderElectives(plan) {
+  const names = new Map(plan.progress.flatMap(p => p.requirements.map(r => [`${p.program_id}:${r.id}`, [p.name, r.name]])));
+  const genEd = state.genEd?.id;
+  // Requirements with a choice (a course has alternatives, or the student picked one);
+  // every course planned for them gets a row, so each can be moved to another semester.
+  const items = plan.semesters.flatMap(sem => sem.items.map(item => ({ item, term: sem.term })));
+  const choosable = new Set(items.filter(({ item }) => item.requirement && item.requirement !== "free-elective"
+    && !item.requirement.startsWith(`${genEd}:`) && (item.alternatives?.length || isPick(item) || (item.flexible && item.course_id)))
+    .map(({ item }) => item.requirement));
+  const groups = new Map();
+  for (const slot of items) {
+    if (!choosable.has(slot.item.requirement)) continue;
+    if (!groups.has(slot.item.requirement)) groups.set(slot.item.requirement, []);
+    groups.get(slot.item.requirement).push(slot);
+  }
+  const terms = plan.semesters.map(s => s.term);
+  $("elective-notes").replaceChildren(...plan.warnings.filter(w => w.startsWith("You picked") || w.includes("doesn't count toward"))
+    .map(w => el("p", { className: "warn", textContent: "⚠ " + w })));
+  if (!groups.size) {
+    $("electives").replaceChildren(el("div", { className: "card" }, el("p", { className: "muted",
+      textContent: "Nothing to choose: every course left in your programs is required, so the plan already has them all." })));
+    return;
+  }
+  $("electives").replaceChildren(...[...groups].map(([req, slots]) => el("div", { className: "card" },
+    el("h3", { textContent: names.get(req)?.[1] ?? req }),
+    el("p", { className: "muted", style: "margin-top:-4px", textContent: `${names.get(req)?.[0] ?? ""} · ` + (slots.some(x => x.item.alternatives?.length || isPick(x.item))
+      ? `${slots.length} to choose` : "set by your concentration; choose when to take each") }),
+    ...slots.map(({ item, term }) => slotRow(item, term, terms)))));
+}
+function slotRow(item, term, terms) {
+  const course = el("select", { ariaLabel: `Course for ${item.label}`, disabled: !item.alternatives?.length && !isPick(item),
+    title: item.alternatives?.length ? "" : "The only course that fits here; you can still choose the semester" },
+    item.course_id ? option(item.course_id, `${shorten(item.label, 70)} · ${item.credits} cr`) : option("", "Choose a course…"),
+    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
+    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 56)} · ${a.credits} cr`)));
+  const when = el("select", { ariaLabel: `Semester for ${item.label}`, disabled: !item.course_id },
+    ...terms.map(t => option(t, t)));
+  when.value = term;
+  course.addEventListener("change", () => course.value && chooseForSlot(item, when.value, course.value === "@auto" ? null : course.value));
+  when.addEventListener("change", () => chooseForSlot(item, when.value, item.course_id));
+  return el("div", { className: "slot-row" },
+    el("div", {}, course, ...(isPick(item) ? [el("span", { className: "mine", textContent: "✓ your pick" })] : [])),
+    when);
+}
+
+// A dropdown on every slot with a choice: an elective, a gen ed, a free elective.
+const isPick = (item) => item.course_id && state.picks.some(p => p.course_id === item.course_id);
+function picker(item, term) {
+  if (!item.alternatives?.length && !isPick(item)) return [];
+  const label = item.kind === "course" ? `Swap ${item.course_id} for…` : "Choose a course for this slot…";
+  const select = el("select", { className: "pick no-print", title: label, ariaLabel: `${label} (${term})` },
+    option("", label),
+    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
+    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 48)} · ${a.credits} cr`)));
+  select.addEventListener("change", () => select.value && chooseForSlot(item, term, select.value === "@auto" ? null : select.value));
+  return [select];
+}
+async function chooseForSlot(item, term, courseId) {
+  const requirement = !item.requirement || item.requirement === "free-elective" ? null : item.requirement;
+  if (requirement) {
+    // Keep the slot's other courses where they are, so only this one changes.
+    for (const sem of lastPlan.semesters) for (const other of sem.items) {
+      if (other !== item && other.course_id && other.requirement === requirement && !isPick(other)) {
+        state.picks.push({ course_id: other.course_id, requirement, term: sem.term });
+      }
+    }
+  }
+  if (item.course_id) state.picks = state.picks.filter(p => p.course_id !== item.course_id);
+  if (courseId) state.picks.push({ course_id: courseId, requirement, term });
+  const y = window.scrollY;
+  await ensurePlan();
+  window.scrollTo({ top: y });
 }
 
 async function showDelay() {
@@ -886,9 +1076,9 @@ async function trackerText(file) {
 async function importTracker(file) {
   const out = $("import-result");
   $("choice-import").classList.add("picked");
-  out.replaceChildren(el("p", { className: "muted", textContent: `Reading ${file.name}…` }));
+  out.replaceChildren(el("p", { className: "muted", textContent: file ? `Reading ${file.name}…` : "Loading the sample student…" }));
   try {
-    const text = await trackerText(file);
+    const text = file ? await trackerText(file) : $("sample-tracker").textContent.trim();
     const data = await postJson("/tracker/import", { text });
     if (!data.completed_courses.length && !data.programs.length) throw new Error(data.notes[0] || "Nothing found in that PDF.");
     applyImport(data);
@@ -896,7 +1086,7 @@ async function importTracker(file) {
   } catch (err) {
     $("choice-import").classList.remove("picked");
     out.replaceChildren(el("p", { className: "error", textContent: `Couldn't read that PDF: ${err.message}` }),
-      el("p", { className: "muted", textContent: "You can still enter everything yourself." }));
+      el("p", { className: "muted", textContent: "Make sure it's the PDF summary saved from Tar Heel Tracker in ConnectCarolina, then try again." }));
   }
 }
 
@@ -932,7 +1122,8 @@ function renderImportSummary(data) {
     el("div", { className: "q" }, el("span", { className: "label", textContent: "When do you want to graduate?" }),
       el("div", { className: "pills", id: "grad-import" })),
     el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
-    el("button", { type: "button", className: "primary", textContent: "See what I still need →", onclick: next })));
+    el("button", { type: "button", className: "primary", onclick: next,
+      textContent: focusPrograms().length ? "Choose your concentration →" : "See what I still need →" })));
   renderGrad("grad-import");
   refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
 }
@@ -1097,13 +1288,7 @@ async function showInsight() {
 fillStaticPickers();
 renderCompleted();
 $("start-btn").addEventListener("click", () => { reached = Math.max(reached, 1); location.hash = "start"; });
-$("manual-btn").addEventListener("click", () => {
-  // Switching to manual keeps anything already imported, but walks every step.
-  state.imported = null;
-  $("import-result").replaceChildren();
-  $("choice-import").classList.remove("picked");
-  go("about");
-});
+$("sample-btn").addEventListener("click", () => importTracker(null));
 $("tracker-file").addEventListener("change", e => { if (e.target.files[0]) importTracker(e.target.files[0]); e.target.value = ""; });
 $("next-btn").addEventListener("click", next);
 $("back-btn").addEventListener("click", back);
@@ -1124,6 +1309,49 @@ loadSections().catch(e => $("insight").replaceChildren(el("p", { className: "err
 // Answers live in memory only, so a reload always starts at the welcome slide.
 if (location.hash && location.hash !== "#welcome") history.replaceState(null, "", location.pathname + location.search);
 show(0);
+</script>
+<!-- A made-up student (not a real person), laid out the way pdf.js reads a Tracker PDF. -->
+<script type="text/plain" id="sample-tracker">
+Tar Heel Tracker
+Sample Student 000000000
+01-DEC-26 10:00 AM Degree Requirement Stats
+Requirement Required Completed Remaining In Progress
+Program Requirement 2.000 3.400
+Term Minimum Degree Hours 120 31 89 15
+Undergraduate Career 2025 Fall
+Minimum 45 Hours at UNC 45 31 14 15
+AS Bachelor Program 2025 Fall
+Data Science (BA) Major 2025 Fall
+Catalog Year 2025-2026 (Expand for Important Advisement Report
+Satisfied: Global Limits
+∆ Not Satisfied : In-Progress Courses
+DATA 120 FOUNDATIONS OF DATA SCI 3.00 2026 Fall
+STOR 155 INTRO DATA MODELS 3.00 2026 Fall
+COMP 210 DATA STRUCTURES 3.00 2026 Fall
+ECON 101 INTRO TO ECONOMICS 4.00 2026 Fall
+COMM 120 INTRO INTERPERSONAL 2.00 2026 Fall
+Satisfied: First-Year Foundations
+∆ Satisfied: ENGL 105 or ENGL 105i
+· Courses: 1 required, 1 taken, 0 needed
+ENGL 105 ENG COMP & RHETORIC 3.00 2025 Fall A-
+∆ Satisfied: First Year Seminar or Launch
+ENEC 89 FYS: SPECIAL TOPICS 3.00 2025 Fall A
+∆ Satisfied: College Thriving
+IDST 101 COLLEGE THRIVING 1.00 2025 Fall A
+∆ Satisfied: Quantitative Reasoning
+MATH 231 CALC FUNC ONE VAR I 4.00 2025 Fall B+
+∆ Satisfied: Aesthetic and Interpretive Analysis
+ARTH 151 HIST WEST ART I 3.00 2026 Spr A-
+∆ Not Satisfied : Research and Discovery
+· Courses: 1 required, 0 taken, 1 needed
+Page 1 of 2
+Tar Heel Tracker
+∆ Satisfied: Ways of Knowing
+COMP 110 INTRO PROGRAMMING 3.00 2025 Fall A
+∆ Satisfied: Power, Difference, and Inequality
+SOCI 101 SOCIOLOGICAL PERSPECTIVES 3.00 2026 Spr B
+MATH 232 CALC FUNC ONE VAR II 4.00 2026 Spr B
+DATA 110 INTRO TO DATA SCIENCE 3.00 2026 Spr A-
 </script>
 </body>
 </html>

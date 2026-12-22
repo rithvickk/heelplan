@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/information-science-major-bs/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -33,13 +33,70 @@
    "id": "r2"
   },
   {
+   "id": "r3",
    "name": "Core Requirements: A coherent set of five or more electives, selected from the list below, equaling 15 credit hours",
-   "kind": "credits",
-   "credits": 15,
-   "match": {
-    "text": "A coherent set of five or more electives, selected from the list below, equaling 15 credit hours"
-   },
-   "id": "r3"
+   "kind": "choose",
+   "count": 5,
+   "courses": [
+    "APPL 101",
+    "BIOS 511",
+    "BUSI 410",
+    "BUSI 520",
+    "COMM 140",
+    "COMM 150",
+    "COMM 431",
+    "COMM 450",
+    "COMM 636",
+    "COMP 126",
+    "COMP 210",
+    "COMP 211",
+    "COMP 283",
+    "COMP 301",
+    "COMP 311",
+    "COMP 380",
+    "COMP 426",
+    "COMP 431",
+    "ECON 400",
+    "ECON 470",
+    "ENGL 117",
+    "ENGL 482",
+    "GEOG 215",
+    "GEOG 370",
+    "GEOG 477",
+    "GEOG 491",
+    "GEOG 591",
+    "MATH 381",
+    "MEJO 182",
+    "MEJO 187",
+    "MEJO 433",
+    "MEJO 445",
+    "MEJO 482",
+    "MEJO 484",
+    "MEJO 487",
+    "MEJO 581",
+    "MEJO 582",
+    "MEJO 583",
+    "MEJO 585",
+    "MUSC 239",
+    "PHIL 143",
+    "PHYS 633",
+    "PLCY 460",
+    "POLI 281",
+    "PSYC 180",
+    "PSYC 210",
+    "PSYC 230",
+    "PSYC 330",
+    "SOCI 318",
+    "STOR 120",
+    "STOR 151",
+    "STOR 155",
+    "STOR 215",
+    "STOR 305",
+    "STOR 320",
+    "STOR 435",
+    "STOR 455",
+    "STOR 565"
+   ]
   }
  ]
 }

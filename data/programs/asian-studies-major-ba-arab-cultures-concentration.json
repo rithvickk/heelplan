@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/asian-studies-major-ba-arab-cultures-concentration/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -41,13 +41,56 @@
    "id": "r3"
   },
   {
+   "id": "r4",
    "name": "Core Requirements: Four Arabic literature and culture courses (list below)",
-   "kind": "credits",
-   "credits": 12,
-   "match": {
-    "text": "Four Arabic literature and culture courses (list below)"
-   },
-   "id": "r4"
+   "kind": "choose",
+   "count": 4,
+   "courses": [
+    "ARAB 211",
+    "ANTH 214",
+    "ARAB 255",
+    "WGST 329",
+    "ARAB 337",
+    "ANTH 354",
+    "CMPL 359",
+    "ARAB 407",
+    "ARAB 408",
+    "ARAB 409",
+    "ARAB 410",
+    "PWAD 425",
+    "ANTH 432",
+    "ARAB 434",
+    "CMPL 442",
+    "ARAB 453",
+    "PWAD 462",
+    "WGST 471",
+    "ASIA 692H",
+    "GEOG 59",
+    "HIST 138",
+    "HIST 139",
+    "RELI 180",
+    "RELI 181",
+    "RELI 185",
+    "HIST 276",
+    "PWAD 277",
+    "ASIA 279",
+    "SOCI 419",
+    "PWAD 435",
+    "CMPL 535",
+    "GEOG 448",
+    "RELI 480",
+    "ASIA 485",
+    "ASIA 486",
+    "HIST 536",
+    "WGST 537",
+    "HIST 538",
+    "RELI 581",
+    "RELI 582",
+    "RELI 584",
+    "ASIA 587",
+    "FREN 617",
+    "RELI 681"
+   ]
   },
   {
    "name": "Additional Requirements: Arabic through level 4",

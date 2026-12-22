@@ -8,6 +8,8 @@ Cleanup after parsing (catalog text is messy):
   are dropped (they're usually discontinued or graduate courses);
 - prerequisite cycles (caused by misread "pre- or corequisite" sentences) are broken
   by dropping the edge that closes the cycle;
+- tables after the main one (concentrations, tracks, "see list below" lists) are
+  read as described by hand in src/heelplan/ingest/unc_concentrations.py;
 - every record is validated with the app's own loader before anything is written.
 The hand-written gen-ed program (gened_ideas_*.json) is kept.
 """
@@ -26,10 +28,12 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from heelplan.ingest.json_loader import parse_course, parse_program  # noqa: E402
 from heelplan.ingest.unc_catalog import (  # noqa: E402
+    page_sections,
     parse_course_page,
     parse_program_page,
     refine_text_requirement,
 )
+from heelplan.ingest.unc_concentrations import SPECS, apply_spec  # noqa: E402
 from heelplan.prerequisites.graph import DependencyGraph  # noqa: E402
 
 CACHE = ROOT / ".cache" / "unc-catalog"
@@ -116,41 +120,72 @@ def _number_key(number: str) -> tuple[int, str]:
     return (int(match.group()) if match else 0, number)
 
 
+def finish_requirements(
+    raw_requirements: list[dict[str, Any]], home: str | None, known: set[str]
+) -> list[dict[str, Any]]:
+    """Refine text rules, drop unknown courses, and drop what's left with nothing to check."""
+    subjects = {c.split()[0] for c in known}
+    requirements = []
+    for original in raw_requirements:
+        subject = original.get("match", {}).get("subject")
+        if subject and subject not in subjects:
+            # "Three Tier II studio courses" read as a subject "II": keep the wording only
+            n = original.get("count") or 1
+            original = {
+                "id": original["id"],
+                "name": original["name"],
+                "kind": "credits",
+                "credits": 3 * n,
+                "match": {"text": original["name"].split(": ", 1)[-1]},
+            }
+        req = refine_text_requirement(original, home, subjects)
+        if req is None:
+            continue
+        if "courses" in req:
+            req["courses"] = [c for c in req["courses"] if c in known]
+            # A list with a subject rule ("COMP 311 or COMP 420+") can't run out of options.
+            open_rule = bool(req.get("match", {}).get("subject"))
+            if not req["courses"] and not open_rule:
+                continue
+            if req["kind"] == "choose" and not open_rule:
+                req["count"] = min(req["count"], len(req["courses"]))
+        if "match" in req and "exclude" in req["match"]:
+            req["match"]["exclude"] = [c for c in req["match"]["exclude"] if c in known]
+        requirements.append(req)
+    return requirements
+
+
 def load_programs(known: set[str]) -> list[dict[str, Any]]:
     programs = []
     for page in sorted(CACHE.glob("undergraduate__programs-study__*.html")):
         slug = page.stem.removeprefix("undergraduate__programs-study__")
         if not slug:
             continue
-        raw = parse_program_page(page.read_text(encoding="utf-8"), slug)
+        html = page.read_text(encoding="utf-8")
+        raw = parse_program_page(html, slug)
         if raw is None:
             print(f"  skip program {slug}: no requirements table")
             continue
-        requirements = []
-        subjects = {c.split()[0] for c in known}
+        if slug in SPECS:
+            for problem in apply_spec(raw, page_sections(html), SPECS[slug], known):
+                print(f"  {slug}: {problem}")
         home = Counter(
             c.split()[0]
             for r in raw["requirements"]
             if r.get("kind") == "all"
             for c in r.get("courses", [])
         ).most_common(1)
-        for original in raw["requirements"]:
-            req = refine_text_requirement(original, home[0][0] if home else None, subjects)
-            if req is None:
-                continue
-            if "courses" in req:
-                req["courses"] = [c for c in req["courses"] if c in known]
-                # A list with a subject rule ("COMP 311 or COMP 420+") can't run out of options.
-                open_rule = bool(req.get("match", {}).get("subject"))
-                if not req["courses"] and not open_rule:
-                    continue
-                if req["kind"] == "choose" and not open_rule:
-                    req["count"] = min(req["count"], len(req["courses"]))
-            if "match" in req and "exclude" in req["match"]:
-                req["match"]["exclude"] = [c for c in req["match"]["exclude"] if c in known]
-            requirements.append(req)
-        raw["requirements"] = requirements
-        if not requirements:
+        home_subject = home[0][0] if home else None
+        raw["requirements"] = finish_requirements(raw["requirements"], home_subject, known)
+        for group in raw.get("concentrations", []):
+            for option in group["options"]:
+                option["requirements"] = finish_requirements(
+                    option["requirements"], home_subject, known
+                )
+                option["focus"] = [c for c in option["focus"] if c in known]
+                base_ids = {r["id"] for r in raw["requirements"]}
+                option["replaces"] = [r for r in option["replaces"] if r in base_ids]
+        if not raw["requirements"] and not raw.get("concentrations"):
             print(f"  skip program {slug}: no usable requirements")
             continue
         try:
@@ -167,7 +202,16 @@ def keep_undergraduate(
     courses: list[dict[str, Any]], programs: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
     """Drop graduate-only courses (700+) unless a program lists them, to keep data small."""
-    referenced = {c for p in programs for r in p["requirements"] for c in r.get("courses", [])}
+    referenced = {
+        c
+        for p in programs
+        for reqs in [
+            p["requirements"],
+            *(o["requirements"] for g in p.get("concentrations", []) for o in g["options"]),
+        ]
+        for r in reqs
+        for c in r.get("courses", [])
+    }
     kept = [c for c in courses if _number_key(c["number"])[0] < 700 or course_id(c) in referenced]
     known = {course_id(c) for c in kept}
     for raw in kept:

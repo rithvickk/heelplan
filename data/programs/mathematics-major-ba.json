@@ -7,7 +7,7 @@
  "status": "draft",
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/mathematics-major-ba/",
  "notes": [
-  "Imported automatically from the UNC catalog and not verified. Optional concentration or emphasis tables are not included. Confirm every requirement with the catalog and your advisor."
+  "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor."
  ],
  "requirements": [
   {
@@ -58,6 +58,79 @@
     "MATH 235"
    ],
    "id": "r5"
+  }
+ ],
+ "concentrations": [
+  {
+   "id": "focus",
+   "label": "Suggested focus",
+   "required": false,
+   "options": [
+    {
+     "id": "pure-mathematics",
+     "name": "Pure Mathematics",
+     "description": "These courses provide a solid theoretical understanding of central mathematics and excellent preparation for graduate study in mathematics or the mathematical sciences.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "MATH 521",
+      "MATH 522",
+      "MATH 577",
+      "MATH 578"
+     ]
+    },
+    {
+     "id": "mathematical-economics",
+     "name": "Mathematical Economics",
+     "description": "Suitable for students planning to go on to graduate school in economics or a related area, or pursue a career in economics, business, or finance. Note: With three more ECON courses numbered above 400, the requirements for the B.A. in economics could also be satisfied.",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "ECON 101",
+      "ECON 410",
+      "ECON 420",
+      "ECON 510",
+      "ECON 511",
+      "ECON 520",
+      "MATH 521",
+      "MATH 522",
+      "MATH 524",
+      "MATH 535",
+      "MATH 550",
+      "MATH 555",
+      "MATH 564",
+      "STOR 435",
+      "STOR 555",
+      "ECON 400",
+      "MATH 347",
+      "MATH 577"
+     ]
+    },
+    {
+     "id": "future-high-school-teachers",
+     "name": "Future High School Teachers",
+     "description": "",
+     "requirements": [],
+     "replaces": [],
+     "focus": [
+      "MATH 231",
+      "MATH 232",
+      "MATH 233",
+      "MATH 381",
+      "MATH 383",
+      "MATH 534",
+      "MATH 535",
+      "MATH 548",
+      "MATH 550",
+      "MATH 347",
+      "MATH 577",
+      "MATH 521",
+      "MATH 533",
+      "MATH 551",
+      "STOR 155"
+     ]
+    }
+   ]
   }
  ]
 }

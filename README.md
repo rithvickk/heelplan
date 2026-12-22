@@ -6,11 +6,12 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 **A course-planning assistant for UNC Chapel Hill students.** Import your Tar Heel Tracker
-PDF, or pick your majors and minors from every program in the
-[UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/), tick the courses and
-IDEAs gen eds you've finished, and choose your grades: no typing needed. HeelPlan builds a semester-by-semester plan to
-graduation, shows what slips if you delay a course, finds every conflict-free weekly
-schedule for next term, and helps you get into full classes.
+PDF and HeelPlan reads your programs, courses, grades and IDEAs gen eds, matches them to
+every program in the [UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/),
+asks for your concentration, and builds a semester-by-semester plan to graduation where you
+can swap any open slot for the course you want. It also shows what slips if you delay a
+course, finds every conflict-free weekly schedule for next term, and helps you get into
+full classes. No Tracker? The demo has a made-up sample student.
 
 ### ▶ [Try the live demo](https://rithvickk.github.io/heelplan/)
 
@@ -21,22 +22,23 @@ everything happens locally and nothing you enter leaves your device
 
 ![Welcome slide of the step-by-step planner](docs/images/welcome.png)
 
-The planner is an eight-step walkthrough, one question per screen: **import your Tar Heel
-Tracker or start fresh → about you → programs → courses taken → gen eds → what you still
-need → your plan → next semester's schedule**. Import a Tracker and it's four: the
-pre-filled steps are skipped, one click away if you want to review them.
+The planner is a short walkthrough, one screen at a time: **import your Tar Heel Tracker →
+choose your concentration (only if your major has them) → what you still need → choose your
+electives and when to take them → your plan → next semester's schedule**. Your year, programs, courses and gen eds come from the Tracker;
+they are one click away if something needs correcting
+([why Tracker-only](docs/adr/0012-tracker-only-start.md)).
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/start.png" alt="Step 1: import a Tar Heel Tracker PDF or enter everything by hand"></td>
-<td width="50%"><img src="docs/images/about.png" alt="Step 2: year, start term and course load as tap-to-choose pills"></td>
+<td width="50%"><img src="docs/images/start.png" alt="Step 1: import a Tar Heel Tracker PDF, or try a made-up sample student"></td>
+<td width="50%"><img src="docs/images/focus.png" alt="Step 2: choose your concentration; the catalog's description appears under the choice"></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/taken.png" alt="Step 4: tick completed courses grouped by requirement"></td>
-<td width="50%"><img src="docs/images/geneds.png" alt="Step 5: IDEAs in Action checklist; green ones are already covered by courses"></td>
+<td width="50%"><img src="docs/images/needs.png" alt="Step 3: every requirement still to complete, with the courses left and a Mark done button"></td>
+<td width="50%"><img src="docs/images/electives.png" alt="Step 4: for each elective requirement, choose the course and the semester"></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/needs.png" alt="Step 6: every requirement still to complete, with the courses left and a Mark done button"></td>
+<td colspan="2"><img src="docs/images/pick.png" alt="Your plan: a drop-down on every open slot to swap the course"></td>
 </tr>
 </table>
 
@@ -60,7 +62,8 @@ pre-filled steps are skipped, one click away if you want to review them.
 | 🗓️ | **Your graduation goal**: pick when you want to finish; if the plan can't make it, HeelPlan finds the lightest credit load that does | The planner re-plans at heavier loads up to 18 credits and offers the fix as one button ([ADR 0008](docs/adr/0008-graduation-goal.md)) |
 | 💡 | **Course ideas for every open slot**: gen eds, electives and fillers come with real courses you could take, best double-dippers first, each with a Rate My Professors search and catalog link | Planner step 6 ranks takeable courses per slot ([ADR 0009](docs/adr/0009-course-ideas-and-rmp-links.md)) |
 | 🗓️ | **Real Spring 2027 sections**: every course's sections, times and open seats from UNC's public Class Search, in the schedule builder and in course ideas | A polite importer that never reads what UNC chose not to publish ([ADR 0010](docs/adr/0010-public-class-search.md)) |
-| ☑️ | **Pick, don't type**: a step-by-step walkthrough with tap-to-choose pills, course checkboxes grouped by requirement, grade menus | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
+| 🎯 | **Concentrations and your own picks**: choose your concentration, track or pathway (34 majors, 175 options), then choose each elective and the semester you'll take it; a pathway that can cover your electives narrows them to its own courses | Hand-reviewed spec of every catalog table; the planner schedules your picks first ([ADR 0011](docs/adr/0011-concentrations-and-course-picks.md)) |
+| ☑️ | **No typing**: everything starts from the Tracker; the rest is tap-to-choose pills and drop-downs | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Generated plan with a what-if delay analysis](docs/images/plan.png)
 

@@ -147,16 +147,74 @@
   .req .mini { flex: none; align-self: center; font: inherit; font-size: 12px; font-weight: 600; border: 1.5px solid var(--line); background: white; color: var(--navy); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
   .req .mini:hover { border-color: var(--navy); }
 
-  .semesters { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-  .sem { background: white; border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); }
-  .sem h3 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-  .sem h3 span:last-child { font-size: 13px; color: var(--muted); font-weight: 500; }
-  .sem ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-  .sem li { padding: 8px 10px; border-radius: 12px; background: #eef6fc; font-size: 14px; border-left: 4px solid var(--blue); }
-  .sem li.placeholder { background: #faf6f2; border-left-color: #e0c9b8; color: #5b6675; }
-  .sem li small { display: block; color: var(--muted); font-size: 12px; }
-  .sem select.pick { margin-top: 6px; width: 100%; max-width: none; font-size: 13px; padding: 6px 8px; border-radius: 10px; }
-  .sem li .mine { color: var(--ok); font-weight: 600; font-size: 12px; }
+  /* plan: stat tiles */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 6px 0 18px; }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { padding: 12px 14px; } .stat .v { font-size: 18px; } .stat .s { font-size: 12px; }
+    .plan-bar { flex-direction: column; align-items: stretch; }
+    .year-tabs { justify-content: space-between; }
+  }
+  .stat { background: white; border-radius: 18px; padding: 14px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); }
+  .stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .stat .v { font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 2px; letter-spacing: -.01em; }
+  .stat .s { font-size: 13px; color: var(--muted); }
+  .stat.ok .v { color: var(--ok); } .stat.bad .v { color: var(--bad); }
+  .stat .track { height: 8px; border-radius: 999px; background: var(--soft); margin-top: 8px; overflow: hidden; display: flex; }
+  .stat .track b { background: var(--navy); } .stat .track u { background: #9cc8e8; }
+  details.notes { background: var(--warn-bg); border-radius: 16px; padding: 10px 16px; margin-bottom: 18px; }
+  details.notes summary { cursor: pointer; font-weight: 600; color: #5c4400; font-size: 14px; }
+  details.notes p { margin: 8px 0 0; font-size: 14px; color: #5c4400; }
+  #load-fix { margin-bottom: 18px; }
+  /* plan: year tabs + legend */
+  .plan-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .year-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: white; padding: 5px; border-radius: 999px; box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }
+  .year-tabs button { border: 0; background: transparent; font: inherit; cursor: pointer; border-radius: 999px; padding: 7px 14px; color: var(--muted); display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+  .year-tabs button b { font-size: 14px; color: var(--navy); font-weight: 600; }
+  .year-tabs button small { font-size: 11px; }
+  .year-tabs button:hover { background: var(--soft); }
+  .year-tabs button[aria-selected="true"] { background: var(--navy); color: #c9d6e8; }
+  .year-tabs button[aria-selected="true"] b { color: white; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .major { --c: #4b9cd3; } .gened { --c: #2fa86a; } .elective { --c: #e0a030; } .prereq { --c: #8a94a6; }
+  .legend i, .course::before { background: var(--c); }
+  /* plan: semesters */
+  .year-block + .year-block { margin-top: 26px; }
+  .year-block > h3 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+  .semesters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+  .sem.ghost { background: transparent; box-shadow: none; border: 2px dashed #e6dcd4; display: grid; place-content: center; text-align: center; min-height: 160px; color: var(--muted); }
+  .sem.ghost h3 { justify-content: center; color: var(--muted); margin: 0 0 4px; }
+  @media (max-width: 700px) { .sem.ghost { display: none; } }
+  .sem { background: white; border-radius: 20px; padding: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .05); }
+  .sem h3 { display: flex; justify-content: space-between; align-items: center; margin: 2px 4px 12px; font-size: 17px; }
+  .sem h3 .cr { font-size: 12px; font-weight: 600; color: var(--navy); background: var(--soft); border-radius: 999px; padding: 3px 10px; }
+  .sem h3 .cr.heavy { background: var(--warn-bg); color: var(--warn); }
+  .sem ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .course { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center;
+    padding: 9px 10px 9px 18px; border-radius: 14px; background: #f8fafc; transition: background .15s ease; }
+  .course::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; }
+  .course:hover { background: #f1f5fa; }
+  .course .code { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .course .name { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .course .top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .course .side { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .course .cr { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .course .tag { font-size: 11px; font-weight: 700; color: var(--ok); background: var(--ok-bg); border-radius: 999px; padding: 1px 8px; }
+  .course .tag.twice { color: #6941c6; background: #f0ebff; }
+  .course .tags { display: flex; gap: 4px; }
+  .course.open { background: white; border: 1.5px dashed #d8dee8; }
+  .course.open .code { font-weight: 600; font-size: 13px; color: #475467; }
+  /* a small chip that is really a <select>: native menu, keyboard and screen readers */
+  .course .chip-menu { position: relative; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600;
+    color: var(--navy); background: white; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  .course .chip-menu:hover { border-color: var(--blue); }
+  .course .chip-menu:focus-within { outline: 3px solid rgba(75, 156, 211, .35); }
+  .course .chip-menu select { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; max-width: none; padding: 0; }
+  .course.open .chip-menu { background: var(--blue); border-color: var(--blue); color: white; }
+  .course .links { grid-column: 1 / -1; display: none; gap: 10px; font-size: 12px; margin-top: 2px; }
+  .course:hover .links, .course:focus-within .links { display: flex; }
   .focus-card .q { margin-bottom: 18px; }
   .focus-card .desc { margin: 10px 0 0; }
   details.ideas { margin-top: 6px; font-size: 13px; }
@@ -225,6 +283,8 @@
     body { background: white; }
     .step { display: none !important; } #step-plan { display: block !important; animation: none; }
     .sem { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .year-block { display: block !important; }
+    .course select.change { display: none; }
   }
 </style>
 </head>
@@ -360,9 +420,16 @@
     <p class="eyebrow">Step 7 · Your plan</p>
     <h2 class="title">Your semester-by-semester plan.</h2>
     <p class="disclaimer" id="disclaimer"></p>
-    <div class="summary" id="summary"></div>
+    <div class="stats" id="summary"></div>
     <div id="warnings"></div>
-    <div class="semesters" id="semesters"></div>
+    <div class="plan-bar no-print">
+      <div class="year-tabs" id="year-tabs" role="tablist" aria-label="School years"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="major"></i>Major</span><span><i class="gened"></i>Gen ed</span>
+        <span><i class="elective"></i>Elective</span><span><i class="prereq"></i>Prerequisite</span>
+      </div>
+    </div>
+    <div id="semesters"></div>
     <div class="card no-print" style="margin-top:24px">
       <h3>What if I delay a course?</h3>
       <p class="muted" style="margin-top:-4px">Push one course back a semester and see everything that slips with it.</p>
@@ -912,34 +979,138 @@ function ideas(item) {
         textContent: "Also counts for: " + o.also_counts.map(n => n.split(": ").pop()).join(", ") })] : []),
       el("small", {}, link(rmpUrl(o.course_id), "Rate My Professors ↗"), link(catalogUrl(o.course_id), "Catalog ↗"))))))];
 }
+let planTab = 0;  // which school year is showing (kept across re-plans); -1 = all years
+const CLASS_NAMES = ["First-year", "Sophomore", "Junior", "Senior"];
+// A term's school year starts in the fall: Spring 2027 belongs to 2026-27.
+const yearOf = (term) => { const [season, year] = term.split(" "); return season === "Fall" ? +year : +year - 1; };
+
 function renderPlan(plan) {
   lastPlan = plan;
   const planned = plan.semesters.flatMap(s => s.items.filter(i => i.course_id).map(i => i.course_id));
   $("delay-course").replaceChildren(...planned.map(c => option(c, c)));
   $("delay-result").replaceChildren();
   $("disclaimer").textContent = plan.disclaimer;
-  $("summary").replaceChildren(
-    el("span", { className: "pill " + (plan.on_track ? "ok" : "bad"), textContent: plan.on_track ? "On track" : "Needs attention" }),
-    el("span", { className: "pill", textContent: `Earned: ${plan.credits_earned} cr` }),
-    el("span", { className: "pill", textContent: `Projected: ${plan.projected_total_credits} / 120 cr` }),
-    el("span", { className: "pill", textContent: `Graduates: ${plan.projected_graduation ?? "now!"} (goal ${plan.expected_graduation})` }),
-  );
+  renderStats(plan);
   const fix = plan.suggested_max_credits
     ? [el("button", { type: "button", className: "primary", id: "load-fix",
         textContent: `Use ${plan.suggested_max_credits} credits per semester`,
         onclick: () => { choosePill("max", "max", String(plan.suggested_max_credits)); ensurePlan(); } })]
     : [];
-  $("warnings").replaceChildren(...plan.warnings.map(w => el("p", { className: "warn", textContent: "⚠ " + w })), ...fix);
+  $("warnings").replaceChildren(...(plan.warnings.length ? [el("details", { className: "notes", open: !plan.on_track },
+    el("summary", { textContent: `⚠ ${plan.warnings.length} thing${plan.warnings.length > 1 ? "s" : ""} to check` }),
+    ...plan.warnings.map(w => el("p", { textContent: w })))] : []), ...fix);
+
+  // Group semesters into school years: one tab each.
+  const years = [];
+  for (const sem of plan.semesters) {
+    const start = yearOf(sem.term);
+    if (years.at(-1)?.start !== start) years.push({ start, semesters: [] });
+    years.at(-1).semesters.push(sem);
+  }
+  const firstClass = Number(picked("year")) || 1;
+  const label = (y) => { const n = firstClass + (y.start - years[0].start); return CLASS_NAMES[n - 1] ?? `Year ${n}`; };
+  const span = (y) => `${y.start}–${String(y.start + 1).slice(2)}`;
+  if (planTab >= years.length) planTab = 0;
   const terms = plan.semesters.map(s => s.term);
-  $("semesters").replaceChildren(...plan.semesters.map(s => {
-    const items = s.items.map(i => el("li", { className: i.kind, title: [i.label, ...i.reasons].join("\n") },
-      `${shorten(i.label)} · ${i.credits ? `${i.credits} cr` : "no extra credits"}`,
-      ...(isPick(i) ? [" ", el("span", { className: "mine", textContent: "✓ your pick" })] : []),
-      el("small", { textContent: i.reasons.join("; ") }), ...mover(i, s.term, terms), ...picker(i, s.term), ...ideas(i)));
-    return el("div", { className: "sem" },
-      el("h3", {}, el("span", { textContent: s.term }), el("span", { textContent: `${s.credits} credits` })),
-      el("ul", {}, ...items));
-  }));
+  const tab = (index, title, sub) => el("button", { type: "button", role: "tab", ariaSelected: String(planTab === index),
+    onclick: () => { planTab = index; renderPlan(lastPlan); } }, el("b", { textContent: title }), el("small", { textContent: sub }));
+  $("year-tabs").replaceChildren(...years.map((y, i) => tab(i, label(y), span(y))),
+    tab(-1, "All years", `${years.length} year${years.length > 1 ? "s" : ""}`));
+  const maxLoad = Number(picked("max")) || 18;
+  $("semesters").replaceChildren(...years.map((y, i) => el("div", { className: "year-block", hidden: planTab !== -1 && planTab !== i },
+    ...(planTab === -1 ? [el("h3", { textContent: `${label(y)} year · ${span(y)}` })] : []),
+    el("div", { className: "semesters" },
+      ...(y.semesters[0].term.startsWith("Spring") ? [el("div", { className: "sem ghost" },
+        el("h3", { textContent: `Fall ${y.start}` }), el("span", { className: "muted", textContent: "Done or in progress: on your Tracker" }))] : []),
+      ...y.semesters.map(sem => el("div", { className: "sem" },
+      el("h3", {}, el("span", { textContent: sem.term }),
+        el("span", { className: "cr" + (sem.credits > maxLoad ? " heavy" : ""), textContent: `${sem.credits} credits` })),
+      el("ul", {}, ...sem.items.map(item => courseRow(item, sem.term, terms)))))))));
+}
+
+// Stat tiles: status, graduation, credits.
+function renderStats(plan) {
+  const earned = Number(plan.credits_earned) || 0;
+  const total = Number(plan.projected_total_credits) || 0;
+  const pct = (n) => `${Math.min(100, (n / 120) * 100)}%`;
+  const tile = (cls, k, v, sub, extra = []) => el("div", { className: "stat " + cls },
+    el("div", { className: "k", textContent: k }), el("div", { className: "v", textContent: v }),
+    el("div", { className: "s", textContent: sub }), ...extra);
+  $("summary").replaceChildren(
+    tile(plan.on_track ? "ok" : "bad", "Status", plan.on_track ? "On track ✓" : "Needs attention",
+      plan.on_track ? "Every requirement fits before your goal" : "See the notes below"),
+    tile("", "Graduation", plan.projected_graduation ?? "Done!", `Goal: ${plan.expected_graduation}`),
+    tile("", "Credits", `${total} / 120`, `${earned} earned · ${Math.max(0, total - earned)} planned`,
+      [el("div", { className: "track" }, el("b", { style: `width:${pct(earned)}` }), el("u", { style: `width:${pct(Math.max(0, total - earned))}` }))]),
+    tile("", "Semesters left", String(plan.semesters.length), `${plan.semesters[0]?.term ?? ""} → ${plan.semesters.at(-1)?.term ?? ""}`),
+  );
+}
+
+// What a slot is for, as a colour: major, gen ed, elective, or a prerequisite.
+function kindOf(item) {
+  const genEd = state.genEd?.id;
+  if (item.requirement?.startsWith(`${genEd}:`)) return "gened";
+  if (item.requirement === "free-elective" || item.label.startsWith("Free elective")) return "elective";
+  if (item.reasons.length && item.reasons.every(r => r.startsWith("Prerequisite for"))) return "prereq";
+  return "major";
+}
+// "First-Year Foundations: Global Language (level 3 or higher): any GLBL-LANG course"
+// -> "Global Language (level 3 or higher)": the slot's own name, without the rule.
+function slotName(label) {
+  const parts = label.replace(/:\s*any .*$/i, "").replace(/\s*\(choose a course.*\)$/i, "").split(": ");
+  return parts.at(-1);
+}
+
+// One course: code, title, credits, and a single "Change" menu (swap it, or move it).
+function courseRow(item, term, terms) {
+  const open = !item.course_id;
+  const [code, ...rest] = open ? [slotName(item.label)] : item.label.split(": ");
+  const twice = item.reasons.length > 1;
+  const tags = [
+    ...(isPick(item) ? [el("span", { className: "tag", textContent: "your pick" })] : []),
+    ...(item.course_id && item.course_id in state.placements ? [el("span", { className: "tag", textContent: "moved" })] : []),
+    ...(twice ? [el("span", { className: "tag twice", textContent: "counts 2×", title: "Counts toward two requirements" })] : []),
+  ];
+  const row = el("li", { className: `course ${kindOf(item)}${open ? " open" : ""}`, title: [item.label, ...item.reasons].join("\n") },
+    el("div", { className: "top" }, el("span", { className: "code", textContent: code }), ...tags),
+    el("div", { className: "side" },
+      el("span", { className: "cr", textContent: item.credits ? `${item.credits} cr` : "0 cr" }),
+      ...changeMenu(item, term, terms)),
+    el("span", { className: "name", textContent: open ? (kindOf(item) === "gened" ? "Gen ed · pick any course that counts" : "Pick any course that counts") : rest.join(": ") }));
+  if (item.course_id) row.append(el("div", { className: "links" },
+    link(rmpUrl(item.course_id), "Ratings ↗"), link(catalogUrl(item.course_id), "Catalog ↗")));
+  return row;
+}
+
+function changeMenu(item, term, terms) {
+  const swaps = item.alternatives ?? [];
+  const moves = item.course_id ? terms.filter(t => t !== term) : [];
+  if (!swaps.length && !moves.length && !isPick(item)) return [];
+  const prompt = item.course_id ? (swaps.length ? "Swap or move…" : "Move to another semester…") : "Choose a course…";
+  const chip = item.course_id ? (swaps.length ? "⇄ Swap" : "↦ Move") : "＋ Choose";
+  const select = el("select", { className: "change no-print", ariaLabel: `${prompt} (${item.course_id ?? slotName(item.label)}, ${term})` },
+    option("", prompt),
+    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
+    ...(item.course_id in state.placements ? [option("@place", "↺ Let HeelPlan place it")] : []));
+  if (swaps.length) select.append(el("optgroup", { label: item.course_id ? "Swap for" : "Courses that count here" },
+    ...swaps.map(a => option(`c:${a.course_id}`, `${a.course_id} · ${shorten(a.title, 44)} · ${a.credits} cr`))));
+  if (moves.length) select.append(el("optgroup", { label: "Move to" }, ...moves.map(t => option(`t:${t}`, t))));
+  select.addEventListener("change", async () => {
+    const v = select.value;
+    if (!v) return;
+    const y = window.scrollY;
+    if (v === "@auto") await chooseForSlot(item, term, null);
+    else if (v.startsWith("c:")) await chooseForSlot(item, term, v.slice(2));
+    else {
+      if (v === "@place") delete state.placements[item.course_id];
+      else state.placements[item.course_id] = v.slice(2);
+      // follow the course to its new school year
+      if (v.startsWith("t:") && planTab !== -1) planTab = Math.max(0, [...new Set(lastPlan.semesters.map(s => yearOf(s.term)))].indexOf(yearOf(v.slice(2))));
+      await ensurePlan();
+    }
+    window.scrollTo({ top: y });
+  });
+  return [el("label", { className: "chip-menu no-print", title: prompt }, chip, el("span", { ariaHidden: "true", textContent: "▾" }), select)];
 }
 
 // The Electives step: every major/minor slot with a choice, grouped by requirement, each
@@ -981,36 +1152,7 @@ function electiveRow(item) {
     course, ...(isPick(item) ? [el("span", { className: "mine", textContent: "✓ your pick" })] : []));
 }
 
-// "Semester: [Fall 2027 v]" under every course: move it, and the plan rebuilds around it
-// (courses that depend on it move too; a semester it can't fit in gets a warning).
-function mover(item, term, terms) {
-  if (!item.course_id) return [];
-  const moved = item.course_id in state.placements;
-  const select = el("select", { className: "no-print", ariaLabel: `Semester for ${item.course_id}` },
-    ...terms.map(t => option(t, t)), ...(moved ? [option("@auto", "↺ Let HeelPlan place it")] : []));
-  select.value = term;
-  select.addEventListener("change", async () => {
-    if (select.value === "@auto") delete state.placements[item.course_id];
-    else state.placements[item.course_id] = select.value;
-    const y = window.scrollY;
-    await ensurePlan();
-    window.scrollTo({ top: y });
-  });
-  return [el("div", { className: "when" }, el("span", { className: moved ? "moved" : "", textContent: moved ? "Semester ✓" : "Semester" }), select)];
-}
-
-// A dropdown on every slot with a choice: an elective, a gen ed, a free elective.
 const isPick = (item) => item.course_id && state.picks.some(p => p.course_id === item.course_id);
-function picker(item, term) {
-  if (!item.alternatives?.length && !isPick(item)) return [];
-  const label = item.kind === "course" ? `Swap ${item.course_id} for…` : "Choose a course for this slot…";
-  const select = el("select", { className: "pick no-print", title: label, ariaLabel: `${label} (${term})` },
-    option("", label),
-    ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
-    ...item.alternatives.map(a => option(a.course_id, `${a.course_id}: ${shorten(a.title, 48)} · ${a.credits} cr`)));
-  select.addEventListener("change", () => select.value && chooseForSlot(item, term, select.value === "@auto" ? null : select.value));
-  return [select];
-}
 async function chooseForSlot(item, term, courseId, pinTerms = true) {
   const requirement = !item.requirement || item.requirement === "free-elective" ? null : item.requirement;
   if (requirement) {

@@ -160,6 +160,8 @@
   .stat .v { font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 2px; letter-spacing: -.01em; }
   .stat .s { font-size: 13px; color: var(--muted); }
   .stat.ok .v { color: var(--ok); } .stat.bad .v { color: var(--bad); }
+  .load-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  select.load { width: auto; padding: 4px 8px; font-size: 13px; font-weight: 600; color: var(--navy); border-radius: 10px; }
   .stat .track { height: 8px; border-radius: 999px; background: var(--soft); margin-top: 8px; overflow: hidden; display: flex; }
   .stat .track b { background: var(--navy); } .stat .track u { background: #9cc8e8; }
   details.notes { background: var(--warn-bg); border-radius: 16px; padding: 10px 16px; margin-bottom: 18px; }
@@ -534,6 +536,17 @@ function choosePill(container, name, value, text = value) {
   input.checked = true;
 }
 const picked = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value ?? "";
+// "Up to [15 credits] per semester": mirrors the About-you pills, re-plans on change.
+function loadMenu(label) {
+  const select = el("select", { className: "load", ariaLabel: label },
+    ...[12, 13, 14, 15, 16, 17, 18].map(n => option(String(n), `${n} credits`)));
+  select.value = picked("max") || "15";
+  select.addEventListener("change", async () => {
+    choosePill("max", "max", select.value);
+    if (lastPlan) { const y = window.scrollY; await ensurePlan(); window.scrollTo({ top: y }); }
+  });
+  return select;
+}
 const pickedAll = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
 
 function upcomingTerms(count) {
@@ -1042,7 +1055,8 @@ function renderStats(plan) {
     tile("", "Graduation", plan.projected_graduation ?? "Done!", `Goal: ${plan.expected_graduation}`),
     tile("", "Credits", `${total} / 120`, `${earned} earned · ${Math.max(0, total - earned)} planned`,
       [el("div", { className: "track" }, el("b", { style: `width:${pct(earned)}` }), el("u", { style: `width:${pct(Math.max(0, total - earned))}` }))]),
-    tile("", "Semesters left", String(plan.semesters.length), `${plan.semesters[0]?.term ?? ""} → ${plan.semesters.at(-1)?.term ?? ""}`),
+    tile("", "Semesters left", String(plan.semesters.length), `${plan.semesters[0]?.term ?? ""} → ${plan.semesters.at(-1)?.term ?? ""}`,
+      [el("label", { className: "load-row no-print" }, "Up to ", loadMenu("Most credits per semester"), " each")]),
   );
 }
 
@@ -1071,7 +1085,7 @@ function courseRow(item, term, terms) {
     ...(item.course_id && item.course_id in state.placements ? [el("span", { className: "tag", textContent: "moved" })] : []),
     ...(twice ? [el("span", { className: "tag twice", textContent: "counts 2×", title: "Counts toward two requirements" })] : []),
   ];
-  const row = el("li", { className: `course ${kindOf(item)}${open ? " open" : ""}`, title: [item.label, ...item.reasons].join("\n") },
+  const row = el("li", { className: `course ${kindOf(item)}${open ? " open" : ""}` },
     el("div", { className: "top" }, el("span", { className: "code", textContent: code }), ...tags),
     el("div", { className: "side" },
       el("span", { className: "cr", textContent: item.credits ? `${item.credits} cr` : "0 cr" }),
@@ -1136,9 +1150,12 @@ function renderElectives(plan) {
       textContent: "Nothing to choose: every course left in your programs is required, so the plan already has them all." })));
     return;
   }
+  const several = new Set([...groups.keys()].map(k => k.split(":")[0])).size > 1;
+  const short = (name) => name.split(": ").at(-1);  // "Business Electives: 19.5 credit hours of ..." -> the rule
   $("electives").replaceChildren(...[...groups].map(([req, items]) => el("div", { className: "card" },
-    el("h3", { textContent: names.get(req)?.[1] ?? req }),
-    el("p", { className: "muted", style: "margin-top:-4px", textContent: `${names.get(req)?.[0] ?? ""} · ${items.length} to choose` }),
+    el("h3", { textContent: short(names.get(req)?.[1] ?? req) }),
+    el("p", { className: "muted", style: "margin-top:-4px",
+      textContent: (several ? `${(names.get(req)?.[0] ?? "").replace(/\s*\(.*\)$/, "")} · ` : "") + `${items.length} to choose` }),
     ...items.map(electiveRow))));
 }
 function electiveRow(item) {
@@ -1278,6 +1295,9 @@ function renderImportSummary(data) {
     ...data.notes.map(n => el("p", { className: "warn", textContent: "⚠ " + n })),
     el("div", { className: "q" }, el("span", { className: "label", textContent: "When do you want to graduate?" }),
       el("div", { className: "pills", id: "grad-import" })),
+    el("div", { className: "q" }, el("span", { className: "label", textContent: "How many credits per semester, at most?" }),
+      el("span", { className: "hint", textContent: "15 is a typical full load. You can change it on your plan too." }),
+      loadMenu("Most credits per semester")),
     el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
     el("button", { type: "button", className: "primary", onclick: next,
       textContent: focusPrograms().length ? "Choose your concentration →" : "See what I still need →" })));

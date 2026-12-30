@@ -109,11 +109,14 @@ def _parse_course_block(block: str) -> dict[str, Any] | None:
         "description": clean(description.group(1)) if description else "",
         "gen_eds": gen_eds,
     }
-    prereqs, coreqs = parse_requisites(_field(block, "requisites"))
+    requisites = _field(block, "requisites")
+    prereqs, coreqs = parse_requisites(requisites)
     if prereqs is not None:
         course["prerequisites"] = prereqs
     if coreqs:
         course["corequisites"] = coreqs
+    if (concurrent := parse_concurrent(requisites)) is not None:
+        course["concurrent"] = concurrent
     return course
 
 
@@ -124,23 +127,45 @@ def parse_requisites(text: str) -> tuple[dict[str, Any] | str | None, list[str]]
     about permission, class standing, or "pre- or corequisites" are skipped: they
     can't be checked from a transcript.
     """
-    text = clean(text).removeprefix("Requisites:").strip()
-    # ", or 348" and ", and 348" (two separators) as well as ", 348" and "or 348"
-    text = re.sub(
-        rf"({CODE})((?:\s*(?:,\s*(?:or|and)\b|,|or|and)\s*\d{{1,3}}[A-Z]?\b)+)", _expand_bare, text
-    )
+    text = _normalize(text)
     pre = re.search(
-        r"\bPrerequisites?,(.*?)(?=\b(?:Corequisites?|Pre- or corequisites?)\b|$)", text
+        r"\bPrerequisites?,(.*?)(?=\b(?:[Cc]orequisites?|Pre- or corequisites?)\b|$)", text
     )
-    co = re.search(r"\bCorequisites?,(.*?)(?=\bPrerequisites?\b|$)", text)
+    # "...; corequisite, NURS 410" (lowercase) too, but not the end of "Pre- or corequisite"
+    co = re.search(
+        r"(?<!or )\b[Cc]orequisites?,(.*?)(?=\b(?:Prerequisites?|Pre- or corequisites?)\b|$)",
+        text,
+    )
     coreqs = sorted(set(_CODE_RE.findall(co.group(1)))) if co else []
     if pre is None:
         return None, coreqs
+    return _requirement_tree(pre.group(1)), coreqs
 
+
+def parse_concurrent(text: str) -> dict[str, Any] | str | None:
+    """'Pre- or corequisite, CHEM 101.' -> the courses to finish before *or alongside*
+    this one (same semester is fine), as a tree like ``parse_requisites`` builds."""
+    found = re.search(
+        r"\bPre- or corequisites?,(.*?)(?=\b(?:Prerequisites?|(?<!or )[Cc]orequisites?)\b|$)",
+        _normalize(text),
+    )
+    return None if found is None else _requirement_tree(found.group(1))
+
+
+def _normalize(text: str) -> str:
+    text = clean(text).removeprefix("Requisites:").strip()
+    # ", or 348" and ", and 348" (two separators) as well as ", 348" and "or 348"
+    return re.sub(
+        rf"({CODE})((?:\s*(?:,\s*(?:or|and)\b|,|or|and)\s*\d{{1,3}}[A-Z]?\b)+)", _expand_bare, text
+    )
+
+
+def _requirement_tree(section: str) -> dict[str, Any] | str | None:
+    """The clauses of one section ("Prerequisites, A or B; C") as an all/any tree."""
     minimums: dict[str, str] = {}
     default_grade: str | None = None
     clauses: list[dict[str, Any] | str] = []
-    for raw_clause in pre.group(1).split(";"):
+    for raw_clause in section.split(";"):
         grade = _GRADE_PHRASE.search(raw_clause)
         clause = _GRADE_PHRASE.sub(" ", raw_clause)  # so "C or better" isn't read as an OR
         codes = list(dict.fromkeys(_CODE_RE.findall(clause)))
@@ -180,8 +205,8 @@ def parse_requisites(text: str) -> tuple[dict[str, Any] | str | None, list[str]]
 
     tree = [with_grade(c) for c in clauses]
     if not tree:
-        return None, coreqs
-    return (tree[0] if len(tree) == 1 else {"all": tree}), coreqs
+        return None
+    return tree[0] if len(tree) == 1 else {"all": tree}
 
 
 _AT_LEAST = re.compile(r"\b(?:at least|any)\s+(two|three|2|3)\b", re.I)
@@ -485,6 +510,54 @@ def _count_from(text: str, hours: float | None) -> int:
     return max(1, int((hours or 3) // 3))
 
 
+def _is_area_label(row: _Row) -> bool:
+    """An area header, or a bare label row ("Statistics") that works as one."""
+    if row.kind == "header":
+        return True
+    return row.kind == "comment" and not row.codes and row.hours is None and len(row.text) <= 60
+
+
+def _choose_from_areas(rows: list[_Row], i: int, b: _Builder) -> int | None:
+    """ "One course from each of the Pillars of Sustainability (4 courses total):" followed
+    by area headers ("Equity", "Economics", ...), each listing options: one requirement
+    over every area's courses. (Read separately, each area looked like a list of required
+    courses.) Stops at an area of required courses, which carry their own hours. Returns
+    the last row consumed, or None if fewer than two option areas follow."""
+    row = rows[i]
+    options: list[str] = []
+    areas = 0
+    j = i + 1
+    while j < len(rows) and _is_area_label(rows[j]):
+        k = j + 1
+        area: list[str] = []
+        while k < len(rows) and rows[k].kind in ("course", "or", "indent"):
+            if rows[k].kind == "course" and rows[k].hours is not None:
+                break  # required courses: this area isn't a list of options
+            area.extend(c for c in rows[k].codes if c not in area)
+            k += 1
+        if not area or (k < len(rows) and rows[k].kind == "course"):
+            break
+        options.extend(c for c in area if c not in options)
+        areas += 1
+        j = k
+    count = int(row.hours // 3) if row.hours else _count_from(row.text, None)
+    # A real choice offers plenty of courses. "Nine PHIL courses, which must include one
+    # from each area below" (12 listed) isn't one: the nine are any PHIL courses.
+    distribution = re.search(r"must include", row.text, re.I)  # "...one from each area"
+    if areas < 2 or distribution or count * 2 > len(options):
+        return None
+    b.flush_required()
+    b.add(
+        {
+            "name": f"{b.section}: {row.text.rstrip(':')}"[:160],
+            "kind": "choose",
+            "count": max(1, min(count, len(options))),
+            "courses": options,
+        }
+    )
+    return j - 1
+
+
 def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
     """Handle a comment row starting at ``rows[i]``; return the last row index consumed."""
     row = rows[i]
@@ -498,8 +571,14 @@ def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
         and rows[i + 1].hours is None
     )
     worded_as_list = text.rstrip().endswith(":") or re.search(
-        r"chosen from|from the following|from:|from the list below|selected from|listed below", text
+        r"chosen from|(?:from|of) the following|from:|from the list below|selected from"
+        r"|listed below",
+        text,
     )
+    if worded_as_list and i + 1 < len(rows) and _is_area_label(rows[i + 1]):
+        last = _choose_from_areas(rows, i, b)
+        if last is not None:
+            return last
     if options_follow or worded_as_list:
         options: list[str] = []
         excluded: list[str] = []
@@ -559,7 +638,9 @@ def _comment(rows: list[_Row], i: int, b: _Builder) -> int:
 
 # ------------------------------------------------------------ free-text credit rules
 
-_TO_REACH_TOTAL = re.compile(r"\b(?:accumulate|reach|bring (?:the )?total)\b.*\b\d{3}\b", re.I)
+_TO_REACH_TOTAL = re.compile(
+    r"\b(?:accumulate|reach|bring (?:the )?total|satisfy)\b.*\b\d{3}\b", re.I
+)
 _OUTSIDE = re.compile(
     r"\boutside (?:of )?(?:the )?(?:Kenan|major|department)|\bfrom other fields of study", re.I
 )

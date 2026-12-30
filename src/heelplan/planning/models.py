@@ -94,6 +94,9 @@ class StudentProfile:
     concentrations: tuple[ConcentrationChoice, ...] = ()
     picks: tuple[CoursePick, ...] = ()
     placements: tuple[CoursePlacement, ...] = ()
+    # Courses the student placed out of (UNC's math placement, say): they count as done
+    # for prerequisites, but earn no credit and meet no requirement.
+    placed_out: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         if not self.program_ids:

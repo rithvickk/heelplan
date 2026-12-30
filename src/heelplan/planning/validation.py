@@ -71,6 +71,18 @@ def validate_plan(
                             course_id,
                         )
                     )
+            if course.concurrent is not None:
+                alongside = {**grades, **dict.fromkeys(this_term, _ASSUMED_GRADE)}
+                missing = unmet(course.concurrent, alongside)
+                if missing is not None:
+                    issues.append(
+                        PlanIssue(
+                            "error",
+                            f"{course_id} needs {describe(missing)} before or in {term}",
+                            term,
+                            course_id,
+                        )
+                    )
             for coreq in sorted(course.corequisites):
                 if coreq not in this_term and coreq not in grades:
                     issues.append(

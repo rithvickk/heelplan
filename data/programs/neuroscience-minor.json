@@ -19,17 +19,9 @@
    "id": "r1"
   },
   {
-   "name": "Core Requirements: Four courses distributed over at least three academic departments, selected from the following lists:",
-   "kind": "credits",
-   "credits": 12,
-   "match": {
-    "text": "Four courses distributed over at least three academic departments, selected from the following lists:"
-   },
-   "id": "r2"
-  },
-  {
-   "name": "Psychology and Neuroscience:",
-   "kind": "all",
+   "name": "Core Requirements: Four courses distributed over at least three academic departments, selected from the following lists",
+   "kind": "choose",
+   "count": 4,
    "courses": [
     "NSCI 221",
     "NSCI 222",
@@ -41,24 +33,10 @@
     "PSYC 533",
     "PSYC 535",
     "PSYC 559",
-    "PSYC 602"
-   ],
-   "id": "r3"
-  },
-  {
-   "name": "Applied Physical Sciences:",
-   "kind": "all",
-   "courses": [
+    "PSYC 602",
     "APPL 101",
     "APPL 240",
-    "APPL 430"
-   ],
-   "id": "r4"
-  },
-  {
-   "name": "Biology:",
-   "kind": "all",
-   "courses": [
+    "APPL 430",
     "BIOL 205",
     "BIOL 224H",
     "BIOL 224L",
@@ -78,43 +56,14 @@
     "BIOL 547",
     "BIOL 552",
     "BIOL 554",
-    "BIOL 542"
-   ],
-   "id": "r5"
-  },
-  {
-   "name": "Biomedical Engineering:",
-   "kind": "all",
-   "courses": [
+    "BIOL 542",
     "BMME 207",
     "BMME 301",
-    "BMME 550"
-   ],
-   "id": "r6"
-  },
-  {
-   "name": "Chemistry:",
-   "kind": "all",
-   "courses": [
+    "BMME 550",
     "CHEM 430",
-    "BIOL 433"
-   ],
-   "id": "r7"
-  },
-  {
-   "name": "Computer Science:: one of COMP 110, COMP 116",
-   "kind": "choose",
-   "count": 1,
-   "courses": [
+    "BIOL 433",
     "COMP 110",
-    "COMP 116"
-   ],
-   "id": "r8"
-  },
-  {
-   "name": "Computer Science:",
-   "kind": "all",
-   "courses": [
+    "COMP 116",
     "COMP 210",
     "COMP 211",
     "COMP 301",
@@ -127,28 +76,14 @@
     "COMP 581",
     "COMP 631",
     "COMP 633",
-    "COMP 651"
-   ],
-   "id": "r9"
-  },
-  {
-   "name": "Exercise and Sport Science:",
-   "kind": "all",
-   "courses": [
+    "COMP 651",
     "EXSS 155",
     "EXSS 175",
     "EXSS 256",
     "EXSS 276",
     "EXSS 380",
     "EXSS 580",
-    "EXSS 581"
-   ],
-   "id": "r10"
-  },
-  {
-   "name": "Mathematics:",
-   "kind": "all",
-   "courses": [
+    "EXSS 581",
     "MATH 210",
     "MATH 233",
     "MATH 235",
@@ -166,34 +101,13 @@
     "MATH 661",
     "MATH 662",
     "MATH 668",
-    "MATH 669"
-   ],
-   "id": "r11"
-  },
-  {
-   "name": "Neurodiagnostics and Sleep Science",
-   "kind": "all",
-   "courses": [
+    "MATH 669",
     "NDSS 401",
     "NDSS 410",
     "NDSS 420",
-    "NDSS 430"
-   ],
-   "id": "r12"
-  },
-  {
-   "name": "Physics:",
-   "kind": "all",
-   "courses": [
+    "NDSS 430",
     "PHYS 405",
-    "PHYS 461"
-   ],
-   "id": "r13"
-  },
-  {
-   "name": "Statistics and Operations Research:",
-   "kind": "all",
-   "courses": [
+    "PHYS 461",
     "STOR 215",
     "STOR 235",
     "STOR 320",
@@ -206,7 +120,7 @@
     "STOR 556",
     "STOR 565"
    ],
-   "id": "r14"
+   "id": "r2"
   }
  ]
 }

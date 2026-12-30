@@ -45,18 +45,9 @@
    "id": "r3"
   },
   {
-   "name": "Core Requirements: Two courses from one of the following skills categories:",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "Two courses from one of the following skills categories:"
-   },
-   "id": "r4"
-  },
-  {
-   "name": "Core Requirements: GIS",
+   "name": "Core Requirements: Two courses from one of the following skills categories",
    "kind": "choose",
-   "count": 1,
+   "count": 2,
    "courses": [
     "ANTH 419",
     "ENEC 340",
@@ -66,27 +57,10 @@
     "GEOG 541",
     "GEOG 591",
     "GEOG 456",
-    "GEOG 592"
-   ],
-   "id": "r5"
-  },
-  {
-   "name": "Core Requirements: Remote Sensing",
-   "kind": "choose",
-   "count": 1,
-   "courses": [
-    "GEOG 370",
+    "GEOG 592",
     "GEOG 477",
     "GEOG 577",
-    "EMES 483"
-   ],
-   "id": "r6"
-  },
-  {
-   "name": "Core Requirements: Statistics & Analytics",
-   "kind": "choose",
-   "count": 1,
-   "courses": [
+    "EMES 483",
     "STOR 155",
     "BIOS 600",
     "ECON 400",
@@ -96,7 +70,7 @@
     "ENVR 570",
     "PLCY 460"
    ],
-   "id": "r7"
+   "id": "r4"
   },
   {
    "name": "Core Requirements: Five courses chosen from one of the concentrations list below",
@@ -105,7 +79,7 @@
    "match": {
     "text": "Five courses chosen from one of the concentrations list below"
    },
-   "id": "r8"
+   "id": "r5"
   },
   {
    "name": "Additional Requirements",
@@ -116,7 +90,7 @@
     "ECON 101",
     "MATH 231"
    ],
-   "id": "r9"
+   "id": "r6"
   },
   {
    "name": "Additional Requirements: Select one of the following options",
@@ -132,7 +106,7 @@
     "PHYS 118",
     "PHYS 119"
    ],
-   "id": "r10"
+   "id": "r7"
   }
  ],
  "concentrations": [
@@ -177,7 +151,7 @@
       }
      ],
      "replaces": [
-      "r8"
+      "r5"
      ],
      "focus": [
       "ENEC 238",
@@ -266,7 +240,7 @@
       }
      ],
      "replaces": [
-      "r8"
+      "r5"
      ],
      "focus": [
       "ENEC 238",
@@ -383,7 +357,7 @@
       }
      ],
      "replaces": [
-      "r8"
+      "r5"
      ],
      "focus": [
       "ANTH 422",
@@ -487,7 +461,7 @@
       }
      ],
      "replaces": [
-      "r8"
+      "r5"
      ],
      "focus": [
       "ENEC 238",
@@ -565,17 +539,9 @@
        "id": "concentration-sustainability-track-0r3"
       },
       {
-       "name": "Core Requirements: One course from each of the Pillars of Sustainability, plus one additional course at the 300-level or above in any pillar (4 courses total):",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "One course from each of the Pillars of Sustainability, plus one additional course at the 300-level or above in any pillar (4 courses total):"
-       },
-       "id": "concentration-sustainability-track-0r4"
-      },
-      {
-       "name": "Equity",
-       "kind": "all",
+       "name": "Core Requirements: One course from each of the Pillars of Sustainability, plus one additional course at the 300-level or above in any pillar (4 courses total)",
+       "kind": "choose",
+       "count": 4,
        "courses": [
         "ANTH 306",
         "ANTH 439",
@@ -594,14 +560,7 @@
         "PLAN 638",
         "PLAN 639",
         "PLCY 373",
-        "SOCI 274"
-       ],
-       "id": "concentration-sustainability-track-0r5"
-      },
-      {
-       "name": "Economics",
-       "kind": "all",
-       "courses": [
+        "SOCI 274",
         "BUSI 507",
         "ECON 455",
         "ENEC 380",
@@ -610,14 +569,7 @@
         "ENEC 481",
         "ENEC 485",
         "ENEC 580",
-        "PUBA 787"
-       ],
-       "id": "concentration-sustainability-track-0r6"
-      },
-      {
-       "name": "Environment",
-       "kind": "all",
-       "courses": [
+        "PUBA 787",
         "ENEC 202I",
         "BIOL 256",
         "GEOG 264",
@@ -645,69 +597,24 @@
         "PLAN 547",
         "PLAN 548"
        ],
-       "id": "concentration-sustainability-track-0r7"
+       "id": "concentration-sustainability-track-0r4"
       },
       {
-       "name": "Environment: Two courses from one skill area:",
-       "kind": "credits",
-       "credits": 6,
-       "match": {
-        "text": "Two courses from one skill area:"
-       },
-       "id": "concentration-sustainability-track-0r8"
-      },
-      {
-       "name": "Communications and Research",
-       "kind": "all",
-       "courses": [
-        "ENEC 375"
-       ],
-       "id": "concentration-sustainability-track-0r9"
-      },
-      {
-       "name": "Communications and Research: one of ENEC 395, ENEC 396",
+       "name": "Core Requirements: Two courses from one skill area",
        "kind": "choose",
-       "count": 1,
+       "count": 2,
        "courses": [
+        "ENEC 375",
         "ENEC 395",
-        "ENEC 396"
-       ],
-       "id": "concentration-sustainability-track-0r10"
-      },
-      {
-       "name": "Communications and Research",
-       "kind": "all",
-       "courses": [
+        "ENEC 396",
         "ENEC 491",
-        "ENEC 492"
-       ],
-       "id": "concentration-sustainability-track-0r11"
-      },
-      {
-       "name": "Communications and Research: one of ENEC 693H, ENEC 694H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENEC 492",
         "ENEC 693H",
-        "ENEC 694H"
-       ],
-       "id": "concentration-sustainability-track-0r12"
-      },
-      {
-       "name": "Communications and Research",
-       "kind": "all",
-       "courses": [
+        "ENEC 694H",
         "MEJO 560",
         "MEJO 562",
         "ENEC 565",
-        "PLCY 305"
-       ],
-       "id": "concentration-sustainability-track-0r13"
-      },
-      {
-       "name": "GIS and Remote Sensing",
-       "kind": "all",
-       "courses": [
+        "PLCY 305",
         "ANTH 419",
         "ENEC 479",
         "ENVR 468",
@@ -716,14 +623,7 @@
         "GEOG 477",
         "GEOG 491",
         "GEOG 592",
-        "EMES 483"
-       ],
-       "id": "concentration-sustainability-track-0r14"
-      },
-      {
-       "name": "Analytics",
-       "kind": "all",
-       "courses": [
+        "EMES 483",
         "BUSI 410",
         "BUSI 520",
         "ECON 400",
@@ -734,38 +634,16 @@
         "PLCY 460",
         "STOR 305",
         "STOR 455",
-        "STOR 556"
-       ],
-       "id": "concentration-sustainability-track-0r15"
-      },
-      {
-       "name": "Programming and Informatics",
-       "kind": "all",
-       "courses": [
-        "BIOL 222"
-       ],
-       "id": "concentration-sustainability-track-0r16"
-      },
-      {
-       "name": "Programming and Informatics: one of COMP 110, COMP 116",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "STOR 556",
+        "BIOL 222",
         "COMP 110",
-        "COMP 116"
-       ],
-       "id": "concentration-sustainability-track-0r17"
-      },
-      {
-       "name": "Programming and Informatics",
-       "kind": "all",
-       "courses": [
+        "COMP 116",
         "COMP 210",
         "INLS 161",
         "INLS 382",
         "INLS 560"
        ],
-       "id": "concentration-sustainability-track-0r18"
+       "id": "concentration-sustainability-track-0r5"
       },
       {
        "name": "Additional Requirements",
@@ -773,7 +651,7 @@
        "courses": [
         "ECON 101"
        ],
-       "id": "concentration-sustainability-track-0r19"
+       "id": "concentration-sustainability-track-0r6"
       },
       {
        "name": "Additional Requirements: one of MATH 152, MATH 231, STOR 113",
@@ -784,7 +662,7 @@
         "MATH 231",
         "STOR 113"
        ],
-       "id": "concentration-sustainability-track-0r20"
+       "id": "concentration-sustainability-track-0r7"
       },
       {
        "name": "Additional Requirements: one of STOR 120, STOR 155, DATA 110",
@@ -795,20 +673,17 @@
         "STOR 155",
         "DATA 110"
        ],
-       "id": "concentration-sustainability-track-0r21"
+       "id": "concentration-sustainability-track-0r8"
       }
      ],
      "replaces": [
       "r1",
-      "r10",
       "r2",
       "r3",
       "r4",
       "r5",
       "r6",
-      "r7",
-      "r8",
-      "r9"
+      "r7"
      ],
      "focus": [
       "ENEC 201",

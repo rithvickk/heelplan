@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course, Section, Weekday
-from heelplan.common import Grade, Term
+from heelplan.common import Grade, Term, normalize_course_id
 from heelplan.enrollment.history import EnrollmentChange
 from heelplan.enrollment.insights import WaitlistInsight
 from heelplan.enrollment.models import EnrollmentSnapshot
@@ -304,6 +304,12 @@ class StudentProfileIn(BaseModel):
         examples=[{"COMP 211": "Spring 2028"}],
         description="Course id -> the semester to put it in (courses already in the plan)",
     )
+    placed_out: list[str] = Field(
+        default_factory=list,
+        max_length=20,
+        examples=[["MATH 110", "MATH 130"]],
+        description="Courses placed out of (no credit): they count only as prerequisites",
+    )
 
     def to_domain(self) -> StudentProfile:
         return StudentProfile(
@@ -327,6 +333,7 @@ class StudentProfileIn(BaseModel):
                 CoursePlacement(course_id, Term.parse(term))
                 for course_id, term in self.placements.items()
             ),
+            placed_out=frozenset(normalize_course_id(c) for c in self.placed_out),
         )
 
 

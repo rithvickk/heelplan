@@ -9,11 +9,13 @@ The algorithm, in six passes (each one is a method below):
 3. **Close over prerequisites.** Repeatedly add whatever the selected courses need,
    choosing the cheapest branch of each OR, until nothing new is added (a fixed point).
 4. **Schedule.** Walk forward one semester at a time. A course is eligible once its
-   prerequisites were met in an *earlier* semester and it's offered that season.
-   Eligible courses are taken in order of "chain height", longest dependency chain
-   first, so long sequences (COMP 110 -> 210 -> 211 -> 301 -> ...) start early.
-   This is greedy *list scheduling*, a classic heuristic. It's fast and usually good,
-   but not guaranteed optimal; Phase 5 compares it with a constraint solver.
+   prerequisites were met in an *earlier* semester and it's offered that season; its
+   "pre- or corequisites" may also be in the *same* semester (CHEM 101L with CHEM 101).
+   Each semester fills in order: the student's picks and first-year courses (ENGL 105),
+   then gateway courses (ones that unlock others), longest dependency chain first, so
+   long sequences (COMP 110 -> 210 -> 211 -> 301 -> ...) start early; then gen-ed slots;
+   then everything else. This is greedy *list scheduling*, a classic heuristic. It's
+   fast and usually good, but not guaranteed optimal.
 5. **Fill.** Place placeholders and free electives into the lightest semesters until
    the plan reaches 120 credits.
 6. **Suggest.** For every placeholder, pick a few real courses the student could take
@@ -26,12 +28,20 @@ concentration(s) (``Program.with_concentrations``), and its courses are suggeste
 Courses the student picked for a slot ("I'll take COMP 421 there") are selected before
 anything HeelPlan would choose, and scheduled no earlier than the semester picked.
 
-**Front-loading gen eds.** Advisors want general education done early, but steps 4-5
-on their own push gen-ed placeholders to whatever room is left at the end. So steps 4-5
-run several times: first reserving up to two gen-ed slots per semester *before* courses
-are scheduled, then one, then none (the plain greedy plan). The most front-loaded
-attempt wins, as long as it's no worse than the plain plan: no extra unscheduled
-courses, no later graduation, and no later finish for required courses.
+**How a good plan looks** (what advisors recommend, and what steps 4-5 aim for):
+
+- First-Year Foundations (writing, the first-year seminar, a language, data literacy)
+  in the first year, split over fall and spring.
+- Gateway courses as early as possible, so a long chain never makes you late.
+- Gen eds front-loaded: up to two each semester in the early years, after gateways.
+- Advanced courses at the right standing (``PACES``): 300s from sophomore year, 400s
+  from junior year, 500+ late in junior year. A capstone isn't a first-year course.
+- Reflection-and-Integration reminders (met by courses you take anyway) in the second
+  half; free electives in whatever room is left.
+
+Steps 4-5 run several times, from most to least paced and front-loaded. The plain
+greedy plan is the yardstick: the first attempt that's no worse (no extra unscheduled
+courses, no later graduation) wins. So pacing and front-loading never cost a semester.
 """
 
 from __future__ import annotations
@@ -58,7 +68,14 @@ from heelplan.planning.models import (
     StudentProfile,
     format_credits,
 )
-from heelplan.prerequisites.expressions import courses_to_satisfy, describe, is_satisfied, unmet
+from heelplan.prerequisites.expressions import (
+    certainly_required,
+    courses_to_satisfy,
+    describe,
+    is_satisfied,
+    referenced_courses,
+    unmet,
+)
 from heelplan.prerequisites.graph import CycleError, DependencyGraph
 from heelplan.requirements.evaluator import (
     ProgramProgress,
@@ -68,14 +85,28 @@ from heelplan.requirements.evaluator import (
 from heelplan.requirements.models import Program, ProgramKind, Requirement, RequirementKind
 
 GRADUATION_CREDITS = 120
+Pace = tuple[tuple[int, int], ...]  # (lowest course level, earliest semester), highest first
 PLACEHOLDER_CREDITS = 3
+# Courses from one subject per semester: 3 in the first two years, 4 after (upper-level
+# years focus on the major)
 MAX_COURSES_PER_SUBJECT_PER_SEMESTER = 3
+MAX_COURSES_PER_SUBJECT_UPPER_LEVEL = 4
 # When planning ahead we assume future courses are passed with a grade that meets any
 # minimum. The plan is "what's possible", not a prediction.
 _ASSUMED_GRADE = Grade.A
 _PROGRAM_ORDER = {ProgramKind.MAJOR: 0, ProgramKind.MINOR: 1, ProgramKind.GEN_ED: 2}
 # Gen-ed slots reserved per semester, most aggressive first. 0 = the plain greedy plan.
 FRONT_LOAD_LEVELS = (2, 1, 0)
+# The earliest semester (0 = first-year fall) a course at each level is planned in.
+# Strictest first: 300s from sophomore year, 400s junior year, 500+ from the second half
+# of junior year; then a relaxed pace. The strictest pace that doesn't delay graduation
+# wins. A first-year seminar is for first-years; a capstone isn't.
+PACES: tuple[tuple[tuple[int, int], ...], ...] = (
+    ((500, 5), (400, 4), (300, 2)),
+    ((500, 4), (400, 2), (300, 1)),
+)
+# Gen-ed requirements a student should finish in the first year
+FIRST_YEAR_MARK = "First-Year Foundations"
 # Highest per-semester load HeelPlan will suggest when a plan runs late (UNC's usual cap)
 MAX_SUGGESTED_CREDITS = 18
 # How many real courses to suggest for each placeholder ("any FC-AESTH course")
@@ -114,23 +145,19 @@ class _Attempt:
     unscheduled: set[str]
     warnings: list[str]
 
-    def quality(self) -> tuple[int, Term | None, Term | None]:
-        """Lower is better: (unscheduled courses, last term, last required course's term)."""
-        required = [
-            s.term
-            for s in self.semesters
-            for i in s.items
-            if i.kind is ItemKind.COURSE and not i.flexible
-        ]
+    def quality(self) -> tuple[int, Term | None]:
+        """Lower is better: (unscheduled courses, last term). Where a major course falls
+        within the four years doesn't count: pacing and gen eds may move it later, as long
+        as graduation doesn't move."""
         last = self.semesters[-1].term if self.semesters else None
-        return len(self.unscheduled), last, max(required, default=None)
+        return len(self.unscheduled), last
 
 
 def _no_worse(candidate: _Attempt, baseline: _Attempt) -> bool:
-    mine, base = candidate.quality(), baseline.quality()
-    if mine[0] > base[0]:
+    (mine_left, mine_last), (base_left, base_last) = candidate.quality(), baseline.quality()
+    if mine_left > base_left:
         return False
-    return all(m is None or b is None or m <= b for m, b in zip(mine[1:], base[1:], strict=True))
+    return mine_last is None or base_last is None or mine_last <= base_last
 
 
 @dataclass
@@ -145,6 +172,7 @@ class _Selection:
     gen_ed_placeholders: list[PlannedItem] = field(default_factory=list)  # front-loaded
     # Courses the student picked, and the semester they want each in (None = any)
     pinned: dict[str, Term | None] = field(default_factory=dict)
+    placed_out: set[str] = field(default_factory=set)  # count as done for prerequisites
     required: set[str] = field(default_factory=set)  # listed outright or a prerequisite
 
     def add(
@@ -175,6 +203,43 @@ class _Selection:
             self.flexible.add(course_id)
         elif not flexible:
             self.flexible.discard(course_id)  # counts toward several things: keep it
+
+
+@dataclass
+class _GenEds:
+    """Gen-ed slots still to place while scheduling (see ``_fill_semester``)."""
+
+    first_year: list[PlannedItem]
+    others: list[PlannedItem]
+    per_semester: int
+
+    def place(self, semester: PlannedSemester, max_credits: int, index: int) -> None:
+        self.place_first_year(semester, max_credits, index)
+        self.place_others(semester, max_credits)
+
+    def place_first_year(self, semester: PlannedSemester, max_credits: int, index: int) -> None:
+        """First-Year Foundations: about half in the first semester, the rest after."""
+        half = math.ceil(sum(p.credits for p in self.first_year) / 2)
+        placed = 0.0
+        for item in list(self.first_year):
+            if semester.credits + item.credits > max_credits:
+                continue
+            if index == 0 and placed + item.credits > half:
+                continue
+            semester.items.append(item)
+            self.first_year.remove(item)
+            placed += item.credits
+
+    def place_others(self, semester: PlannedSemester, max_credits: int) -> None:
+        """Up to ``per_semester`` other gen-ed slots."""
+        taken = 0
+        for item in list(self.others):
+            if taken >= self.per_semester:
+                break
+            if semester.credits + item.credits <= max_credits:
+                semester.items.append(item)
+                self.others.remove(item)
+                taken += 1
 
 
 class DegreePlanner:
@@ -239,8 +304,15 @@ class DegreePlanner:
             for p in programs
         )
 
+        # Placement (no credit) counts only toward prerequisites, and so does anything a
+        # passed course required: whoever passed MATH 231 is past MATH 110, somehow.
+        implied = self._implied(passed | profile.placed_out) - passed
+        ready = dict(grades)
+        ready.update(dict.fromkeys(implied, _ASSUMED_GRADE))
+        ready_ids = passed | implied
+
         # 2. Select (the student's own picks first)
-        selection = _Selection()
+        selection = _Selection(placed_out=set(implied))
         picks: dict[str | None, list[CoursePick]] = {}
         for pick in profile.picks:
             picks.setdefault(pick.requirement, []).append(pick)
@@ -249,7 +321,7 @@ class DegreePlanner:
         self._add_free_picks(picks.get(None, []), passed, selection, warnings)
 
         # 3. Close over prerequisites
-        self._add_prerequisites(selection, grades, passed, warnings)
+        self._add_prerequisites(selection, ready, ready_ids, warnings)
         # Courses the student moved to a semester of their choosing (on the plan page)
         for placement in profile.placements:
             if placement.course_id in selection.reasons:
@@ -266,12 +338,26 @@ class DegreePlanner:
             expected = semesters_until_graduation(profile.class_year, profile.next_term)
         limit = expected + profile.extra_semesters_allowed
         earned = self._credits_earned(profile, passed, warnings)
-        attempts = [
-            self._schedule_and_fill(profile, selection, grades, earned, expected, limit, level)
-            for level in FRONT_LOAD_LEVELS
-        ]
-        baseline = attempts[-1]
-        chosen = next(a for a in attempts if _no_worse(a, baseline))
+        # Courses wait for the right class standing ("paced") unless that costs time.
+        standing = int(earned // 15)  # semesters already done, at ~15 credits each
+
+        def attempt(level: int, pace: Pace | None) -> _Attempt:
+            return self._schedule_and_fill(
+                profile, selection, ready, earned, expected, limit, level, standing, pace
+            )
+
+        # The plain greedy plan is the yardstick; the first (most paced, most
+        # front-loaded) plan that's no worse wins.
+        baseline = attempt(0, None)
+        chosen = next(
+            (
+                candidate
+                for pace in PACES
+                for level in FRONT_LOAD_LEVELS
+                if _no_worse(candidate := attempt(level, pace), baseline)
+            ),
+            baseline,
+        )
         semesters, unscheduled = chosen.semesters, chosen.unscheduled
         warnings.extend(chosen.warnings)
         for semester in semesters:
@@ -322,25 +408,37 @@ class DegreePlanner:
         expected: int,
         limit: int,
         gen_eds_per_semester: int,
+        standing: int,
+        pace: Pace | None,
     ) -> _Attempt:
+        """``standing``: semesters already done. ``pace``: the earliest semester for each
+        course level (see ``PACES``); None plans any course as soon as it can."""
         warnings: list[str] = []
         per_semester = min(
             gen_eds_per_semester, profile.max_credits_per_semester // PLACEHOLDER_CREDITS
         )
-        reserved: dict[int, list[PlannedItem]] = {}
-        leftover = list(selection.gen_ed_placeholders)
-        if per_semester > 0:
-            index = 0
-            while leftover and index < expected:
-                reserved[index] = leftover[:per_semester]
-                leftover = leftover[per_semester:]
-                index += 1
-
-        semesters, unscheduled = self._schedule_courses(
-            profile, selection, grades, expected, limit, warnings, reserved
+        # Gen-ed slots placed while scheduling: First-Year Foundations (first-year
+        # seminar, language, data literacy) over the first two semesters, then up to
+        # ``per_semester`` others each semester. Whatever is left is placed afterwards.
+        # Reminders met by courses you take anyway ("Research and Discovery": 0 credits)
+        # belong to the second half of college.
+        later = [p for p in selection.gen_ed_placeholders if p.credits == 0]
+        gen_eds = _GenEds(
+            [p for p in selection.gen_ed_placeholders if _first_year(p.reasons)],
+            [
+                p
+                for p in selection.gen_ed_placeholders
+                if not _first_year(p.reasons) and p not in later
+            ],
+            per_semester,
         )
-        for placeholder in leftover + selection.placeholders:
+        semesters, unscheduled = self._schedule_courses(
+            profile, selection, grades, expected, limit, warnings, gen_eds, standing, pace
+        )
+        for placeholder in gen_eds.first_year + gen_eds.others + selection.placeholders:
             self._place(placeholder, semesters, profile, limit, warnings)
+        for placeholder in later:
+            self._place(placeholder, semesters, profile, limit, warnings, len(semesters) // 2)
         self._add_free_electives(semesters, earned, profile, limit, warnings)
         while semesters and not semesters[-1].items:
             semesters.pop()
@@ -377,6 +475,20 @@ class DegreePlanner:
             programs.append(self._programs[self._default_gen_ed_id])
         return sorted(programs, key=lambda p: _PROGRAM_ORDER[p.kind])
 
+    def _implied(self, done: Iterable[str]) -> set[str]:
+        """``done`` plus every course they certainly required, transitively."""
+        implied = set(done)
+        frontier = list(implied)
+        while frontier:
+            course = self._catalog.get(frontier.pop())
+            if course is None or course.prerequisites is None:
+                continue
+            for before in certainly_required(course.prerequisites):
+                if before not in implied:
+                    implied.add(before)
+                    frontier.append(before)
+        return implied
+
     def _cost(self, course_id: str, passed: set[str]) -> int:
         """Price of adding a course: itself plus the courses you'd still need to qualify.
 
@@ -389,13 +501,16 @@ class DegreePlanner:
         frontier = [course_id]
         while frontier:
             course = self._catalog.get(frontier.pop())
-            if course is None or course.prerequisites is None:
+            if course is None:
                 continue
-            for missing in courses_to_satisfy(course.prerequisites, have):
-                if missing not in needed:
-                    needed.add(missing)
-                    have[missing] = Grade.A  # assume it's taken, then look at its own needs
-                    frontier.append(missing)
+            for expr in (course.prerequisites, course.concurrent):
+                if expr is None:
+                    continue
+                for missing in courses_to_satisfy(expr, have):
+                    if missing not in needed:
+                        needed.add(missing)
+                        have[missing] = Grade.A  # assume it's taken, then look at its needs
+                        frontier.append(missing)
         return 1 + len(needed)
 
     def _select_for_program(
@@ -456,7 +571,7 @@ class DegreePlanner:
             # (gen eds) we don't presume to pick a course for the student.
             suggestions = []
             # Prerequisites already in the plan cost nothing extra.
-            have = passed | set(selection.reasons)
+            have = passed | set(selection.reasons) | selection.placed_out
             if req.matcher.attribute is None and not req.matcher.not_subjects:
                 suggestions = sorted(
                     (
@@ -619,6 +734,9 @@ class DegreePlanner:
             for rp in pp.requirements
         }
         done = dict(best_grades(profile.completed))
+        passed_ids = {c for c, g in done.items() if g.is_passing}
+        implied = self._implied(passed_ids | profile.placed_out) - passed_ids
+        done.update(dict.fromkeys(implied - done.keys(), _ASSUMED_GRADE))
         # Step 2 narrowed a requirement to the concentration's courses when they could
         # complete it: then everything planned for it is one of them, with no open slot.
         planned_for: dict[str, list[str | None]] = {}
@@ -760,11 +878,11 @@ class DegreePlanner:
             course = self._catalog.get(course_id)
             if course is None:
                 continue
-            if course.prerequisites is not None:
+            for expr, alongside in ((course.prerequisites, False), (course.concurrent, True)):
+                if expr is None:
+                    continue
                 assumed = {**grades, **dict.fromkeys(selection.reasons, _ASSUMED_GRADE)}
-                needed = courses_to_satisfy(
-                    course.prerequisites, assumed, cost=lambda c: self._cost(c, passed)
-                )
+                needed = courses_to_satisfy(expr, assumed, cost=lambda c: self._cost(c, passed))
                 for prereq_id in sorted(needed):
                     if prereq_id not in self._catalog:
                         warnings.append(
@@ -776,7 +894,12 @@ class DegreePlanner:
                             f"Your grade in {prereq_id} ({grades[prereq_id].value}) doesn't meet "
                             f"the minimum required for {course_id}, so the plan includes a retake."
                         )
-                    selection.add(prereq_id, f"Prerequisite for {course_id}")
+                    selection.add(
+                        prereq_id,
+                        f"Take before or with {course_id}"
+                        if alongside
+                        else f"Prerequisite for {course_id}",
+                    )
                     queue.append(prereq_id)
             for coreq_id in sorted(course.corequisites):
                 if coreq_id in self._catalog and coreq_id not in passed | set(selection.reasons):
@@ -784,10 +907,24 @@ class DegreePlanner:
                     queue.append(coreq_id)
 
     def _can_take(self, course_id: str, grades: Mapping[str, Grade], term: Term) -> bool:
+        """Offered that season, with prerequisites done in an earlier semester. (Its
+        "pre- or corequisites" are checked separately: they may come the same semester.)"""
         course = self._catalog.require(course_id)
         if not course.is_offered_in(term.season):
             return False
         return course.prerequisites is None or is_satisfied(course.prerequisites, grades)
+
+    def _alongside_needed(
+        self, course: Course, grades: Mapping[str, Grade], pending: set[str]
+    ) -> list[str] | None:
+        """Courses still to add *this* semester for ``course``'s pre- or corequisites:
+        [] if none, None if they can't be met this semester (one isn't pending)."""
+        if course.concurrent is None or is_satisfied(course.concurrent, grades):
+            return []
+        options = {c: Grade.A for c in pending}
+        if not is_satisfied(course.concurrent, {**grades, **options}):
+            return None
+        return sorted(courses_to_satisfy(course.concurrent, grades))
 
     def _schedule_courses(
         self,
@@ -797,9 +934,11 @@ class DegreePlanner:
         expected: int,
         limit: int,
         warnings: list[str],
-        reserved: Mapping[int, list[PlannedItem]],
+        gen_eds: _GenEds,
+        standing: int = 0,
+        pace: Pace | None = None,
     ) -> tuple[list[PlannedSemester], set[str]]:
-        """Step 4. ``reserved`` holds items placed in a semester before any course is."""
+        """Step 4, with the gen-ed slots ``gen_eds`` placed along the way."""
         pending = {c for c in selection.reasons if c in self._catalog}
         heights: dict[str, int] = {}
         try:
@@ -808,6 +947,14 @@ class DegreePlanner:
             ).chain_heights()
         except CycleError as exc:
             warnings.append(f"Course data contains a prerequisite cycle ({exc}).")
+        # A course taken "before or with" another starts at least as early, so it inherits
+        # that course's chain height (a few rounds reach a fixed point in practice).
+        for _ in range(4):
+            for course_id in pending:
+                concurrent = self._catalog.require(course_id).concurrent
+                for before in referenced_courses(concurrent) if concurrent else ():
+                    if before in pending:
+                        heights[before] = max(heights.get(before, 0), heights.get(course_id, 0))
 
         planned_grades = dict(grades)
         semesters: list[PlannedSemester] = []
@@ -815,7 +962,7 @@ class DegreePlanner:
         for index in range(limit):
             if not pending and index >= expected:
                 break
-            semester = PlannedSemester(term, list(reserved.get(index, [])))
+            semester = PlannedSemester(term)
             self._fill_semester(
                 semester,
                 pending,
@@ -823,6 +970,10 @@ class DegreePlanner:
                 heights,
                 selection,
                 profile.max_credits_per_semester,
+                standing + index,
+                pace,
+                gen_eds if index < expected else None,
+                index,
             )
             semesters.append(semester)
             # Courses count as "done" only for *later* semesters.
@@ -850,7 +1001,19 @@ class DegreePlanner:
         heights: Mapping[str, int],
         selection: _Selection,
         max_credits: int,
+        standing: int = 0,
+        pace: Pace | None = None,
+        gen_eds: _GenEds | None = None,
+        index: int = 0,
     ) -> None:
+        """Fill one semester, in order: the student's picks and first-year courses;
+        gateway courses (ones that unlock others), longest chain first; gen-ed slots from
+        ``gen_eds``; then every other course that fits.
+
+        ``standing``: this semester's number in the student's career (0 = first-year
+        fall). ``pace`` keeps advanced courses for later; None plans any course as soon as
+        it can.
+        ``index``: this semester's place in the plan (0 = the first one planned)."""
         pinned = selection.pinned
         eligible = [
             c
@@ -858,11 +1021,22 @@ class DegreePlanner:
             if self._can_take(c, grades, semester.term)
             # A course picked for a later semester waits for it.
             and ((wanted := pinned.get(c)) is None or wanted <= semester.term)
+            and (
+                pace is None
+                or c in pinned
+                or standing >= _earliest_standing(pace, self._catalog.require(c).level)
+            )
         ]
+        first_year = {c for c in eligible if _first_year(selection.reasons.get(c, ()))}
         eligible_set = set(eligible)
+        # Courses this semester count for "pre- or corequisites" ("CHEM 101L: before or
+        # with CHEM 101"), so a course can join once its partner is in.
+        this_term = dict(grades)
+        this_term.update({i.course_id: _ASSUMED_GRADE for i in semester.items if i.course_id})
         eligible.sort(
             key=lambda c: (
                 c not in pinned,  # the student's picks first
+                c not in first_year,  # then ENGL 105, IDST 101 and the like
                 -heights.get(c, 0),  # longest chain first
                 c in selection.flexible,  # required before optional
                 self._catalog.require(c).level,
@@ -870,33 +1044,89 @@ class DegreePlanner:
             )
         )
         per_subject: Counter[str] = Counter()
-        for course_id in eligible:
-            if course_id not in pending:  # already added as someone's corequisite
-                continue
-            course = self._catalog.require(course_id)
-            bundle = [course] + [
-                self._catalog.require(co) for co in sorted(course.corequisites) if co in pending
-            ]
-            if any(c.course_id not in eligible_set for c in bundle[1:]):
-                continue
-            if semester.credits + sum(c.credits for c in bundle) > max_credits:
-                continue
-            if per_subject[course.subject] >= MAX_COURSES_PER_SUBJECT_PER_SEMESTER:
-                continue
-            for c in bundle:
-                semester.items.append(
-                    PlannedItem(
-                        label=f"{c.course_id}: {c.title}",
-                        credits=c.credits,
-                        kind=ItemKind.COURSE,
-                        course_id=c.course_id,
-                        reasons=tuple(selection.reasons[c.course_id]),
-                        flexible=c.course_id in selection.flexible,
-                        requirement=selection.picked_for.get(c.course_id),
-                    )
+
+        def add_all(candidates: list[str]) -> None:
+            added = True
+            while added:  # another pass: a course added may let one skipped earlier in
+                added = False
+                for course_id in candidates:
+                    if course_id in pending and self._try_add(
+                        course_id,
+                        semester,
+                        pending,
+                        eligible_set,
+                        this_term,
+                        selection,
+                        max_credits,
+                        per_subject,
+                        MAX_COURSES_PER_SUBJECT_PER_SEMESTER
+                        if standing < 4
+                        else MAX_COURSES_PER_SUBJECT_UPPER_LEVEL,
+                    ):
+                        added = True
+
+        add_all([c for c in eligible if c in pinned or c in first_year])
+        # A paced plan puts First-Year Foundations before gateway courses; the plain plan
+        # (the fallback when a tight major can't spare the room) puts gateways first.
+        if gen_eds is not None and pace is not None:
+            gen_eds.place_first_year(semester, max_credits, index)
+        add_all([c for c in eligible if heights.get(c, 0)])
+        if gen_eds is not None:
+            gen_eds.place(semester, max_credits, index)
+        add_all(eligible)
+
+    def _try_add(
+        self,
+        course_id: str,
+        semester: PlannedSemester,
+        pending: set[str],
+        eligible: set[str],
+        this_term: dict[str, Grade],
+        selection: _Selection,
+        max_credits: int,
+        per_subject: Counter[str],
+        subject_cap: int = MAX_COURSES_PER_SUBJECT_PER_SEMESTER,
+    ) -> bool:
+        """Add ``course_id`` to ``semester`` with its corequisites and whatever it must be
+        taken alongside, if they all fit. Returns whether it was added."""
+        course = self._catalog.require(course_id)
+        alongside = self._alongside_needed(course, this_term, pending)
+        if alongside is None:
+            return False
+        ids = dict.fromkeys([course_id, *alongside])
+        for member in list(ids):
+            for co in sorted(self._catalog.require(member).corequisites):
+                if co in pending:
+                    ids[co] = None
+        bundle = [self._catalog.require(c) for c in ids]
+        if any(c.course_id not in eligible for c in bundle[1:]):
+            return False
+        # Partners must not need yet more courses alongside them.
+        together = {**this_term, **dict.fromkeys(ids, _ASSUMED_GRADE)}
+        if any(
+            c.concurrent is not None and not is_satisfied(c.concurrent, together) for c in bundle
+        ):
+            return False
+        if semester.credits + sum(c.credits for c in bundle) > max_credits:
+            return False
+        if per_subject[course.subject] >= subject_cap:
+            return False
+        for c in bundle:
+            semester.items.append(
+                PlannedItem(
+                    label=f"{c.course_id}: {c.title}",
+                    credits=c.credits,
+                    kind=ItemKind.COURSE,
+                    course_id=c.course_id,
+                    reasons=tuple(selection.reasons[c.course_id]),
+                    flexible=c.course_id in selection.flexible,
+                    requirement=selection.picked_for.get(c.course_id),
                 )
-                pending.discard(c.course_id)
-                per_subject[c.subject] += 1
+            )
+            pending.discard(c.course_id)
+            per_subject[c.subject] += 1
+            this_term[c.course_id] = _ASSUMED_GRADE
+        return True
 
     def _credits_earned(
         self, profile: StudentProfile, passed: set[str], warnings: list[str]
@@ -921,10 +1151,12 @@ class DegreePlanner:
         profile: StudentProfile,
         limit: int,
         warnings: list[str],
+        earliest: int = 0,
     ) -> bool:
-        """Put ``item`` in the lightest semester with room, adding one if allowed."""
+        """Put ``item`` in the lightest semester with room (from the ``earliest``-th on),
+        adding one if allowed."""
         cap = profile.max_credits_per_semester
-        candidates = [s for s in semesters if s.credits + item.credits <= cap]
+        candidates = [s for s in semesters[earliest:] if s.credits + item.credits <= cap]
         if not candidates and len(semesters) < limit:
             last = semesters[-1].term.next_regular() if semesters else profile.next_term
             semesters.append(PlannedSemester(last))
@@ -1075,6 +1307,14 @@ def _unlikely_suggestion(course: Course) -> bool:
     (research, internships) or only make sense paired with another course (labs)."""
     lab_only = course.number.endswith("L") and course.credits <= 2
     return lab_only or _UNLIKELY_TITLE.search(course.title) is not None
+
+
+def _earliest_standing(pace: Pace, level: int) -> int:
+    return next((standing for floor, standing in pace if level >= floor), 0)
+
+
+def _first_year(reasons: Iterable[str]) -> bool:
+    return any(FIRST_YEAR_MARK in reason for reason in reasons)
 
 
 def best_grades(completed: Iterable[CompletedCourse]) -> dict[str, Grade]:

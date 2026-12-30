@@ -813,7 +813,11 @@ SPECS: dict[str, Spec] = {
         fills=(Fill(r"Allied Science list", r"^Allied Science Electives$", count=1),)
     ),
     "psychology-major-bs": Spec(
-        fills=(Fill(r"Special Requirement Courses", r"^Special Requirements Courses$", count=1),)
+        fills=(
+            Fill(r"Special Requirement Courses", r"^Special Requirements Courses$", count=1),
+            # 13 credits: three 3-credit courses plus one 4-credit course (or a lab pair)
+            Fill(r"allied scien", r"^Allied Science Electives$", count=4),
+        )
     ),
     "public-policy-major-ba": Spec(
         fills=(

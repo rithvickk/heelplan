@@ -3,9 +3,11 @@
 import pytest
 
 from heelplan.ingest.unc_catalog import (
+    parse_concurrent,
     parse_course_page,
     parse_program_page,
     parse_requisites,
+    parse_table,
     refine_text_requirement,
 )
 
@@ -323,3 +325,88 @@ def test_bare_numbers_after_comma_or_inherit_the_subject() -> None:
     )
     assert tree["all"][0] == "ARTS 208"
     assert len(tree["all"][1]["any"]) == 3  # three possible pairs
+
+
+def test_pre_or_corequisites_are_read_on_their_own() -> None:
+    text = (
+        f"Requisites: Prerequisite, {a('PHYS 114')} or {a('PHYS 118')} ; "
+        f"Pre- or corequisite, {a('MATH 383')} ."
+    )
+    tree, coreqs = parse_requisites(text)
+    assert tree == {"any": ["PHYS 114", "PHYS 118"]}
+    assert coreqs == []
+    assert parse_concurrent(text) == "MATH 383"
+    assert parse_concurrent(f"Prerequisite, {a('COMP 110')} .") is None
+
+
+def test_lowercase_corequisite_is_not_a_prerequisite() -> None:
+    # NURS 484: reading NURS 410 as a prerequisite made it impossible to schedule
+    tree, coreqs = parse_requisites(
+        f"Requisites: Prerequisites, {a('NURS 311')} , {a('NURS 330')} , and {a('NURS 352')} ; "
+        f"corequisite, {a('NURS 410')} ."
+    )
+    assert tree == {"all": ["NURS 311", "NURS 330", "NURS 352"]}
+    assert coreqs == ["NURS 410"]
+
+
+def option_row(code: str) -> str:
+    """A course in a list to choose from: no hours of its own."""
+    return row("odd", f'<td class="codecol">{a(code)}</td><td>Title</td><td class="hourscol"></td>')
+
+
+def test_lists_under_area_headers_are_options_of_the_row_above() -> None:
+    # Environmental Studies, Sustainability Track: each pillar listed under its own header
+    table = (
+        header_row("Core Requirements")
+        + comment_row(
+            "One course from each of the Pillars of Sustainability (4 courses total):", 12
+        )
+        + header_row("Equity")
+        + "".join(option_row(c) for c in ("ANTH 306", "ENEC 309", "GEOG 437"))
+        + header_row("Economics")
+        + "".join(option_row(c) for c in ("ECON 455", "ENEC 380", "ENEC 473"))
+        + header_row("Environment")
+        + "".join(option_row(c) for c in ("ENEC 304", "ENEC 324", "BIOL 256"))
+        + header_row("Additional Requirements")
+        + course_row("ECON 101")
+    )
+    reqs = parse_table(table, "Requirements")
+    assert reqs[0]["kind"] == "choose" and reqs[0]["count"] == 4
+    assert len(reqs[0]["courses"]) == 9  # every pillar's courses
+    assert reqs[0]["name"].startswith("Core Requirements: One course from each")
+    assert reqs[1] == {
+        "id": "r2",
+        "name": "Additional Requirements",
+        "kind": "all",
+        "courses": ["ECON 101"],
+    }
+
+
+def test_distribution_rule_is_not_a_list_of_options() -> None:
+    # Philosophy: the nine courses are any PHIL courses, one from each area below
+    table = (
+        comment_row("A major requires nine PHIL courses. The nine courses must include:", 27)
+        + header_row("History of Philosophy")
+        + "".join(option_row(c) for c in ("PHIL 210", "PHIL 215"))
+        + header_row("Ethics")
+        + "".join(option_row(c) for c in ("PHIL 160", "PHIL 163"))
+    )
+    assert all(r["kind"] != "choose" or r["count"] != 9 for r in parse_table(table, "Core"))
+
+
+def test_bare_label_rows_also_separate_option_areas() -> None:
+    # Environmental Science, Quantitative Energy Systems: "Informatics", "Statistics"...
+    table = (
+        comment_row("Two courses each from two of the following quantitative skills", 12)
+        + comment_row("Informatics")
+        + "".join(option_row(c) for c in ("BUSI 410", "INLS 161", "INLS 382", "STOR 305"))
+        + comment_row("Statistics")
+        + "".join(option_row(c) for c in ("ENEC 562", "STOR 455", "STOR 435", "STOR 556"))
+        + comment_row(
+            "Enough General Education courses and free electives to satisfy 120-credit hours.", 51
+        )
+    )
+    reqs = parse_table(table, "Core Requirements")
+    assert (reqs[0]["kind"], reqs[0]["count"], len(reqs[0]["courses"])) == ("choose", 4, 8)
+    # "...to satisfy 120-credit hours" is dropped: the planner adds free electives itself
+    assert refine_text_requirement(reqs[1], None, set()) is None

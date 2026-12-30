@@ -49,6 +49,7 @@ def parse_course(raw: dict[str, Any]) -> Course:
         gen_eds=frozenset(raw.get("gen_eds", [])),
         prerequisites=parse_prereq(raw.get("prerequisites")),
         corequisites=frozenset(raw.get("corequisites", [])),
+        concurrent=parse_prereq(raw.get("concurrent")),
         offered=frozenset(Season(s) for s in raw.get("offered", ["fall", "spring"])),
     )
 

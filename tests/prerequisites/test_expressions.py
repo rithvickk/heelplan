@@ -67,3 +67,12 @@ def test_parse_round_trip() -> None:
 def test_parse_rejects_malformed(bad: object) -> None:
     with pytest.raises(ValueError):
         parse_prereq(bad)
+
+
+def test_certainly_required_ignores_alternatives() -> None:
+    from heelplan.prerequisites.expressions import AllOf, AnyOf, CourseReq, certainly_required
+
+    expr = AllOf((CourseReq("MATH 110"), AnyOf((CourseReq("MATH 130"), CourseReq("MATH 129P")))))
+    assert certainly_required(expr) == {"MATH 110"}
+    both = AnyOf((AllOf((CourseReq("COMP 110"), CourseReq("MATH 231"))), CourseReq("COMP 110")))
+    assert certainly_required(both) == {"COMP 110"}

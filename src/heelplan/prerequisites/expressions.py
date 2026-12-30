@@ -102,6 +102,17 @@ def referenced_courses(expr: PrereqExpr) -> frozenset[str]:
     raise TypeError(f"Not a prerequisite expression: {expr!r}")
 
 
+def certainly_required(expr: PrereqExpr) -> frozenset[str]:
+    """Courses needed on *every* way through ``expr``: all of an AND, but only what every
+    branch of an OR shares. "MATH 110 and (MATH 130 or 129P)" -> {"MATH 110"}."""
+    if isinstance(expr, CourseReq):
+        return frozenset({expr.course_id})
+    sets = [certainly_required(child) for child in expr.children]
+    if isinstance(expr, AllOf):
+        return frozenset().union(*sets)
+    return frozenset.intersection(*sets) if sets else frozenset()
+
+
 def courses_to_satisfy(
     expr: PrereqExpr,
     grades: GradeBook,

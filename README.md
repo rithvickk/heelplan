@@ -9,9 +9,8 @@
 PDF and HeelPlan reads your programs, courses, grades and IDEAs gen eds, matches them to
 every program in the [UNC catalog](https://catalog.unc.edu/undergraduate/programs-study/),
 asks for your concentration, and builds a semester-by-semester plan to graduation where you
-can swap any open slot for the course you want. It also shows what slips if you delay a
-course, finds every conflict-free weekly schedule for next term, and helps you get into
-full classes. No Tracker? The demo has a made-up sample student.
+can swap any open slot for the course you want, and shows what slips if you delay a
+course. No Tracker? The demo has a made-up sample student.
 
 ### ▶ [Try the live demo](https://rithvickk.github.io/heelplan/)
 
@@ -24,8 +23,7 @@ everything happens locally and nothing you enter leaves your device
 
 The planner is a short walkthrough, one screen at a time: **import your Tar Heel Tracker →
 choose your concentration (only if your major has them) → what you still need → choose your
-electives → your plan, one tab per school year, where any course can be swapped or moved →
-next semester's schedule**. Your year, programs, courses and gen eds come from the Tracker;
+electives → your plan, one tab per school year, where any course can be swapped or moved**. Your year, programs, courses and gen eds come from the Tracker;
 they are one click away if something needs correcting
 ([why Tracker-only](docs/adr/0012-tracker-only-start.md)).
 
@@ -51,26 +49,19 @@ they are one click away if something needs correcting
 |---|---|---|
 | 🗓️ | **Plan to graduation**: semesters, 120 credits, retakes, AP credit, double majors | Greedy list scheduling by prerequisite chain height, with gen eds front-loaded when that costs nothing |
 | 🔀 | **What if I delay a course?** | Longest-path DP on the prerequisite DAG, plus a fixed-point cascade over your plan |
-| 🧩 | **Schedule builder**: every conflict-free combination of sections, ranked | Backtracking search, most-constrained course first, penalty scoring with explanations |
-| 🎟️ | **Waitlist helper**: seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
+| 🧩 | **Schedule builder** (API only): every conflict-free combination of sections, ranked | Backtracking search, most-constrained course first, penalty scoring with explanations |
+| 🎟️ | **Waitlist helper** (API only): seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |
 | ✅ | **Plan validator** for plans you build yourself | AND/OR prerequisite trees with minimum grades |
 | 📚 | **Every UNC program and course**: 198 majors, minors and concentrations, ~7,100 courses | Polite importer parses catalog.unc.edu into JSON ([ADR 0006](docs/adr/0006-import-unc-catalog.md)) |
 | 📄 | **Import your Tar Heel Tracker**: programs, courses, grades, in-progress courses, gen eds and credits from the PDF | pdf.js extracts the text in the browser (the PDF is never uploaded); a pure-Python parser maps it onto the catalog ([ADR 0007](docs/adr/0007-tar-heel-tracker-import.md)) |
 | 🎓 | **Full IDEAs in Action gen eds**: first-year foundations, focus capacities, reflection and integration, FAD | Catalog gen-ed codes, a checklist for anything finished another way, and "Mark done" for rules HeelPlan can't check |
 | 🗓️ | **Your graduation goal**: pick when you want to finish; if the plan can't make it, HeelPlan finds the lightest credit load that does | The planner re-plans at heavier loads up to 18 credits and offers the fix as one button ([ADR 0008](docs/adr/0008-graduation-goal.md)) |
-| 💡 | **Course ideas for every open slot**: gen eds, electives and fillers come with real courses you could take, best double-dippers first, each with a Rate My Professors search and catalog link | Planner step 6 ranks takeable courses per slot ([ADR 0009](docs/adr/0009-course-ideas-and-rmp-links.md)) |
-| 🗓️ | **Real Spring 2027 sections**: every course's sections, times and open seats from UNC's public Class Search, in the schedule builder and in course ideas | A polite importer that never reads what UNC chose not to publish ([ADR 0010](docs/adr/0010-public-class-search.md)) |
+| 💡 | **Course ideas for every open slot**: gen eds, electives and fillers come with real courses you could take, best double-dippers first, each with a Rate My Professors search and catalog link | The planner ranks takeable courses per slot ([ADR 0009](docs/adr/0009-course-ideas-and-rmp-links.md)) |
+| 🗓️ | **Real Spring 2027 sections**: every course's sections, times and open seats from UNC's public Class Search, shown with course ideas | A polite importer that never reads what UNC chose not to publish ([ADR 0010](docs/adr/0010-public-class-search.md)) |
 | 🎯 | **Concentrations and your own picks**: choose your concentration, track or pathway (34 majors, 175 options), then choose your electives and move any course to the semester you want; a pathway that can cover your electives narrows them to its own courses | Hand-reviewed spec of every catalog table; the planner schedules your picks first ([ADR 0011](docs/adr/0011-concentrations-and-course-picks.md)) |
 | ☑️ | **No typing**: everything starts from the Tracker; the rest is tap-to-choose pills and drop-downs | Requirement course lists served by `GET /programs`; hash routing so the browser's Back button moves between steps |
 
 ![Your plan: a tab per school year, each course with a Swap or Move menu, colour-coded by what it counts for](docs/images/plan.png)
-
-<table>
-<tr>
-<td width="50%"><img src="docs/images/schedule.png" alt="Schedule builder ranking conflict-free section combinations"></td>
-<td width="50%"><img src="docs/images/waitlist.png" alt="Waitlist helper showing seat status and advice"></td>
-</tr>
-</table>
 
 ## Engineering highlights
 

@@ -731,3 +731,184 @@ def test_moving_a_required_course_keeps_what_it_counts_for(planner: DegreePlanne
         StudentProfile(("MINI",), 1, FALL_2027, placements=(CoursePlacement("ART 101", later),))
     )
     assert any("ART 101 is no longer in your plan" in w for w in gone.warnings)
+
+
+# ------------------------------------------------- progression: order and pacing
+
+
+def _all_of(*course_ids: str, name: str = "Core") -> Requirement:
+    return Requirement(
+        name.lower().replace(" ", "-")[:20],
+        name,
+        RequirementKind.ALL,
+        CourseMatcher(courses=frozenset(course_ids)),
+    )
+
+
+def test_lab_goes_with_its_lecture_never_before_it() -> None:
+    lecture = make_course("CHEM 101")
+    lab = make_course("CHEM 101L", 1, concurrent=CourseReq("CHEM 101"))
+    plan = _one_program_planner([lecture, lab], _all_of("CHEM 101L")).generate(
+        StudentProfile(("P",), 1, FALL_2027)
+    )
+    terms = _term_of(plan)
+    assert terms["CHEM 101"] == terms["CHEM 101L"] == FALL_2027  # added and paired
+
+
+def test_pre_or_corequisite_comes_first_or_together() -> None:
+    courses = [
+        make_course("MATH 231"),
+        make_course("MATH 383", prereq=CourseReq("MATH 231")),
+        make_course("PHYS 331", concurrent=CourseReq("MATH 383")),
+    ]
+    plan = _one_program_planner(courses, _all_of("PHYS 331")).generate(
+        StudentProfile(("P",), 2, FALL_2027)
+    )
+    terms = _term_of(plan)
+    assert terms["MATH 383"] <= terms["PHYS 331"]
+    assert terms["MATH 231"] < terms["MATH 383"]
+
+
+def test_placement_counts_only_as_a_prerequisite() -> None:
+    courses = [make_course("MATH 130"), make_course("MATH 231", 4, prereq=CourseReq("MATH 130"))]
+    planner = _one_program_planner(courses, _all_of("MATH 231"))
+    placed = planner.generate(
+        StudentProfile(("P",), 1, FALL_2027, placed_out=frozenset({"MATH 130"}))
+    )
+    assert "MATH 130" not in _planned(placed)
+    assert _term_of(placed)["MATH 231"] == FALL_2027
+    assert placed.credits_earned == 0  # placement earns no credit
+    unplaced = planner.generate(StudentProfile(("P",), 1, FALL_2027))
+    assert _term_of(unplaced)["MATH 130"] < _term_of(unplaced)["MATH 231"]
+
+
+def test_advanced_courses_wait_for_class_standing() -> None:
+    courses = [make_course("HIST 101"), make_course("HIST 398"), make_course("HIST 590")]
+    plan = _one_program_planner(courses, _all_of("HIST 101", "HIST 398", "HIST 590")).generate(
+        StudentProfile(("P",), 1, FALL_2027)
+    )
+    terms = _term_of(plan)
+    assert terms["HIST 101"] == FALL_2027
+    assert terms["HIST 398"] >= Term(Season.FALL, 2028)  # sophomore year
+    assert terms["HIST 590"] >= Term(Season.SPRING, 2030)  # second half of junior year
+
+
+def test_pacing_never_delays_graduation() -> None:
+    courses = [make_course("HIST 590"), make_course("HIST 591")]
+    plan = _one_program_planner(courses, _all_of("HIST 590", "HIST 591")).generate(
+        StudentProfile(("P",), 4, FALL_2027)  # a senior with two semesters left
+    )
+    terms = _term_of(plan)
+    assert set(terms) == {"HIST 590", "HIST 591"}
+    assert max(terms.values()) <= Term(Season.SPRING, 2028)
+
+
+def test_first_year_foundations_come_before_gateway_courses() -> None:
+    # Five major courses that each unlock another would fill the first fall on their own.
+    courses = [make_course("ENGL 105")]
+    for n in range(1, 6):
+        courses += [
+            make_course(f"AAA 10{n}"),
+            make_course(f"AAA 20{n}", prereq=CourseReq(f"AAA 10{n}")),
+        ]
+    major = Program(
+        "P",
+        "P",
+        ProgramKind.MAJOR,
+        "2025-2026",
+        (_all_of(*(c.course_id for c in courses if c.subject == "AAA")),),
+    )
+    gen_ed = Program(
+        "GE",
+        "Gen Ed",
+        ProgramKind.GEN_ED,
+        "2025-2026",
+        (_all_of("ENGL 105", name="First-Year Foundations: Writing"),),
+    )
+    planner = DegreePlanner(Catalog(courses, []), {"P": major, "GE": gen_ed}, "GE")
+    terms = _term_of(planner.generate(StudentProfile(("P",), 1, FALL_2027)))
+    assert terms["ENGL 105"] == FALL_2027
+
+
+def test_passed_courses_imply_what_they_required() -> None:
+    # Passed Calculus I, so past algebra: CHEM 101's "MATH 110" doesn't add MATH 110.
+    courses = [
+        make_course("MATH 110"),
+        make_course("MATH 130", prereq=CourseReq("MATH 110")),
+        make_course("MATH 231", 4, prereq=CourseReq("MATH 130")),
+        make_course("CHEM 101", prereq=CourseReq("MATH 110")),
+    ]
+    plan = _one_program_planner(courses, _all_of("CHEM 101")).generate(
+        StudentProfile(("P",), 1, FALL_2027, completed=(CompletedCourse("MATH 231", "B"),))
+    )
+    assert _planned(plan) == {"CHEM 101"}
+    assert _term_of(plan)["CHEM 101"] == FALL_2027
+
+
+# ------------------------------------------- swaps: prerequisites and plan length
+
+
+def test_an_either_or_prerequisite_prefers_the_undergraduate_course() -> None:
+    courses = [
+        make_course("BIOS 650"),
+        make_course("STOR 435"),
+        make_course("COMP 562", prereq=AnyOf((CourseReq("BIOS 650"), CourseReq("STOR 435")))),
+    ]
+    plan = _one_program_planner(courses, _all_of("COMP 562")).generate(
+        StudentProfile(("P",), 2, FALL_2027)
+    )
+    assert _planned(plan) == {"STOR 435", "COMP 562"}
+
+
+def test_prerequisite_cost_counts_the_whole_chain() -> None:
+    # COMP 430 needs MATH 202, which needs MATH 101: two more courses. COMP 420 needs one.
+    courses = [
+        make_course("MATH 101"),
+        make_course("MATH 202", prereq=CourseReq("MATH 101")),
+        make_course("PHYS 101"),
+        make_course("COMP 430", prereq=CourseReq("MATH 202")),
+        make_course("COMP 420", prereq=CourseReq("PHYS 101")),
+    ]
+    elective = Requirement(
+        "el", "Elective", RequirementKind.CHOOSE, CourseMatcher(subject="COMP"), count=1
+    )
+    plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 2, FALL_2027))
+    assert _planned(plan) == {"PHYS 101", "COMP 420"}
+    picked = next(i for i in _items(plan) if i.course_id == "COMP 420")
+    # The swap menu says what the other choice would add.
+    assert picked.alternatives == ("COMP 430",)
+    assert picked.alternative_needs == {"COMP 430": ("MATH 101", "MATH 202")}
+
+
+def test_ready_swaps_are_listed_before_ones_that_add_courses() -> None:
+    courses = [
+        make_course("MATH 101"),
+        make_course("COMP 410"),
+        make_course("COMP 420", prereq=CourseReq("MATH 101")),
+        make_course("COMP 430"),
+    ]
+    elective = Requirement(
+        "el", "Elective", RequirementKind.CHOOSE, CourseMatcher(subject="COMP"), count=1
+    )
+    plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 2, FALL_2027))
+    picked = next(i for i in _items(plan) if i.course_id)
+    assert picked.course_id in {"COMP 410", "COMP 430"}
+    assert picked.alternatives[-1] == "COMP 420"
+    assert picked.alternative_needs.get("COMP 420") == ("MATH 101",)
+    assert all(c not in picked.alternative_needs for c in picked.alternatives[:-1])
+
+
+def test_one_subject_cap_never_adds_a_semester() -> None:
+    # A senior with two semesters left and ten business courses: the per-subject limit
+    # (spreading a subject out) would need a third semester, so the plan ignores it.
+    courses = [make_course(f"BUSI 4{n:02d}") for n in range(10)]
+    done = [make_course(f"HIST {n}") for n in range(101, 131)]  # 90 credits so far
+    planner = _one_program_planner([*courses, *done], _all_of(*(c.course_id for c in courses)))
+    plan = planner.generate(
+        StudentProfile(
+            ("P",), 4, FALL_2027, completed=tuple(CompletedCourse(c.course_id, "B") for c in done)
+        )
+    )
+    terms = _term_of(plan)
+    assert len(terms) == 10
+    assert max(terms.values()) <= Term(Season.SPRING, 2028)

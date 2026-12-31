@@ -29,6 +29,8 @@ class Course:
     gen_eds: frozenset[str] = frozenset()
     prerequisites: PrereqExpr | None = None
     corequisites: frozenset[str] = frozenset()
+    # "Pre- or corequisites": finished before this course or taken in the same semester
+    concurrent: PrereqExpr | None = None
     offered: frozenset[Season] = _DEFAULT_OFFERED
 
     def __post_init__(self) -> None:

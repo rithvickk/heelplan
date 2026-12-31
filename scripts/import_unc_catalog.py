@@ -34,6 +34,7 @@ from heelplan.ingest.unc_catalog import (  # noqa: E402
     refine_text_requirement,
 )
 from heelplan.ingest.unc_concentrations import SPECS, apply_spec  # noqa: E402
+from heelplan.prerequisites.expressions import parse_prereq, referenced_courses  # noqa: E402
 from heelplan.prerequisites.graph import DependencyGraph  # noqa: E402
 
 CACHE = ROOT / ".cache" / "unc-catalog"
@@ -88,12 +89,13 @@ def load_courses() -> list[dict[str, Any]]:
     known = set(courses)
 
     for raw in courses.values():
-        if "prerequisites" in raw:
-            pruned = prune(raw["prerequisites"], known - {course_id(raw)})
-            if pruned is None:
-                del raw["prerequisites"]
-            else:
-                raw["prerequisites"] = pruned
+        for key in ("prerequisites", "concurrent"):
+            if key in raw:
+                pruned = prune(raw[key], known - {course_id(raw)})
+                if pruned is None:
+                    del raw[key]
+                else:
+                    raw[key] = pruned
         if "corequisites" in raw:
             raw["corequisites"] = [c for c in raw["corequisites"] if c in known]
             if not raw["corequisites"]:
@@ -111,7 +113,23 @@ def load_courses() -> list[dict[str, Any]]:
         if raw["prerequisites"] is None:
             del raw["prerequisites"]
         broken += 1
-    print(f"Courses: {len(courses)} ({broken} prerequisite cycle edges removed)")
+    # "Take A before or with B" can't hold if B must come strictly before A.
+    contradictions = 0
+    for raw in courses.values():
+        if "concurrent" not in raw:
+            continue
+        later = graph.descendants(course_id(raw))
+        for ref in sorted(referenced_courses(parse_prereq(raw["concurrent"]))):
+            if ref in later:
+                raw["concurrent"] = remove_ref(raw["concurrent"], ref)
+                contradictions += 1
+                if raw["concurrent"] is None:
+                    del raw["concurrent"]
+                    break
+    print(
+        f"Courses: {len(courses)} ({broken} prerequisite cycle edges, "
+        f"{contradictions} contradictory pre- or corequisites removed)"
+    )
     return sorted(courses.values(), key=lambda c: (c["subject"], _number_key(c["number"])))
 
 

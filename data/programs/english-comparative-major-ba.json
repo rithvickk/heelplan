@@ -263,18 +263,9 @@
      "description": "",
      "requirements": [
       {
-       "name": "Concentration in Science, Medicine, and Literature: Select four (4) electives from the lists below:",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "Select four (4) electives from the lists below:"
-       },
-       "id": "concentration-concentration-in-science-medicine-and-li-0r1"
-      },
-      {
-       "name": "Concentration in Science, Medicine, and Literature: Courses in the department",
+       "name": "Concentration in Science, Medicine, and Literature: Select four (4) electives from the lists below",
        "kind": "choose",
-       "count": 1,
+       "count": 4,
        "courses": [
         "ENGL 71",
         "ENGL 161",
@@ -291,15 +282,7 @@
         "ENGL 593",
         "ENGL 610",
         "ENGL 611",
-        "ENGL 695"
-       ],
-       "id": "concentration-concentration-in-science-medicine-and-li-0r2"
-      },
-      {
-       "name": "Concentration in Science, Medicine, and Literature: Courses outside the department (no more than two)",
-       "kind": "choose",
-       "count": 2,
-       "courses": [
+        "ENGL 695",
         "AAAD 387",
         "ANTH 147",
         "ANTH 204",
@@ -336,7 +319,7 @@
         "WGST 370",
         "WGST 388"
        ],
-       "id": "concentration-concentration-in-science-medicine-and-li-0r3"
+       "id": "concentration-concentration-in-science-medicine-and-li-0r1"
       },
       {
        "name": "Concentration in Science, Medicine, and Literature: Select three (3) additional courses from ENGL and/or CMPL",
@@ -345,7 +328,7 @@
        "match": {
         "text": "Select three (3) additional courses from ENGL and/or CMPL"
        },
-       "id": "concentration-concentration-in-science-medicine-and-li-0r4"
+       "id": "concentration-concentration-in-science-medicine-and-li-0r2"
       }
      ],
      "replaces": [
@@ -411,18 +394,9 @@
      "description": "",
      "requirements": [
       {
-       "name": "Concentration in Social Justice and Literature: Select four (4) courses from the lists below:",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "Select four (4) courses from the lists below:"
-       },
-       "id": "concentration-concentration-in-social-justice-and-lite-0r1"
-      },
-      {
-       "name": "Concentration in Social Justice and Literature: Courses in the department",
+       "name": "Concentration in Social Justice and Literature: Select four (4) courses from the lists below",
        "kind": "choose",
-       "count": 1,
+       "count": 4,
        "courses": [
         "CMPL 180",
         "CMPL 258",
@@ -471,18 +445,10 @@
         "ENGL 665",
         "ENGL 666",
         "ENGL 685",
-        "ENGL 670"
-       ],
-       "id": "concentration-concentration-in-social-justice-and-lite-0r2"
-      },
-      {
-       "name": "Concentration in Social Justice and Literature: Courses outside the department (no more than two)",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENGL 670",
         "AAAD 354"
        ],
-       "id": "concentration-concentration-in-social-justice-and-lite-0r3"
+       "id": "concentration-concentration-in-social-justice-and-lite-0r1"
       },
       {
        "name": "Concentration in Social Justice and Literature: Select three (3) additional courses in ENGL and/or CMPL",
@@ -491,7 +457,7 @@
        "match": {
         "text": "Select three (3) additional courses in ENGL and/or CMPL"
        },
-       "id": "concentration-concentration-in-social-justice-and-lite-0r4"
+       "id": "concentration-concentration-in-social-justice-and-lite-0r2"
       }
      ],
      "replaces": [
@@ -574,16 +540,7 @@
        "id": "concentration-concentration-in-writing-editing-and-dig-0r1"
       },
       {
-       "name": "Concentration in Writing, Editing, and Digital Publishing: Select four (4) courses from the following lists:",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "Select four (4) courses from the following lists:"
-       },
-       "id": "concentration-concentration-in-writing-editing-and-dig-0r2"
-      },
-      {
-       "name": "Concentration in Writing, Editing, and Digital Publishing: Courses in the department (as many as four)",
+       "name": "Concentration in Writing, Editing, and Digital Publishing: Select four (4) courses from the following lists",
        "kind": "choose",
        "count": 4,
        "courses": [
@@ -644,15 +601,7 @@
         "ENGL 487",
         "ENGL 674",
         "ENGL 675",
-        "ENGL 676"
-       ],
-       "id": "concentration-concentration-in-writing-editing-and-dig-0r3"
-      },
-      {
-       "name": "Concentration in Writing, Editing, and Digital Publishing: Courses outside the department (no more than two)",
-       "kind": "choose",
-       "count": 2,
-       "courses": [
+        "ENGL 676",
         "AMST 475",
         "BUSI 401",
         "COMM 113",
@@ -665,7 +614,7 @@
         "MEJO 153",
         "WGST 695"
        ],
-       "id": "concentration-concentration-in-writing-editing-and-dig-0r4"
+       "id": "concentration-concentration-in-writing-editing-and-dig-0r2"
       },
       {
        "name": "Concentration in Writing, Editing, and Digital Publishing: Select two (2) additional courses in ENGL and/or CMPL",
@@ -674,7 +623,7 @@
        "match": {
         "text": "Select two (2) additional courses in ENGL and/or CMPL"
        },
-       "id": "concentration-concentration-in-writing-editing-and-dig-0r5"
+       "id": "concentration-concentration-in-writing-editing-and-dig-0r3"
       }
      ],
      "replaces": [
@@ -759,18 +708,9 @@
      "description": "",
      "requirements": [
       {
-       "name": "Concentration in Creative Writing: Select five (5) courses from one of the following options:",
-       "kind": "credits",
-       "credits": 15,
-       "match": {
-        "text": "Select five (5) courses from one of the following options:"
-       },
-       "id": "concentration-concentration-in-creative-writing-0r1"
-      },
-      {
-       "name": "Combination of Genres: Any course from any track below and/or from the following list of courses",
+       "name": "Concentration in Creative Writing: Select five (5) courses from one of the following options",
        "kind": "choose",
-       "count": 1,
+       "count": 5,
        "courses": [
         "ENGL 156",
         "ENGL 259",
@@ -781,112 +721,37 @@
         "ENGL 490",
         "COMM 330",
         "COMM 433",
-        "MEJO 356"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r2"
-      },
-      {
-       "name": "Fiction Track: one of ENGL 130, ENGL 132H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "MEJO 356",
         "ENGL 130",
-        "ENGL 132H"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r3"
-      },
-      {
-       "name": "Fiction Track: one of ENGL 206, ENGL 307",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENGL 132H",
         "ENGL 206",
-        "ENGL 307"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r4"
-      },
-      {
-       "name": "Fiction Track",
-       "kind": "all",
-       "courses": [
         "ENGL 210",
         "ENGL 211",
         "ENGL 212",
         "ENGL 214",
         "ENGL 406",
         "ENGL 693H",
-        "ENGL 694H"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r5"
-      },
-      {
-       "name": "Poetry Track: one of ENGL 131, ENGL 133H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENGL 694H",
         "ENGL 131",
-        "ENGL 133H"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r6"
-      },
-      {
-       "name": "Poetry Track: one of ENGL 207, ENGL 307",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENGL 133H",
         "ENGL 207",
-        "ENGL 307"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r7"
-      },
-      {
-       "name": "Poetry Track",
-       "kind": "all",
-       "courses": [
         "ENGL 407",
-        "ENGL 693H",
-        "ENGL 694H"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r8"
-      },
-      {
-       "name": "Musical/Musical Theater Writing Track",
-       "kind": "all",
-       "courses": [
         "ENGL 306",
         "ENGL 308",
         "ENGL 408",
         "ENGL 409",
-        "ENGL 490",
         "MUSC 166",
         "MUSC 381",
         "DRAM 231",
-        "DRAM 292"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r9"
-      },
-      {
-       "name": "Creative Nonfiction Track: one of ENGL 138, ENGL 138H, ENGL 283",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "DRAM 292",
         "ENGL 138",
-        "ENGL 283"
-       ],
-       "id": "concentration-concentration-in-creative-writing-0r10"
-      },
-      {
-       "name": "Creative Nonfiction Track",
-       "kind": "all",
-       "courses": [
+        "ENGL 283",
         "ENGL 203",
         "ENGL 204",
         "ENGL 208",
-        "ENGL 404",
-        "ENGL 693H",
-        "ENGL 694H"
+        "ENGL 404"
        ],
-       "id": "concentration-concentration-in-creative-writing-0r11"
+       "id": "concentration-concentration-in-creative-writing-0r1"
       }
      ],
      "replaces": [

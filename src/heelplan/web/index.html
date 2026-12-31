@@ -133,6 +133,8 @@
   .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
   .disclaimer { font-size: 14px; background: var(--warn-bg); border-radius: 14px; padding: 10px 14px; color: #5c4400; }
   .warn { color: var(--warn); font-size: 14px; margin: 4px 0; }
+  .swap-notice { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: #fff7e6; border: 1px solid #f0c36d; border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 14px; }
+  .swap-notice[hidden] { display: none; }
   .error { color: var(--bad); font-weight: 600; }
   .muted { color: var(--muted); font-size: 14px; }
   .meter { height: 10px; border-radius: 999px; background: #eef1f5; overflow: hidden; margin: 8px 0 14px; }
@@ -422,6 +424,7 @@
     <h2 class="title">Your semester-by-semester plan.</h2>
     <p class="disclaimer" id="disclaimer"></p>
     <div class="stats" id="summary"></div>
+    <div id="swap-notice" class="swap-notice no-print" role="status" hidden></div>
     <div id="warnings"></div>
     <div class="plan-bar no-print">
       <div class="year-tabs" id="year-tabs" role="tablist" aria-label="School years"></div>
@@ -850,6 +853,19 @@ function creditsEarned() {
 /* ------------------------------------------------------------------- plan */
 let lastPlan = null;
 let lastRequest = "";
+// Where the student starts in math (UNC's placement), when the Tracker doesn't show it.
+// Starting at MATH 231 means MATH 110 and 130 count as done for prerequisites (no credit).
+const MATH_PATH = [["MATH 110", "MATH 110 · Algebra"], ["MATH 130", "MATH 130 · Precalculus"], ["MATH 231", "MATH 231 · Calculus I"]];
+function mathDone() {
+  // Past the placement question once the Tracker shows MATH 130 or any higher math course
+  return [...state.completed.entries()].some(([id, c]) => c.grade !== "F" && /^MATH 1[3-9]\d|^MATH [2-9]\d\d/.test(id));
+}
+function placedOut() {
+  const start = picked("math");
+  if (!start || mathDone()) return [];
+  const before = MATH_PATH.map(([id]) => id).slice(0, MATH_PATH.findIndex(([id]) => id === start));
+  return before.filter(id => !state.completed.has(id));
+}
 function planRequest() {
   return {
     programs: state.chosen,
@@ -863,6 +879,7 @@ function planRequest() {
     concentrations: concentrationAnswers(),
     picks: state.picks,
     placements: state.placements,
+    placed_out: placedOut(),
   };
 }
 // Steps 4 and 5 share one plan; it's only re-fetched when an answer changed.
@@ -1073,8 +1090,18 @@ function changeMenu(item, term, terms) {
     option("", prompt),
     ...(isPick(item) ? [option("@auto", "↺ Let HeelPlan choose")] : []),
     ...(item.course_id in state.placements ? [option("@place", "↺ Let HeelPlan place it")] : []));
-  if (swaps.length) select.append(el("optgroup", { label: item.course_id ? "Swap for" : "Courses that count here" },
-    ...swaps.map(a => option(`c:${a.course_id}`, `${a.course_id} · ${shorten(a.title, 44)} · ${a.credits} cr`))));
+  // Cheapest first: fits this semester as is; lands later (prerequisites finish after
+  // this semester); adds prerequisites to the plan, which can take an extra semester.
+  const swapText = a => `${a.course_id} · ${shorten(a.title, 40)} · ${a.credits} cr`;
+  const ready = swaps.filter(a => !a.needs?.length && !a.later);
+  const later = swaps.filter(a => !a.needs?.length && a.later);
+  const adds = swaps.filter(a => a.needs?.length);
+  if (ready.length) select.append(el("optgroup", { label: item.course_id ? "Swap for" : "Courses that count here" },
+    ...ready.map(a => option(`c:${a.course_id}`, swapText(a)))));
+  if (later.length) select.append(el("optgroup", { label: "Fits a later semester (prerequisites first)" },
+    ...later.map(a => option(`c:${a.course_id}`, swapText(a)))));
+  if (adds.length) select.append(el("optgroup", { label: "Adds prerequisites (may add a semester)" },
+    ...adds.map(a => option(`c:${a.course_id}`, `${swapText(a)} · needs ${a.needs.join(", ")}`))));
   if (moves.length) select.append(el("optgroup", { label: "Move to" }, ...moves.map(t => option(`t:${t}`, t))));
   select.addEventListener("change", async () => {
     const v = select.value;
@@ -1137,7 +1164,23 @@ function electiveRow(item) {
 }
 
 const isPick = (item) => item.course_id && state.picks.some(p => p.course_id === item.course_id);
+// Shown when a swap made the plan longer, with a way back.
+function showSwapNotice(text, undo) {
+  const box = $("swap-notice");
+  if (!text) { box.hidden = true; box.replaceChildren(); return; }
+  box.replaceChildren(el("span", { textContent: text }),
+    el("button", { type: "button", className: "mini", textContent: "Undo swap", onclick: async () => {
+      state.picks = undo.picks; state.placements = undo.placements;
+      showSwapNotice(null);
+      const y = window.scrollY; await ensurePlan(); window.scrollTo({ top: y });
+    } }));
+  box.hidden = false;
+}
+
 async function chooseForSlot(item, term, courseId, pinTerms = true) {
+  const before = { picks: structuredClone(state.picks), placements: structuredClone(state.placements),
+    semesters: lastPlan.semesters.length, last: lastPlan.semesters.at(-1)?.term };
+  const chosen = (item.alternatives ?? []).find(a => a.course_id === courseId);
   const requirement = !item.requirement || item.requirement === "free-elective" ? null : item.requirement;
   if (requirement) {
     // Keep the slot's other courses where they are, so only this one changes.
@@ -1155,6 +1198,11 @@ async function chooseForSlot(item, term, courseId, pinTerms = true) {
   const y = window.scrollY;
   await ensurePlan();
   window.scrollTo({ top: y });
+  const added = lastPlan.semesters.length - before.semesters;
+  if (courseId && added > 0) {
+    const why = chosen?.needs?.length ? ` It needs ${chosen.needs.join(", ")} first.` : "";
+    showSwapNotice(`Swapping in ${courseId} adds ${added === 1 ? "a semester" : `${added} semesters`} (now through ${lastPlan.semesters.at(-1).term}).${why}`, before);
+  } else showSwapNotice(null);
 }
 
 async function showDelay() {
@@ -1265,10 +1313,18 @@ function renderImportSummary(data) {
     el("div", { className: "q" }, el("span", { className: "label", textContent: "How many credits per semester, at most?" }),
       el("span", { className: "hint", textContent: "15 is a typical full load. You can change it on your plan too." }),
       loadMenu("Most credits per semester")),
+    ...(mathDone() ? [] : [el("div", { className: "q" },
+      el("span", { className: "label", textContent: "Where do you start in math?" }),
+      el("span", { className: "hint", textContent: "From UNC's math placement. Most STEM majors start at Calculus I; starting lower adds a semester or two before calculus-based courses." }),
+      el("div", { className: "pills", id: "math-import" }))]),
     el("p", { className: "muted", textContent: "Your year, courses and gen eds are filled in, so we'll skip those questions. You can still review or change them from the next screen." }),
     el("button", { type: "button", className: "primary", onclick: next,
       textContent: focusPrograms().length ? "Choose your concentration →" : "See what I still need →" })));
   renderGrad("grad-import");
+  if (!mathDone()) {
+    const options = MATH_PATH.filter(([id]) => !state.completed.has(id));
+    pills("math-import", "math", options, picked("math") || options[0][0]);
+  }
   refreshChrome();  // the walkthrough just got shorter: renumber the stepper and buttons
 }
 
@@ -1281,7 +1337,8 @@ function renderFromTracker() {
     ...[...skipped].sort((a, b) => STEPS.indexOf(a) - STEPS.indexOf(b)).flatMap((name, i) => [
       i ? " · " : "",
       el("a", { href: `#${name}`, textContent: $(`step-${name}`).dataset.label })]),
-    ` (credit load is ${picked("max")} per semester; goal: graduate ${state.target ?? "on schedule"})`,
+    ` (credit load is ${picked("max")} per semester; goal: graduate ${state.target ?? "on schedule"}`
+      + (placedOut().length ? `; math starts at ${picked("math")})` : ")"),
   ] : []));
   $("about-from-tracker").hidden = !data;
   $("ap-q").hidden = data?.credits_earned != null;

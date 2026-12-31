@@ -102,10 +102,21 @@ def referenced_courses(expr: PrereqExpr) -> frozenset[str]:
     raise TypeError(f"Not a prerequisite expression: {expr!r}")
 
 
+def certainly_required(expr: PrereqExpr) -> frozenset[str]:
+    """Courses needed on *every* way through ``expr``: all of an AND, but only what every
+    branch of an OR shares. "MATH 110 and (MATH 130 or 129P)" -> {"MATH 110"}."""
+    if isinstance(expr, CourseReq):
+        return frozenset({expr.course_id})
+    sets = [certainly_required(child) for child in expr.children]
+    if isinstance(expr, AllOf):
+        return frozenset().union(*sets)
+    return frozenset.intersection(*sets) if sets else frozenset()
+
+
 def courses_to_satisfy(
     expr: PrereqExpr,
     grades: GradeBook,
-    cost: Callable[[str], int] | None = None,
+    cost: Callable[[str], float] | None = None,
 ) -> frozenset[str]:
     """Choose a cheap set of *additional* courses that would satisfy ``expr``.
 
@@ -116,7 +127,7 @@ def courses_to_satisfy(
     """
     cost_of = cost or (lambda _course_id: 1)
 
-    def total(courses: frozenset[str]) -> tuple[int, tuple[str, ...]]:
+    def total(courses: frozenset[str]) -> tuple[float, tuple[str, ...]]:
         # Ties break alphabetically so results are deterministic (and testable).
         return sum(cost_of(c) for c in courses), tuple(sorted(courses))
 

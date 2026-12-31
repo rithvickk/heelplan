@@ -34,6 +34,7 @@ def make_course(
     offered=None,
     coreqs=(),
     title: str | None = None,
+    concurrent=None,
 ) -> Course:
     subject, number = course_id.split()
     kwargs = {}
@@ -47,6 +48,7 @@ def make_course(
         gen_eds=frozenset(gen_eds),
         prerequisites=prereq,
         corequisites=frozenset(coreqs),
+        concurrent=concurrent,
         **kwargs,
     )
 

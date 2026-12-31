@@ -48,6 +48,7 @@ they are one click away if something needs correcting
 | | Feature | How it works |
 |---|---|---|
 | 🗓️ | **Plan to graduation**: semesters, 120 credits, retakes, AP credit, double majors | Greedy list scheduling by prerequisite chain height, with gen eds front-loaded when that costs nothing |
+| 🧭 | **Sequenced like an advisor would**: First-Year Foundations in year one, gateway courses first, 300s from sophomore year and 400s from junior year, labs with their lectures, and your math placement. Swap menus show which courses a swap would add, and flag any swap that adds a semester, with an undo | Each semester fills in priority order; plans are tried from most to least paced and the first that graduates no later wins ([ADR 0013](docs/adr/0013-progression-aware-planning.md)) |
 | 🔀 | **What if I delay a course?** | Longest-path DP on the prerequisite DAG, plus a fixed-point cascade over your plan |
 | 🧩 | **Schedule builder** (API only): every conflict-free combination of sections, ranked | Backtracking search, most-constrained course first, penalty scoring with explanations |
 | 🎟️ | **Waitlist helper** (API only): seat status, waitlist trend, alternative sections, next steps | Time-series enrollment snapshots and rule-based advice |

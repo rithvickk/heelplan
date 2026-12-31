@@ -45,3 +45,17 @@ def test_season_credit_coreq_and_unknown_checks(catalog: Catalog) -> None:
     assert "must be taken with or after PHYS 118L" in text
     assert "FAKE 999 is not in the catalog" in text
     assert "exceeds your limit" in text
+
+
+def test_pre_or_corequisite_may_share_the_semester() -> None:
+    from heelplan.prerequisites.expressions import CourseReq
+    from tests.conftest import make_course
+
+    catalog = Catalog(
+        [make_course("CHEM 101"), make_course("CHEM 101L", 1, concurrent=CourseReq("CHEM 101"))],
+        [],
+    )
+    together = validate_plan([(F27, ["CHEM 101", "CHEM 101L"])], {}, catalog)
+    assert [i for i in together if i.severity == "error"] == []
+    lab_first = validate_plan([(F27, ["CHEM 101L"]), (S28, ["CHEM 101"])], {}, catalog)
+    assert any("CHEM 101L needs CHEM 101 before or in" in m for m in _messages(lab_first))

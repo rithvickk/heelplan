@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 
 from heelplan.catalog.catalog import Catalog
 from heelplan.catalog.models import Course, Section, Weekday
-from heelplan.common import Grade, Term
+from heelplan.common import Grade, Term, normalize_course_id
 from heelplan.enrollment.history import EnrollmentChange
 from heelplan.enrollment.insights import WaitlistInsight
 from heelplan.enrollment.models import EnrollmentSnapshot
@@ -119,6 +119,17 @@ class CourseRefOut(BaseModel):
     course_id: str
     title: str
     credits: float
+
+
+class SwapOptionOut(CourseRefOut):
+    needs: list[str] = Field(
+        default_factory=list,
+        description="Prerequisites this course would add to the plan (none: nothing new)",
+    )
+    later: bool = Field(
+        default=False,
+        description="Its prerequisites are planned but finish after this semester",
+    )
 
 
 class RequirementOut(BaseModel):
@@ -304,6 +315,12 @@ class StudentProfileIn(BaseModel):
         examples=[{"COMP 211": "Spring 2028"}],
         description="Course id -> the semester to put it in (courses already in the plan)",
     )
+    placed_out: list[str] = Field(
+        default_factory=list,
+        max_length=20,
+        examples=[["MATH 110", "MATH 130"]],
+        description="Courses placed out of (no credit): they count only as prerequisites",
+    )
 
     def to_domain(self) -> StudentProfile:
         return StudentProfile(
@@ -327,6 +344,7 @@ class StudentProfileIn(BaseModel):
                 CoursePlacement(course_id, Term.parse(term))
                 for course_id, term in self.placements.items()
             ),
+            placed_out=frozenset(normalize_course_id(c) for c in self.placed_out),
         )
 
 
@@ -357,9 +375,10 @@ class PlannedItemOut(BaseModel):
     options: list[CourseOptionOut] = Field(
         default_factory=list, description="The best few courses for this slot, with reasons"
     )
-    alternatives: list[CourseRefOut] = Field(
+    alternatives: list[SwapOptionOut] = Field(
         default_factory=list,
-        description="Every course that fits this slot that semester, best first, to pick from",
+        description="Courses that fit this slot, best first: ready that semester, then "
+        "ones that would land later, then ones that add prerequisites",
     )
 
 
@@ -445,8 +464,12 @@ class PlanOut(BaseModel):
                             requirement=i.requirement,
                             options=[option(o, s.term) for o in i.options],
                             alternatives=[
-                                CourseRefOut(
-                                    course_id=c.course_id, title=c.title, credits=c.credits
+                                SwapOptionOut(
+                                    course_id=c.course_id,
+                                    title=c.title,
+                                    credits=c.credits,
+                                    needs=list(i.alternative_needs.get(a, ())),
+                                    later=a in i.alternative_later,
                                 )
                                 for a in i.alternatives
                                 if (c := catalog.get(a)) is not None

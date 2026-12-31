@@ -8,7 +8,6 @@
  "source_url": "https://catalog.unc.edu/undergraduate/programs-study/environmental-science-bs/",
  "notes": [
   "Imported automatically from the UNC catalog and not verified. Confirm every requirement with the catalog and your advisor.",
-  "Informatics",
   "Enough free electives to accumulate minimum of 120 credit hours."
  ],
  "requirements": [
@@ -43,29 +42,12 @@
    "id": "r3"
   },
   {
-   "name": "Core Requirements: Two courses from one analytical skills option:",
-   "kind": "credits",
-   "credits": 6,
-   "match": {
-    "text": "Two courses from one analytical skills option:"
-   },
-   "id": "r4"
-  },
-  {
-   "name": "Core Requirements: Applied Math",
+   "name": "Core Requirements: Two courses from one analytical skills option",
    "kind": "choose",
-   "count": 1,
+   "count": 2,
    "courses": [
     "MATH 233",
-    "MATH 383"
-   ],
-   "id": "r5"
-  },
-  {
-   "name": "Core Requirements: GIS and Remote Sensing",
-   "kind": "choose",
-   "count": 1,
-   "courses": [
+    "MATH 383",
     "ANTH 419",
     "EMES 483",
     "ENVR 468",
@@ -76,15 +58,7 @@
     "GEOG 477",
     "PLAN 491",
     "GEOG 577",
-    "GEOG 591"
-   ],
-   "id": "r6"
-  },
-  {
-   "name": "Core Requirements: Statistics",
-   "kind": "choose",
-   "count": 1,
-   "courses": [
+    "GEOG 591",
     "ENEC 562",
     "ENEC 563",
     "BIOS 511",
@@ -94,14 +68,7 @@
     "EMES 525",
     "ENVR 570",
     "STOR 455",
-    "STOR 556"
-   ],
-   "id": "r7"
-  },
-  {
-   "name": "Core Requirements",
-   "kind": "all",
-   "courses": [
+    "STOR 556",
     "BUSI 410",
     "BUSI 520",
     "INLS 161",
@@ -111,7 +78,7 @@
     "STOR 215",
     "STOR 305"
    ],
-   "id": "r8"
+   "id": "r4"
   },
   {
    "name": "Core Requirements: Five courses chosen from one of the following concentrations (see lists below)",
@@ -120,7 +87,7 @@
    "match": {
     "text": "Five courses chosen from one of the following concentrations (see lists below)"
    },
-   "id": "r9"
+   "id": "r5"
   },
   {
    "name": "Additional Requirements",
@@ -131,7 +98,7 @@
     "CHEM 102",
     "CHEM 102L"
    ],
-   "id": "r10"
+   "id": "r6"
   },
   {
    "name": "Additional Requirements: one of COMP 110, COMP 116, BIOL 222, INLS 560",
@@ -143,7 +110,7 @@
     "BIOL 222",
     "INLS 560"
    ],
-   "id": "r11"
+   "id": "r7"
   },
   {
    "name": "Additional Requirements",
@@ -152,7 +119,7 @@
     "MATH 231",
     "MATH 232"
    ],
-   "id": "r12"
+   "id": "r8"
   },
   {
    "name": "Additional Requirements: one of STOR 155, BIOS 600",
@@ -162,7 +129,7 @@
     "STOR 155",
     "BIOS 600"
    ],
-   "id": "r13"
+   "id": "r9"
   },
   {
    "name": "Additional Requirements: Select one of the following",
@@ -177,7 +144,7 @@
     "PHYS 114",
     "PHYS 115"
    ],
-   "id": "r14"
+   "id": "r10"
   },
   {
    "name": "Additional Requirements: Students are required to earn a minor in an allied science, such as biology, chemistry, computer science, data science, geography, geog",
@@ -186,7 +153,7 @@
    "match": {
     "text": "Students are required to earn a minor in an allied science, such as biology, chemistry, computer science, data science, geography, geographic information sciences, geology, hydrology, information scie"
    },
-   "id": "r15"
+   "id": "r11"
   }
  ],
  "concentrations": [
@@ -255,7 +222,7 @@
       }
      ],
      "replaces": [
-      "r9"
+      "r5"
      ],
      "focus": [
       "BIOL 260",
@@ -343,7 +310,7 @@
       }
      ],
      "replaces": [
-      "r9"
+      "r5"
      ],
      "focus": [
       "BIOL 402",
@@ -418,7 +385,7 @@
       }
      ],
      "replaces": [
-      "r9"
+      "r5"
      ],
      "focus": [
       "EMES 202",
@@ -491,16 +458,8 @@
       },
       {
        "name": "Core Requirements: Two courses each from two of the following quantitative skills (4 courses total)",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "Two courses each from two of the following quantitative skills (4 courses total)"
-       },
-       "id": "concentration-quantitative-energy-systems-track-0r4"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
+       "kind": "choose",
+       "count": 4,
        "courses": [
         "BUSI 410",
         "BUSI 520",
@@ -534,24 +493,8 @@
         "PHYS 118",
         "PHYS 119",
         "BIOL 222",
-        "COMP 211"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r5"
-      },
-      {
-       "name": "Core Requirements: one of COMP 283, MATH 381",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "COMP 211",
         "COMP 283",
-        "MATH 381"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r6"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
         "ENEC 415",
         "PLAN 635",
         "INLS 560",
@@ -568,61 +511,23 @@
         "GEOG 591",
         "GEOG 592"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r7"
+       "id": "concentration-quantitative-energy-systems-track-0r4"
       },
       {
        "name": "Core Requirements: Four courses from one of the following concentrations",
-       "kind": "credits",
-       "credits": 12,
-       "match": {
-        "text": "Four courses from one of the following concentrations"
-       },
-       "id": "concentration-quantitative-energy-systems-track-0r8"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
+       "kind": "choose",
+       "count": 4,
        "courses": [
         "ENEC 307",
-        "PLCY 371"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r9"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 395, ENEC 396",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "PLCY 371",
         "ENEC 395",
-        "ENEC 396"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r10"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
+        "ENEC 396",
         "ENEC 407",
         "ENEC 432",
         "ENEC 481",
-        "ENEC 482"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r11"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
+        "ENEC 482",
         "ENEC 693H",
-        "ENEC 694H"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r12"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
+        "ENEC 694H",
         "ENEC 403",
         "PHYS 381",
         "ENEC 547",
@@ -633,45 +538,10 @@
         "ENEC 280",
         "ENEC 304",
         "ENEC 352",
-        "ENEC 370"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r13"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 395, ENEC 396",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
-        "ENEC 395",
-        "ENEC 396"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r14"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
+        "ENEC 370",
         "ENEC 462",
-        "ENEC 489"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r15"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
-        "ENEC 693H",
-        "ENEC 694H"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r16"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
+        "ENEC 489",
         "ENEC 324",
-        "ENEC 403",
         "EMES 431",
         "ENEC 433",
         "ENEC 450",
@@ -688,45 +558,10 @@
         "ENEC 325",
         "ENEC 350",
         "ENEC 351",
-        "ENEC 380"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r17"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 395, ENEC 396",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
-        "ENEC 395",
-        "ENEC 396"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r18"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
+        "ENEC 380",
         "PLAN 420",
         "ENEC 485",
-        "ENEC 492"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r19"
-      },
-      {
-       "name": "Core Requirements: one of ENEC 693H, ENEC 694H",
-       "kind": "choose",
-       "count": 1,
-       "courses": [
-        "ENEC 693H",
-        "ENEC 694H"
-       ],
-       "id": "concentration-quantitative-energy-systems-track-0r20"
-      },
-      {
-       "name": "Core Requirements",
-       "kind": "all",
-       "courses": [
-        "ENEC 547",
+        "ENEC 492",
         "PLAN 636",
         "PLAN 637",
         "PLAN 638",
@@ -738,7 +573,7 @@
         "PLAN 672",
         "ENVR 787"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r21"
+       "id": "concentration-quantitative-energy-systems-track-0r5"
       },
       {
        "name": "Additional Requirements: one of COMP 110, COMP 116, PHYS 331, BIOL 222",
@@ -750,7 +585,7 @@
         "PHYS 331",
         "BIOL 222"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r22"
+       "id": "concentration-quantitative-energy-systems-track-0r6"
       },
       {
        "name": "Additional Requirements",
@@ -760,7 +595,7 @@
         "MATH 232",
         "MATH 233"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r23"
+       "id": "concentration-quantitative-energy-systems-track-0r7"
       },
       {
        "name": "Additional Requirements: one of STOR 155, BIOS 600",
@@ -770,7 +605,7 @@
         "STOR 155",
         "BIOS 600"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r24"
+       "id": "concentration-quantitative-energy-systems-track-0r8"
       },
       {
        "name": "Additional Requirements: Select one series from the following course pairs",
@@ -789,26 +624,13 @@
         "PHYS 118",
         "PHYS 119"
        ],
-       "id": "concentration-quantitative-energy-systems-track-0r25"
-      },
-      {
-       "name": "Additional Requirements: Enough General Education courses and free electives to satisfy 120-credit hours.",
-       "kind": "credits",
-       "credits": 51,
-       "match": {
-        "text": "Enough General Education courses and free electives to satisfy 120-credit hours."
-       },
-       "id": "concentration-quantitative-energy-systems-track-0r26"
+       "id": "concentration-quantitative-energy-systems-track-0r9"
       }
      ],
      "replaces": [
       "r1",
       "r10",
       "r11",
-      "r12",
-      "r13",
-      "r14",
-      "r15",
       "r2",
       "r3",
       "r4",

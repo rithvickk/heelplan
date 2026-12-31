@@ -94,6 +94,9 @@ class StudentProfile:
     concentrations: tuple[ConcentrationChoice, ...] = ()
     picks: tuple[CoursePick, ...] = ()
     placements: tuple[CoursePlacement, ...] = ()
+    # Courses the student placed out of (UNC's math placement, say): they count as done
+    # for prerequisites, but earn no credit and meet no requirement.
+    placed_out: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         if not self.program_ids:
@@ -152,6 +155,11 @@ class PlannedItem:
     requirement: str | None = None
     options: tuple[CourseOption, ...] = ()
     alternatives: tuple[str, ...] = ()
+    # What swapping in an alternative would cost: the prerequisites it would add to the
+    # plan (none listed = nothing new), and those that would land after this semester
+    # because their prerequisites are planned but finish too late.
+    alternative_needs: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    alternative_later: frozenset[str] = frozenset()
 
 
 @dataclass

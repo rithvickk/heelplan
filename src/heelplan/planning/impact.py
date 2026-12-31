@@ -99,6 +99,12 @@ def delay_in_plan(
             course.prerequisites is None
             or is_satisfied(course.prerequisites, _grades_before(term_of[cid], original, completed))
         )
+        and (
+            course.concurrent is None
+            or is_satisfied(
+                course.concurrent, _grades_before(term_of[cid], original, completed, True)
+            )
+        )
     }
 
     term_of[target] = _next_offered_term(catalog, target, term_of[target])
@@ -127,7 +133,11 @@ def delay_in_plan(
                 for co in course.corequisites
                 if co in term_of
             )
-            if late_prereq or late_coreq:
+            # "Pre- or corequisites" must still come before or in the same term.
+            late_concurrent = course.concurrent is not None and not is_satisfied(
+                course.concurrent, _grades_before(term, term_of, completed, True)
+            )
+            if late_prereq or late_coreq or late_concurrent:
                 term_of[cid] = _next_offered_term(catalog, cid, term)
                 affected |= graph.descendants(cid)
                 changed = True
@@ -148,10 +158,16 @@ def delay_in_plan(
 
 
 def _grades_before(
-    term: Term, term_of: Mapping[str, Term], completed: Mapping[str, Grade]
+    term: Term,
+    term_of: Mapping[str, Term],
+    completed: Mapping[str, Grade],
+    inclusive: bool = False,
 ) -> dict[str, Grade]:
+    """Grades for courses done before ``term`` (or by the end of it, if ``inclusive``)."""
     grades = dict(completed)
-    grades.update({c: _ASSUMED_GRADE for c, t in term_of.items() if t < term})
+    grades.update(
+        {c: _ASSUMED_GRADE for c, t in term_of.items() if t < term or (inclusive and t == term)}
+    )
     return grades
 
 

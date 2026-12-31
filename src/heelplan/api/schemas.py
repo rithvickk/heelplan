@@ -121,6 +121,17 @@ class CourseRefOut(BaseModel):
     credits: float
 
 
+class SwapOptionOut(CourseRefOut):
+    needs: list[str] = Field(
+        default_factory=list,
+        description="Prerequisites this course would add to the plan (none: nothing new)",
+    )
+    later: bool = Field(
+        default=False,
+        description="Its prerequisites are planned but finish after this semester",
+    )
+
+
 class RequirementOut(BaseModel):
     id: str
     name: str
@@ -364,9 +375,10 @@ class PlannedItemOut(BaseModel):
     options: list[CourseOptionOut] = Field(
         default_factory=list, description="The best few courses for this slot, with reasons"
     )
-    alternatives: list[CourseRefOut] = Field(
+    alternatives: list[SwapOptionOut] = Field(
         default_factory=list,
-        description="Every course that fits this slot that semester, best first, to pick from",
+        description="Courses that fit this slot, best first: ready that semester, then "
+        "ones that would land later, then ones that add prerequisites",
     )
 
 
@@ -452,8 +464,12 @@ class PlanOut(BaseModel):
                             requirement=i.requirement,
                             options=[option(o, s.term) for o in i.options],
                             alternatives=[
-                                CourseRefOut(
-                                    course_id=c.course_id, title=c.title, credits=c.credits
+                                SwapOptionOut(
+                                    course_id=c.course_id,
+                                    title=c.title,
+                                    credits=c.credits,
+                                    needs=list(i.alternative_needs.get(a, ())),
+                                    later=a in i.alternative_later,
                                 )
                                 for a in i.alternatives
                                 if (c := catalog.get(a)) is not None

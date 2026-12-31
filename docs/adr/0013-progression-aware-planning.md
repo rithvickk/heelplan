@@ -36,10 +36,22 @@ found plans that were valid on paper but not the way anyone would take the cours
   Reflection-and-Integration reminders go in the second half of the plan.
 - **Pacing by level**: 300-level courses from sophomore year, 400s from junior year,
   500+ late in junior year; a relaxed pace if that's too slow; none as a last resort.
-  Juniors and seniors may take four courses in one subject a semester instead of three.
+  At most 10 credits of one subject a semester (13 for juniors and seniors), dropped if
+  keeping it would cost a semester.
 - **One yardstick**: plans are built from the most to the least paced and front-loaded,
   and the first that is no worse than the plain greedy plan (no extra unscheduled
   courses, no later graduation) wins. Good sequencing never costs a semester.
+- **Prerequisite cost** counts the whole chain still missing, not just the first step,
+  against what the plan already includes: an elective whose prerequisite is already
+  planned costs nothing extra. Between equal choices the lower-level course wins, and a
+  graduate course (600+) is a last resort. Courses the student's picks need are
+  scheduled first, so a pick doesn't wait behind them.
+- **Recommended isn't required**: "BIOL 260 recommended", "recommended BMME 521" and
+  "a methods course is recommended, but not required; examples include..." are not
+  imported as prerequisites.
+- **Swaps say what they cost**: each alternative in a Swap menu carries the courses it
+  would add. The menu groups them: fits now; fits a later semester; adds prerequisites
+  (listed). If a swap still makes the plan longer, the page says so and offers an undo.
 - **Area lists** under a "choose from the following" row become that row's options,
   unless the row is a distribution rule ("the nine courses must include...") or the lists
   offer less than twice the courses needed.
@@ -51,5 +63,7 @@ found plans that were valid on paper but not the way anyone would take the cours
   calculus placement graduate on time far more often.
 - A plan takes up to a few times longer to build (several attempts), still well under a
   second in the browser.
+- Swapping a course rarely changes the graduation term: in a simulation of every Swap
+  choice on two plans (275 swaps) none added a semester, down from 5.
 - Placement and pacing are heuristics. A student who places differently, or a major
   whose real sequence differs from the level rule, can move courses on the plan page.

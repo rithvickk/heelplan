@@ -843,3 +843,72 @@ def test_passed_courses_imply_what_they_required() -> None:
     )
     assert _planned(plan) == {"CHEM 101"}
     assert _term_of(plan)["CHEM 101"] == FALL_2027
+
+
+# ------------------------------------------- swaps: prerequisites and plan length
+
+
+def test_an_either_or_prerequisite_prefers_the_undergraduate_course() -> None:
+    courses = [
+        make_course("BIOS 650"),
+        make_course("STOR 435"),
+        make_course("COMP 562", prereq=AnyOf((CourseReq("BIOS 650"), CourseReq("STOR 435")))),
+    ]
+    plan = _one_program_planner(courses, _all_of("COMP 562")).generate(
+        StudentProfile(("P",), 2, FALL_2027)
+    )
+    assert _planned(plan) == {"STOR 435", "COMP 562"}
+
+
+def test_prerequisite_cost_counts_the_whole_chain() -> None:
+    # COMP 430 needs MATH 202, which needs MATH 101: two more courses. COMP 420 needs one.
+    courses = [
+        make_course("MATH 101"),
+        make_course("MATH 202", prereq=CourseReq("MATH 101")),
+        make_course("PHYS 101"),
+        make_course("COMP 430", prereq=CourseReq("MATH 202")),
+        make_course("COMP 420", prereq=CourseReq("PHYS 101")),
+    ]
+    elective = Requirement(
+        "el", "Elective", RequirementKind.CHOOSE, CourseMatcher(subject="COMP"), count=1
+    )
+    plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 2, FALL_2027))
+    assert _planned(plan) == {"PHYS 101", "COMP 420"}
+    picked = next(i for i in _items(plan) if i.course_id == "COMP 420")
+    # The swap menu says what the other choice would add.
+    assert picked.alternatives == ("COMP 430",)
+    assert picked.alternative_needs == {"COMP 430": ("MATH 101", "MATH 202")}
+
+
+def test_ready_swaps_are_listed_before_ones_that_add_courses() -> None:
+    courses = [
+        make_course("MATH 101"),
+        make_course("COMP 410"),
+        make_course("COMP 420", prereq=CourseReq("MATH 101")),
+        make_course("COMP 430"),
+    ]
+    elective = Requirement(
+        "el", "Elective", RequirementKind.CHOOSE, CourseMatcher(subject="COMP"), count=1
+    )
+    plan = _one_program_planner(courses, elective).generate(StudentProfile(("P",), 2, FALL_2027))
+    picked = next(i for i in _items(plan) if i.course_id)
+    assert picked.course_id in {"COMP 410", "COMP 430"}
+    assert picked.alternatives[-1] == "COMP 420"
+    assert picked.alternative_needs.get("COMP 420") == ("MATH 101",)
+    assert all(c not in picked.alternative_needs for c in picked.alternatives[:-1])
+
+
+def test_one_subject_cap_never_adds_a_semester() -> None:
+    # A senior with two semesters left and ten business courses: the per-subject limit
+    # (spreading a subject out) would need a third semester, so the plan ignores it.
+    courses = [make_course(f"BUSI 4{n:02d}") for n in range(10)]
+    done = [make_course(f"HIST {n}") for n in range(101, 131)]  # 90 credits so far
+    planner = _one_program_planner([*courses, *done], _all_of(*(c.course_id for c in courses)))
+    plan = planner.generate(
+        StudentProfile(
+            ("P",), 4, FALL_2027, completed=tuple(CompletedCourse(c.course_id, "B") for c in done)
+        )
+    )
+    terms = _term_of(plan)
+    assert len(terms) == 10
+    assert max(terms.values()) <= Term(Season.SPRING, 2028)

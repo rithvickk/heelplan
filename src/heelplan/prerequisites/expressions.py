@@ -116,7 +116,7 @@ def certainly_required(expr: PrereqExpr) -> frozenset[str]:
 def courses_to_satisfy(
     expr: PrereqExpr,
     grades: GradeBook,
-    cost: Callable[[str], int] | None = None,
+    cost: Callable[[str], float] | None = None,
 ) -> frozenset[str]:
     """Choose a cheap set of *additional* courses that would satisfy ``expr``.
 
@@ -127,7 +127,7 @@ def courses_to_satisfy(
     """
     cost_of = cost or (lambda _course_id: 1)
 
-    def total(courses: frozenset[str]) -> tuple[int, tuple[str, ...]]:
+    def total(courses: frozenset[str]) -> tuple[float, tuple[str, ...]]:
         # Ties break alphabetically so results are deterministic (and testable).
         return sum(cost_of(c) for c in courses), tuple(sorted(courses))
 

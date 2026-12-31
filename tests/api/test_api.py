@@ -231,7 +231,7 @@ def test_plan_with_a_concentration_and_picks(client: TestClient) -> None:
     assert slots, "open slots offer courses to pick from"
     term, slot = slots[0]
     choice = slot["alternatives"][0]
-    assert set(choice) == {"course_id", "title", "credits"}
+    assert set(choice) == {"course_id", "title", "credits", "needs", "later"}
 
     body["picks"] = [
         {"course_id": choice["course_id"], "requirement": slot["requirement"], "term": term}

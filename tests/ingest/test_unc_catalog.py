@@ -410,3 +410,32 @@ def test_bare_label_rows_also_separate_option_areas() -> None:
     assert (reqs[0]["kind"], reqs[0]["count"], len(reqs[0]["courses"])) == ("choose", 4, 8)
     # "...to satisfy 120-credit hours" is dropped: the planner adds free electives itself
     assert refine_text_requirement(reqs[1], None, set()) is None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        # Only the last course is advice; the first two are required.
+        (
+            f"Prerequisites, {a('BIOL 103')} and {a('BIOL 104')} , {a('BIOL 260')} recommended.",
+            {"all": ["BIOL 103", "BIOL 104"]},
+        ),
+        # A separate "recommended ..." clause
+        (
+            f"Prerequisite, {a('BMME 325')} or {a('CHEM 430')} ; "
+            f"recommended {a('BMME 521')} or 511.",
+            {"any": ["BMME 325", "CHEM 430"]},
+        ),
+        # A sentence of advice, and the examples after it
+        (
+            f"Prerequisite, A methods course is recommended, but not required; examples include: "
+            f"{a('SOCI 251')} , {a('PSYC 210')} , {a('STOR 155')} .",
+            None,
+        ),
+        (f"Prerequisite, {a('PLAN 363')} is recommended but not required.", None),
+    ],
+    ids=["trailing", "leading", "sentence", "not-required"],
+)
+def test_recommended_courses_are_not_prerequisites(text: str, expected: object) -> None:
+    tree, _ = parse_requisites(text)
+    assert tree == expected

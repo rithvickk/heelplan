@@ -165,7 +165,15 @@ def _requirement_tree(section: str) -> dict[str, Any] | str | None:
     minimums: dict[str, str] = {}
     default_grade: str | None = None
     clauses: list[dict[str, Any] | str] = []
-    for raw_clause in section.split(";"):
+    advisory = False
+    for whole_clause in section.split(";"):
+        if advisory and _EXAMPLES.match(whole_clause):
+            continue  # "...is recommended, but not required; examples include: SOCI 251"
+        raw_clause = _without_advice(whole_clause)
+        if not raw_clause.strip():
+            advisory = whole_clause.strip() != ""
+            continue
+        advisory = False
         grade = _GRADE_PHRASE.search(raw_clause)
         clause = _GRADE_PHRASE.sub(" ", raw_clause)  # so "C or better" isn't read as an OR
         codes = list(dict.fromkeys(_CODE_RE.findall(clause)))
@@ -207,6 +215,26 @@ def _requirement_tree(section: str) -> dict[str, Any] | str | None:
     if not tree:
         return None
     return tree[0] if len(tree) == 1 else {"all": tree}
+
+
+_ADVISORY = re.compile(r"\b(?:recommended|not required|suggested|encouraged)\b", re.I)
+_EXAMPLES = re.compile(r"\s*(?:examples?|e\.g\.|such as|for example|including)\b", re.I)
+
+
+def _without_advice(clause: str) -> str:
+    """A requisite clause minus what the catalog only recommends:
+    "BIOL 103 and BIOL 104, BIOL 260 recommended" -> "BIOL 103 and BIOL 104";
+    "recommended BMME 521 or BIOL 220" -> ""; "...helpful, but not required" -> ""."""
+    advice = _ADVISORY.search(clause)
+    if advice is None:
+        return clause
+    before, after = clause[: advice.start()].rstrip(), clause[advice.end() :]
+    if advice.group().lower() == "recommended" and re.search(r"\d{2,3}[A-Z]?$", before):
+        head, comma, _ = before.rpartition(",")  # "..., BIOL 260 recommended"
+        return head if comma else ""
+    if re.match(r"\s*[A-Z]{2,5}\s+\d", after):  # "...; recommended BMME 521 or ..."
+        return before
+    return ""  # a whole sentence of advice
 
 
 _AT_LEAST = re.compile(r"\b(?:at least|any)\s+(two|three|2|3)\b", re.I)
